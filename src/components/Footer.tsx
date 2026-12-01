@@ -21,8 +21,10 @@ const Footer = () => (
       <p className="font-mono text-xs text-muted">
         © {YEAR} {profile.name}
       </p>
+      {/* No explicit behavior: html { scroll-behavior: smooth } applies, and globals.css
+          already switches it to auto under prefers-reduced-motion. */}
       <button
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        onClick={() => window.scrollTo({ top: 0 })}
         className="flex items-center gap-1 text-xs text-muted transition-colors hover:text-text"
       >
         Back to top <ArrowUp className="h-3 w-3" />

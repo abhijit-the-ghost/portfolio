@@ -72,6 +72,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        {/* No-JS fallback: Reveal mounts with inline opacity:0 (framer-motion SSR state).
+            Without this, every wrapped section is invisible when JS doesn't run. */}
+        <noscript>
+          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <header>
           <Navbar />
         </header>

@@ -30,7 +30,16 @@ const Hero = () => (
         <h1 className="text-[clamp(2.375rem,8vw,4rem)] font-extrabold leading-[1.05] tracking-tight text-text">
           {profile.name}
         </h1>
-        <p className="mt-4 max-w-2xl text-xl leading-[1.5] text-muted">{profile.headline}</p>
+        {/* profile.headline: role → stack → focus (owner's words, hierarchy only). */}
+        <p className="mt-4 text-xl font-semibold leading-[1.4] text-text">
+          {profile.headline.role}
+        </p>
+        <p className="mt-1.5 font-mono text-sm leading-[1.5] text-accent">
+          {profile.headline.stack}
+        </p>
+        <p className="mt-2 max-w-2xl text-base leading-[1.6] text-muted">
+          {profile.headline.focus}
+        </p>
         <p className="mt-3 flex items-center gap-1.5 text-sm text-muted">
           <MapPin className="h-3.5 w-3.5 text-accent" />
           <span>Based in {profile.location}</span>
@@ -39,13 +48,13 @@ const Hero = () => (
         <div className="mt-6 flex flex-wrap gap-3">
           <a
             href="#projects"
-            className="inline-flex h-11 items-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-[#0B0F14] transition-colors hover:bg-accent/85"
+            className="inline-flex h-11 items-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-[#0B0F14] transition-[background-color,transform] duration-150 hover:bg-accent/85 active:scale-[0.97]"
           >
             View work <ArrowRight className="h-4 w-4" />
           </a>
           <a
             href="#contact"
-            className="inline-flex h-11 items-center rounded-xl border border-border px-5 text-sm font-semibold text-text transition-colors hover:border-accent/60"
+            className="inline-flex h-11 items-center rounded-xl border border-border px-5 text-sm font-semibold text-text transition-[border-color,transform] duration-150 hover:border-accent/60 active:scale-[0.97]"
           >
             Contact
           </a>
@@ -59,7 +68,7 @@ const Hero = () => (
               target="_blank"
               rel="noopener noreferrer"
               aria-label={label}
-              className="rounded-xl border border-border p-2.5 text-muted transition-colors hover:border-accent/50 hover:text-text"
+              className="rounded-xl border border-border p-2.5 text-muted transition-[border-color,color,transform] duration-150 hover:border-accent/50 hover:text-text active:scale-[0.97]"
             >
               <Icon className="h-4 w-4" />
             </a>

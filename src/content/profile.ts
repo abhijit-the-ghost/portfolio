@@ -6,8 +6,14 @@ import type { Profile } from './types';
 export const profile: Profile = {
   name: 'Abhijit Guragain',
   title: 'Frontend Engineer @Insight Workshop',
-  headline:
-    'Frontend Engineer @Insight Workshop | React, TypeScript, Tailwind | Clean UI/UX Systems, Lightweight State (Zustand), & Maintainable Web Architectures',
+  // Same owner-supplied words as the old pipe-separated headline, split into hierarchy:
+  // role (strong) → stack (mono) → focus (muted). Nothing added or removed.
+  headline: {
+    role: 'Frontend Engineer @Insight Workshop',
+    stack: 'React, TypeScript, Tailwind',
+    focus:
+      'Clean UI/UX Systems, Lightweight State (Zustand), & Maintainable Web Architectures',
+  },
   location: 'Kathmandu, Nepal',
   email: 'abhijitguragain546@gmail.com',
   links: [

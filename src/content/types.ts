@@ -26,7 +26,8 @@ export type ExperienceItem = {
 export type Profile = {
   name: string;
   title: string;
-  headline: string;
+  /** Formerly one pipe-separated string; split into hierarchy parts (same words). */
+  headline: { role: string; stack: string; focus: string };
   location: string;
   email: string;
   links: { label: string; href: string }[];
