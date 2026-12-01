@@ -12,6 +12,14 @@ Batch 1 — DONE 2026-12-01 (hero hierarchy + correctness):
 - [x] `src/components/Hero.tsx` — three-tier headline (role bold / stack mono-accent / focus muted); explicit `transition-[…]` + `active:scale-[0.97]` on CTAs & socials
 - Gates: tsc ✓ lint ✓ build ✓ (11 static pages); built HTML verified: noscript override present, 13 `.reveal` markers, new hierarchy rendered.
 
+Batch 2 — DONE 2026-12-01 (dedupe, grid, TODO hiding):
+- [x] `src/components/About.tsx` — removed "Core architecture stack" list (duplicated Skills) and "Stack" tile (duplicated hero); stat grid 3→2 cols
+- [x] `src/components/Projects.tsx` — grid column count now follows `projects.length` (≥3 → md:grid-cols-3, else sm:grid-cols-2); no orphaned card, no empty slot
+- [x] `src/app/projects/[slug]/page.tsx` — `isReal()` filter: every field still marked `TODO(owner)` is hidden (Context fields individually, whole Problem/Changes/Evidence sections, decision titles/bodies, rejected-alt/tradeoff lines); CTAs got explicit transitions + active press feedback
+- [x] `src/content/caseStudies.ts` — comment updated to match the new hide behaviour
+- Gates: tsc ✓ lint ✓ build ✓; built HTML verified: **0 TODO strings** in dsa-visualization.html and lofi-digital-clock.html (lofi had 14); screenshot-checked home (grid + About dedupe) and lofi case study.
+- NOTE: owner concurrently commented out the Aninfo project in `src/content/projects.ts` (wrong-repo link fix from the review) — left untouched, NOT committed by me.
+
 Branch: migrate/next-tsx (created, local only) Next version: **16.4.6** (Turbopack) Hosting: GitHub Pages custom domain → **https://www.abhijitguragain.com.np/** (apex https://abhijitguragain.com.np/ 301s to www; no basePath needed; decided 2026-11-11)
 
 ## Phases

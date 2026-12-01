@@ -41,6 +41,13 @@ const label =
 const section = 'mt-14 border-t border-border pt-10';
 const body = 'mt-4 text-base leading-[1.6] text-muted';
 
+// AGENTS.md §8: no placeholder text in production (owner decision 2026-12-01 —
+// hide unfinished sections rather than paste content now). Values still marked
+// TODO(owner) are simply not rendered; filling the JSON with real content
+// re-enables them with no code change.
+const isReal = (v: string | undefined): v is string =>
+  typeof v === 'string' && !v.startsWith('TODO(owner)');
+
 export default async function ProjectPage({ params }: { params: Params }) {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
@@ -80,7 +87,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
                 href={project.links.live}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center rounded-xl bg-accent px-5 text-sm font-semibold text-[#0B0F14] transition-colors hover:bg-accent/85"
+                className="inline-flex h-11 items-center rounded-xl bg-accent px-5 text-sm font-semibold text-[#0B0F14] transition-[background-color,transform] duration-150 hover:bg-accent/85 active:scale-[0.97]"
               >
                 Live site →
               </a>
@@ -90,7 +97,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
                 href={project.links.code}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center rounded-xl border border-border px-5 text-sm font-semibold text-text transition-colors hover:border-accent/60"
+                className="inline-flex h-11 items-center rounded-xl border border-border px-5 text-sm font-semibold text-text transition-[border-color,transform] duration-150 hover:border-accent/60 active:scale-[0.97]"
               >
                 Source →
               </a>
@@ -98,63 +105,75 @@ export default async function ProjectPage({ params }: { params: Params }) {
           </div>
         )}
 
-        {/* Case study — fills in when src/content/case-studies/<slug>.json is populated */}
+        {/* Case study — only real (non-TODO(owner)) content renders (AGENTS.md §8). */}
         {cs && (
           <>
-            <section className={section} aria-label="Context">
+            {Object.values(cs.context).some(isReal) && (
+              <section className={section} aria-label="Context">
               <h2 className={label}>Context</h2>
               <dl className="mt-4 grid grid-cols-1 gap-4 text-base text-muted sm:grid-cols-2">
-                <div><dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Product</dt><dd className="mt-1 text-text">{cs.context.product}</dd></div>
-                <div><dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Role</dt><dd className="mt-1 text-text">{cs.context.role}</dd></div>
-                <div><dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Team</dt><dd className="mt-1 text-text">{cs.context.team}</dd></div>
-                <div><dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Dates</dt><dd className="mt-1 text-text">{cs.context.dates}</dd></div>
+                {isReal(cs.context.product) && <div><dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Product</dt><dd className="mt-1 text-text">{cs.context.product}</dd></div>}
+                {isReal(cs.context.role) && <div><dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Role</dt><dd className="mt-1 text-text">{cs.context.role}</dd></div>}
+                {isReal(cs.context.team) && <div><dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Team</dt><dd className="mt-1 text-text">{cs.context.team}</dd></div>}
+                {isReal(cs.context.dates) && <div><dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Dates</dt><dd className="mt-1 text-text">{cs.context.dates}</dd></div>}
               </dl>
-            </section>
+              </section>
+            )}
 
-            <section className={section} aria-label="Problem and constraints">
+            {isReal(cs.problemAndConstraints) && (
+              <section className={section} aria-label="Problem and constraints">
               <h2 className={label}>Problem &amp; constraints</h2>
-              <p className={body}>{cs.problemAndConstraints}</p>
-            </section>
+                <p className={body}>{cs.problemAndConstraints}</p>
+              </section>
+            )}
 
-            <section className={section} aria-label="Key decisions">
-              <h2 className={label}>Key decisions</h2>
-              <ol className="mt-4 space-y-6">
-                {cs.decisions.map((d, i) => (
+            {cs.decisions.some((d) => isReal(d.decision)) && (
+              <section className={section} aria-label="Key decisions">
+                <h2 className={label}>Key decisions</h2>
+                <ol className="mt-4 space-y-6">
+                  {cs.decisions.filter((d) => isReal(d.decision)).map((d, i) => (
                   <li key={i} className="rounded-xl border border-border bg-surface p-5">
-                    <h3 className="text-base font-semibold text-text">{d.title}</h3>
+                    {isReal(d.title) && <h3 className="text-base font-semibold text-text">{d.title}</h3>}
                     <p className="mt-2 text-base leading-[1.6] text-muted">{d.decision}</p>
-                    <dl className="mt-3 space-y-2 text-sm leading-[1.6] text-muted">
-                      <div><dt className="inline font-semibold text-text">Rejected alternative — </dt><dd className="inline">{d.rejectedAlternative}</dd></div>
-                      <div><dt className="inline font-semibold text-text">Tradeoff — </dt><dd className="inline">{d.tradeoff}</dd></div>
-                    </dl>
+                    {(isReal(d.rejectedAlternative) || isReal(d.tradeoff)) && (
+                      <dl className="mt-3 space-y-2 text-sm leading-[1.6] text-muted">
+                        {isReal(d.rejectedAlternative) && <div><dt className="inline font-semibold text-text">Rejected alternative — </dt><dd className="inline">{d.rejectedAlternative}</dd></div>}
+                        {isReal(d.tradeoff) && <div><dt className="inline font-semibold text-text">Tradeoff — </dt><dd className="inline">{d.tradeoff}</dd></div>}
+                      </dl>
+                    )}
                   </li>
-                ))}
-              </ol>
-            </section>
+                  ))}
+                </ol>
+              </section>
+            )}
 
-            <section className={section} aria-label="What I would change now">
-              <h2 className={label}>What I would change now</h2>
-              <ul className="mt-4 space-y-2">
-                {cs.changesNow.map((c, i) => (
-                  <li key={i} className="flex gap-3 text-base leading-[1.6] text-muted">
-                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                    <span>{c}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
+            {cs.changesNow.some(isReal) && (
+              <section className={section} aria-label="What I would change now">
+                <h2 className={label}>What I would change now</h2>
+                <ul className="mt-4 space-y-2">
+                  {cs.changesNow.filter(isReal).map((c, i) => (
+                    <li key={i} className="flex gap-3 text-base leading-[1.6] text-muted">
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                      <span>{c}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
-            <section className={section} aria-label="Evidence">
-              <h2 className={label}>Evidence</h2>
-              <ul className="mt-4 space-y-2">
-                {cs.evidence.map((e, i) => (
-                  <li key={i} className="flex gap-3 text-base leading-[1.6] text-muted">
-                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                    <span>{e}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
+            {cs.evidence.some(isReal) && (
+              <section className={section} aria-label="Evidence">
+                <h2 className={label}>Evidence</h2>
+                <ul className="mt-4 space-y-2">
+                  {cs.evidence.filter(isReal).map((e, i) => (
+                    <li key={i} className="flex gap-3 text-base leading-[1.6] text-muted">
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                      <span>{e}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </>
         )}
       </div>

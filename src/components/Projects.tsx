@@ -76,7 +76,11 @@ const Projects = () => (
         <p className="mt-2 text-base text-muted">Selected work — React, TypeScript, Tailwind.</p>
       </Reveal>
 
-      <div className="mt-8 grid gap-6 sm:grid-cols-2">
+      {/* Column count follows the project count: 2 projects → 2 cols, 3 → 3 cols,
+          so no card is ever orphaned at half width or left with an empty slot. */}
+      <div
+        className={`mt-8 grid grid-cols-1 gap-6 ${projects.length >= 3 ? 'md:grid-cols-3' : 'sm:grid-cols-2'}`}
+      >
         {projects.map((p, i) => (
           <ProjectCard key={p.slug} p={p} delay={i * 0.06} />
         ))}
