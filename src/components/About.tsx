@@ -6,7 +6,10 @@ const About = () => (
   <section id="about" className="px-6 py-16">
     <div className="mx-auto max-w-5xl">
       <Reveal>
-        <h2 className="text-2xl font-semibold tracking-tight text-text">About</h2>
+        <div className="flex items-baseline gap-3">
+          <span aria-hidden="true" className="font-mono text-xs text-muted">01</span>
+          <h2 className="text-2xl font-semibold tracking-tight text-text">About</h2>
+        </div>
       </Reveal>
 
       <Reveal delay={0.06}>

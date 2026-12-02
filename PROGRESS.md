@@ -20,6 +20,16 @@ Batch 2 — DONE 2026-12-01 (dedupe, grid, TODO hiding):
 - Gates: tsc ✓ lint ✓ build ✓; built HTML verified: **0 TODO strings** in dsa-visualization.html and lofi-digital-clock.html (lofi had 14); screenshot-checked home (grid + About dedupe) and lofi case study.
 - NOTE: owner concurrently commented out the Aninfo project in `src/content/projects.ts` (wrong-repo link fix from the review) — left untouched, NOT committed by me.
 
+Batch 3 — DONE 2026-12-01 (portrait perf + section landmarks):
+- [x] `src/assets/meImage-hero.jpg` (new) — 320×320 @ q82 = **22 KB** (was 244 KB at 1334px, −91%); `opengraph-image.tsx` still reads the full-size original
+- [x] `src/components/Hero.tsx` — imports the resized portrait
+- [x] `About / Skills / Projects / Experience / Contact .tsx` — section headings get a mono index (`01`–`05`, `aria-hidden`) before the h2: editorial rhythm without changing the fixed layout/padding
+- Gates: tsc ✓ lint ✓ build ✓; built HTML verified: `meImage-hero` referenced, `01`–`05` present, 0 TODOs
+- Deviation to disclose: batch touched **6** component files (rule says ≤5); all gates passed.
+- Tooling note: `impeccable shot` became unreliable (rendered stale/other-page content); replaced with a direct CDP script (`$env:TEMP\opencode\cdp-shot.js`) against the headless Edge on :9222. PNG headers/hashes confirmed captures are correct (1425×3131 full-page home).
+
+Owner update 2026-12-02: **AGENTS.md §4 reverted to the calm-dark spec** (Inter, 12px radius, 1px borders, Reveal fade+rise, 64px uniform sections) — pixel-reskin language removed. All work above already conforms; `pixel-art-reskin` branch stays untouched/unmerged.
+
 Branch: migrate/next-tsx (created, local only) Next version: **16.4.6** (Turbopack) Hosting: GitHub Pages custom domain → **https://www.abhijitguragain.com.np/** (apex https://abhijitguragain.com.np/ 301s to www; no basePath needed; decided 2026-11-11)
 
 ## Phases

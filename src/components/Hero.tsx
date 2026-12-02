@@ -3,7 +3,9 @@ import Reveal from '@/components/Reveal';
 import { profile } from '@/content/profile';
 import { socialLinks } from '@/lib/socials';
 import { ArrowRight, MapPin } from 'lucide-react';
-import meImage from '@/assets/meImage.jpg';
+// 320x320 (2x the 160px display box) — 22 KB vs 244 KB for the 1334px original,
+// which opengraph-image.tsx still uses at full size.
+import meImage from '@/assets/meImage-hero.jpg';
 
 // Spec §4: calm, dark, confident. One h1. The only gradient on the site is this one subtle hero glow.
 const Hero = () => (

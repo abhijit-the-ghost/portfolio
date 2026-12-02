@@ -72,7 +72,10 @@ const Projects = () => (
   <section id="projects" className="px-6 py-16">
     <div className="mx-auto max-w-5xl">
       <Reveal>
-        <h2 className="text-2xl font-semibold tracking-tight text-text">Projects</h2>
+        <div className="flex items-baseline gap-3">
+          <span aria-hidden="true" className="font-mono text-xs text-muted">03</span>
+          <h2 className="text-2xl font-semibold tracking-tight text-text">Projects</h2>
+        </div>
         <p className="mt-2 text-base text-muted">Selected work — React, TypeScript, Tailwind.</p>
       </Reveal>
 

@@ -8,7 +8,10 @@ const Contact = () => (
   <section id="contact" className="px-6 py-16">
     <div className="mx-auto max-w-5xl">
       <Reveal>
-        <h2 className="text-2xl font-semibold tracking-tight text-text">Contact</h2>
+        <div className="flex items-baseline gap-3">
+          <span aria-hidden="true" className="font-mono text-xs text-muted">05</span>
+          <h2 className="text-2xl font-semibold tracking-tight text-text">Contact</h2>
+        </div>
         <p className="mt-2 text-base text-muted">Open to work, collaborations, and conversations.</p>
       </Reveal>
 

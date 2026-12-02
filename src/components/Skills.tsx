@@ -32,7 +32,10 @@ const Skills = () => (
   <section id="skills" className="px-6 py-16">
     <div className="mx-auto max-w-5xl">
       <Reveal>
-        <h2 className="text-2xl font-semibold tracking-tight text-text">Skills</h2>
+        <div className="flex items-baseline gap-3">
+          <span aria-hidden="true" className="font-mono text-xs text-muted">02</span>
+          <h2 className="text-2xl font-semibold tracking-tight text-text">Skills</h2>
+        </div>
         <p className="mt-2 text-base text-muted">Core architecture stack — languages, frameworks, state, forms, build.</p>
       </Reveal>
 
