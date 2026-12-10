@@ -15,6 +15,7 @@ function ensurePlayer() {
   const enabled = saved !== null ? saved === 'true' : !reduced;
 
   player = createUISFX({
+    pack: 'zen',
     enabled,
     // cooldown stops hover spam when the mouse sweeps across project cards.
     cooldownMs: 60,
