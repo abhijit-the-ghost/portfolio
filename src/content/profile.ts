@@ -6,6 +6,8 @@ export const profile: Profile = {
   title: 'Frontend Engineer @Insight Workshop',
   headline:
     'Frontend Engineer @Insight Workshop | React, TypeScript, Tailwind | Clean UI/UX Systems, Lightweight State (Zustand), & Maintainable Web Architectures',
+  about:
+    'I code, game, binge-watch series, overthink, and joke a lot. I like building creative, interactive and maintainable UI and I want users to have better user interfaces.',
   location: 'Kathmandu, Nepal',
   email: 'abhijitguragain546@gmail.com',
   phone: '+977 9843999079',

@@ -28,7 +28,7 @@ Branch: migrate/next-tsx (created, local only) Next version: **16.4.6** (Turbopa
 - [ ] SKIP `src/data/terminal.js` (dead code — delete, don't convert)
 - [ ] SKIP `src/theme/ThemeProvider.jsx` (owner Q1: drop with light/dark theme system)
 
-New files: `src/content/{types.ts, profile.ts, projects.ts, skills.ts, experience.ts}` — `bioShort` exported from profile.ts (not in Profile type; note in report).
+New files: `src/content/{types.ts, profile.ts, projects.ts, skills.ts, experience.ts}` — `bioShort` exported from profile.ts (not in Profile type; note in report). `about` field added to Profile type + profile.ts (owner-supplied persona/about text from memory.md §1).
 
 ### Phase 3 — components → TSX (leaf first, ~5 per batch)
 
@@ -37,7 +37,7 @@ Batch A — DONE 2026-11-11 (Footer, Navbar, Skills, Projects, About):
 - [x] `src/components/Navbar.tsx` (kind: client; useState/useEffect, Motion; DEAD `scrolled` state + scroll effect REMOVED)
 - [x] `src/components/Skills.tsx` (kind: leaf; tiered Core/Working render; owner WIP `px-6` removal applied — stash@{0} still kept)
 - [x] `src/components/Projects.tsx` (kind: leaf; in-progress card renders as non-anchor + "In progress" chip; no invented URLs; role not rendered)
-- [x] `src/components/About.tsx` (kind: leaf; verbatim copy; dead `motion`/`siteConfig` imports dropped)
+- [x] `src/components/About.tsx` (kind: leaf; verbatim copy; dead `motion`/`siteConfig` imports dropped — **spec fix 2026-12-10**: hardcoded personality copy replaced with `profile.about`; "Shadcn UI" reference removed (not in stack); stock picsum photo added per memory.md site structure)
 - UNUSED primitives NOT converted (owner chose): `components/ui/Button.jsx`, `components/Button/Button.jsx`, `components/ui/Card.jsx` — pending Q2 (delete candidate in Phase 9)
 
 Batch B — DONE 2026-11-11 (Experience, Contact, Hero):

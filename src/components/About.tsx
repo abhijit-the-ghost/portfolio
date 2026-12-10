@@ -1,7 +1,9 @@
+import Image from 'next/image';
 import Reveal from '@/components/Reveal';
-import { Building2, Cpu, Zap } from 'lucide-react';
+import { profile } from '@/content/profile';
 
-// Wording: minimal and subtle (owner). Content from legacy + owner decisions; stat tiles border/radius per spec.
+// About — personality first, then the facts. Photo is a stock picsum placeholder
+// (owner to replace with a real photo). Copy comes from src/content/profile.ts.
 const About = () => (
   <section id="about" className="px-6 py-16">
     <div className="mx-auto max-w-5xl">
@@ -10,36 +12,27 @@ const About = () => (
       </Reveal>
 
       <Reveal delay={0.06}>
-        <div className="mt-8 rounded-xl border border-border bg-surface p-6 sm:p-10">
-          <div className="space-y-3 text-base leading-[1.6] text-muted">
-            <p>Frontend Engineer with 3+ years building responsive web applications with React and TypeScript. I focus on clean UI/UX and a maintainable frontend architecture.</p>
-            <p>At <strong className="font-semibold text-text">Insight Workshop</strong>, I build client applications with React and TypeScript — turning complex product requirements into clear, usable interfaces.</p>
-            <h3 className="pt-2 font-mono text-xs font-medium uppercase tracking-[0.2em] text-muted">Core architecture stack</h3>
-            <ul className="list-disc space-y-1 pl-5 text-sm">
-              <li><strong className="text-text">Languages:</strong> TypeScript, JavaScript (ES6+)</li>
-              <li><strong className="text-text">Frameworks & UI:</strong> React, Tailwind CSS, Shadcn UI, DaisyUI</li>
-              <li><strong className="text-text">State & Data:</strong> Zustand, TanStack Query (React Query)</li>
-              <li><strong className="text-text">Forms & Validation:</strong> React Hook Form, Zod</li>
-              <li><strong className="text-text">Build & Runtime:</strong> Vite, Bun, Node.js</li>
-            </ul>
-            <h3 className="pt-2 font-mono text-xs font-medium uppercase tracking-[0.2em] text-muted">What I’m building</h3>
-            <p>I’m currently building DSA Visualization — a browser-based workspace for learning data structures and algorithms through interactive visual explanations.</p>
-            <p>Always open to connecting with fellow engineers, designers, and tech enthusiasts.</p>
+        <div className="mt-8 flex flex-col lg:flex-row lg:items-start lg:gap-12 gap-8">
+          <div className="shrink-0 lg:w-64">
+            <div className="relative h-56 w-56 overflow-hidden rounded-2xl border border-border">
+              <Image
+                src={`https://picsum.photos/seed/abhijit-about/500/500`}
+                alt={profile.name}
+                width={500}
+                height={500}
+                className="object-cover object-top"
+              />
+            </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="rounded-xl border border-border bg-bg p-4">
-              <h3 className="flex items-center gap-2 text-sm font-semibold text-text"><Building2 className="h-4 w-4 text-accent" /> Current</h3>
-              <p className="mt-1.5 text-xs text-muted">Insight Workshop · Frontend Engineer</p>
-            </div>
-            <div className="rounded-xl border border-border bg-bg p-4">
-              <h3 className="flex items-center gap-2 text-sm font-semibold text-text"><Cpu className="h-4 w-4 text-accent" /> Stack</h3>
-              <p className="mt-1.5 text-xs text-muted">React · TypeScript · Tailwind · Zustand</p>
-            </div>
-            <div className="rounded-xl border border-border bg-bg p-4">
-              <h3 className="flex items-center gap-2 text-sm font-semibold text-text"><Zap className="h-4 w-4 text-accent" /> Building</h3>
-              <p className="mt-1.5 text-xs text-muted">DSA Visualization — interactive visual explanations</p>
-            </div>
+          <div className="flex-1 space-y-5">
+            <p className="text-base leading-[1.7] text-muted">
+              {profile.about}
+            </p>
+            <p className="mt-2 flex items-start gap-3 text-sm text-muted">
+              <span className="shrink-0 text-accent">{profile.location}</span>
+              <span>Frontend Engineer at Insight Workshop since March 2023.</span>
+            </p>
           </div>
         </div>
       </Reveal>
