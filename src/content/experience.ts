@@ -1,13 +1,7 @@
 import type { ExperienceItem } from './types';
 
-// Copied from legacy/src/data/experience.js (Insight Workshop is the only entry on the old site).
-// 'type: Full-time' and the "period" string had no slots in the target model and were dropped:
-//   - type (Full-time)  -> TODO(owner): add a `type` field to ExperienceItem if you want it shown
-//   - "· 3 yrs 7 mos"   -> tenure, derivable from start/end at render time
-// The three systems he works on cannot be named publicly — owner-supplied generic labels
-// (Digital Registry / Learning Management System / School Management System). Bullets apply
-// across all three (owner-confirmed 2026-11-11), so they are listed once on purpose.
-
+// All project names are real and confirmed OK to use publicly by the owner.
+// Bullets follow verb + what + result; no marketing words unless the owner supplied them.
 export const experience: ExperienceItem[] = [
   {
     company: 'Insight Workshop',
@@ -17,13 +11,47 @@ export const experience: ExperienceItem[] = [
     location: 'Bhanimandal-04 Lalitpur',
     projects: [
       {
-        name: 'Digital Registry · Learning Management System · School Management System',
+        name: 'LearnWithSpark',
         bullets: [
-          'Architect and maintain frontend features for web applications using React and TypeScript, with strict type safety.',
-          'Implemented TanStack Query to manage asynchronous server state, caching, and background data synchronization, reducing redundant API overhead.',
-          'Streamlined complex form workflows and enforced runtime data integrity by integrating React Hook Form with Zod validation schemas.',
-          'Designed and built responsive dashboard interfaces and interactive components (like complex modals and fee matrices) using Tailwind CSS.',
-          'Improved development workflows and reduced local build times across project ecosystems by transitioning legacy setups to Vite and Bun.',
+          'Created and deployed a multi-tenant learning management system at learnwithspark.com.',
+          'Fixed wildcard SSL issues with Certbot, connecting the platform to Cloudflare.',
+          'Integrated the Zoom Web SDK into the LMS.',
+          'Built a maintainable admin panel with a professional dashboard and chart libraries.',
+        ],
+      },
+      {
+        name: 'LevelUp',
+        bullets: [
+          'Worked on design-to-code transformation for levelup.com.np, a code learning platform.',
+          'Built a pixel-perfect responsive reference implementation from provided designs.',
+          'Implemented a responsive YouTube-recommendation-badge-style playlist in the learning platform.',
+        ],
+      },
+      {
+        name: 'NASSUSA',
+        bullets: [
+          'Created Django templates for nassusa.org, a Django-based organization website.',
+          'Built the contact page, donation page, and latest work page showcasing contributions.',
+        ],
+      },
+      {
+        name: 'Northstar School',
+        bullets: [
+          'Created and deployed the full frontend of northstar.edu.np — marketing and admin pages.',
+          'Built the admin page handling payroll, financials, student, teacher, staff, and result management.',
+        ],
+      },
+      {
+        name: 'Siddhartha Model School',
+        bullets: [
+          'Developed and deployed the marketing website at siddharthamodel.edu.np.',
+        ],
+      },
+      {
+        name: 'LISDR (Landless and Informal Settler Digital Registry)',
+        bullets: [
+          'Handled frontend development on lisdr.opmcm.gov.np, a Nepal government portal.',
+          'Resolved merge conflicts and wrote validation and schemas for all forms and nested forms.',
         ],
       },
     ],

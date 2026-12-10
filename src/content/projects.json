@@ -1,0 +1,63 @@
+{
+  "$schema": "../../tsconfig.json",
+  "comment": "Fill in the TODO(owner) fields as you add projects. Images use picsum.photos placeholders for now — replace with real screenshots later.",
+  "projects": [
+    {
+      "slug": "dsa-visualization",
+      "title": "DSA Visualization",
+      "summary": "A browser-based workspace for learning data structures and algorithms through interactive visual explanations.",
+      "description": "TODO(owner): write a case-study description for DSA Visualization.",
+      "stack": ["React", "TypeScript", "Vite", "Tailwind CSS", "DaisyUI"],
+      "status": "live",
+      "featured": true,
+      "role": "TODO(owner): your role on this project",
+      "links": {
+        "live": "https://dsa-visualization-delta.vercel.app/",
+        "code": "https://github.com/abhijit-the-ghost/dsa-visualization",
+        "codepen": null
+      },
+      "image": {
+        "src": "https://picsum.photos/seed/dsa-visualization/800/600",
+        "alt": "DSA Visualization project screenshot"
+      }
+    },
+    {
+      "slug": "lofi-digital-clock",
+      "title": "Lofi Digital Clock",
+      "summary": "A lofi-themed digital clock that changes theme based on time of day.",
+      "description": "TODO(owner): write a case-study description for the Lofi Digital Clock.",
+      "stack": ["React", "Tailwind CSS"],
+      "status": "live",
+      "featured": true,
+      "role": "TODO(owner): your role on this project",
+      "links": {
+        "live": "https://abhijit-the-ghost.github.io/lofi-digital-clock",
+        "code": "https://github.com/abhijit-the-ghost/lofi-digital-clock",
+        "codepen": null
+      },
+      "image": {
+        "src": "https://picsum.photos/seed/lofi-clock/800/600",
+        "alt": "Lofi Digital Clock project screenshot"
+      }
+    },
+    {
+      "slug": "TODO(owner): slug",
+      "title": "TODO(owner): project title",
+      "summary": "TODO(owner): one sentence what this project does",
+      "description": "TODO(owner): longer case-study description",
+      "stack": [],
+      "status": "in-progress",
+      "featured": false,
+      "role": "TODO(owner): your role",
+      "links": {
+        "live": null,
+        "code": "https://github.com/abhijit-the-ghost/",
+        "codepen": "https://codepen.io/Abhijit-Guragain-the-lessful/"
+      },
+      "image": {
+        "src": "https://picsum.photos/seed/todo/800/600",
+        "alt": "TODO(owner): project screenshot"
+      }
+    }
+  ]
+}

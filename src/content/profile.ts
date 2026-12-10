@@ -1,8 +1,6 @@
 import type { Profile } from './types';
 
-// Content copied verbatim from the old site (legacy/src/lib/site.js + legacy/src/data/site.js,
-// merged). Marketing wording kept as supplied — see open questions in PROGRESS.md / Q5.
-
+// Content supplied by the owner. Keep wording as given — never invent copy.
 export const profile: Profile = {
   name: 'Abhijit Guragain',
   title: 'Frontend Engineer @Insight Workshop',
@@ -10,6 +8,7 @@ export const profile: Profile = {
     'Frontend Engineer @Insight Workshop | React, TypeScript, Tailwind | Clean UI/UX Systems, Lightweight State (Zustand), & Maintainable Web Architectures',
   location: 'Kathmandu, Nepal',
   email: 'abhijitguragain546@gmail.com',
+  phone: '+977 9843999079',
   links: [
     { label: 'GitHub', href: 'https://github.com/abhijit-the-ghost/' },
     { label: 'LinkedIn', href: 'https://linkedin.com/in/abhijit-guragain/' },
