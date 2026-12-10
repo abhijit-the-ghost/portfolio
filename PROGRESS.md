@@ -50,6 +50,14 @@ Batch B — DONE 2026-11-11 (Experience, Contact, Hero):
 Batch C — homepage section order per memory.md (Hero → About → Selected work → Skills → Experience → Contact):
 - [x] `src/app/page.tsx` — homepage renders Hero, About, `<Projects featured ...>` (Selected Work, DSA first), Skills, Experience, Contact; all-projects Projects moved to Phase 4 listing page
 
+Batch D — game-menu polish (professional game menu feel, clean/tactile, not neon/not flashy):
+- [x] NEW `src/components/SectionHeading.tsx` — numbered step + title + intro, mono UI chrome
+- [x] `src/components/About.tsx` — SectionHeading "02 About", border-t panel separator
+- [x] `src/components/Skills.tsx` — SectionHeading "04 Skills" + intro, border-t panel separator, tier chips hover accent + active scale
+- [x] `src/components/Experience.tsx` — SectionHeading "05 Experience", border-t panel separator
+- [x] `src/components/Contact.tsx` — SectionHeading "06 Contact" + intro, border-t panel separator
+- [x] `src/components/Projects.tsx` — SectionHeading "03 Selected Work"/"Projects", border-t panel separator
+
 Phase 4 — Projects listing page + case studies (memory.md):
 - [x] `src/content/projects.ts` — synced with projects.json (DSA + Lofi featured, TODO placeholder); added `featured`, `description`, `codepen` fields per memory.md schema
 - [x] `src/content/types.ts` — Project type: `featured`, `description`, `codepen` fields added
