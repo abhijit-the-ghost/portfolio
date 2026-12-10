@@ -77,7 +77,6 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Visible focus ring in the accent color — spec §4 */
@@ -102,19 +101,11 @@ section[id] {
   }
 }
 
-/* Theme transition — growing circle expands from the toggle button */
-.theme-transition {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  background: var(--bg);
-  clip-path: circle(0% at var(--tt-x, 50%) var(--tt-y, 50%));
-  transition: clip-path 0.8s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.4s ease;
-  opacity: 0;
-}
-
-.theme-transition.expand {
-  clip-path: circle(160% at var(--tt-x, 50%) var(--tt-y, 50%));
-  opacity: 1;
+/* View Transitions — turn off the default cross-fade for theme switches so the
+   circular reveal is crisp (no old-theme bleed at the circle edge). */
+html:active-view-transition::view-transition-old(root),
+html:active-view-transition::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  display: block;
 }

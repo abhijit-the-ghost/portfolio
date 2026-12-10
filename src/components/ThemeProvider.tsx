@@ -9,10 +9,6 @@ interface ThemeContextType {
   resolvedTheme: 'light' | 'dark';
   setTheme: (next: Theme) => void;
   toggle: () => void;
-  isTransitioning: boolean;
-  setIsTransitioning: (v: boolean) => void;
-  clickPosition: { x: number; y: number } | null;
-  setClickPosition: (pos: { x: number; y: number } | null) => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -27,8 +23,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
     return 'system';
   });
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  const [clickPosition, setClickPosition] = useState<{ x: number; y: number } | null>(null);
 
   const resolvedTheme = useMemo(() => {
     if (theme === 'system') {
@@ -73,20 +67,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     return () => media.removeEventListener('change', handler);
   }, [theme, resolvedTheme]);
 
-  // Apply click position as CSS custom properties on the html element so the
-  // theme-transition overlay can grow from the toggle button location.
-  useEffect(() => {
-    if (typeof document === 'undefined') return;
-    const html = document.documentElement;
-    if (clickPosition) {
-      html.style.setProperty('--tt-x', `${clickPosition.x}px`);
-      html.style.setProperty('--tt-y', `${clickPosition.y}px`);
-    } else {
-      html.style.removeProperty('--tt-x');
-      html.style.removeProperty('--tt-y');
-    }
-  }, [clickPosition]);
-
   return (
     <ThemeContext.Provider
       value={{
@@ -94,19 +74,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         resolvedTheme,
         setTheme,
         toggle,
-        isTransitioning,
-        setIsTransitioning,
-        clickPosition,
-        setClickPosition,
       }}
     >
       {children}
-      {/* Theme transition overlay — growing circle expands from the toggle button */}
-      <div
-        id="theme-transition"
-        className={`theme-transition ${isTransitioning ? 'expand' : ''}`}
-        aria-hidden="true"
-      />
     </ThemeContext.Provider>
   );
 }
