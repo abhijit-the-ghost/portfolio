@@ -36,19 +36,19 @@ Batch A — DONE 2026-11-11 (Footer, Navbar, Skills, Projects, About):
 - [x] `src/components/Footer.tsx` (kind: leaf client; window.scrollTo handler; YEAR as build-time module const)
 - [x] `src/components/Navbar.tsx` (kind: client; useState/useEffect, Motion; DEAD `scrolled` state + scroll effect REMOVED)
 - [x] `src/components/Skills.tsx` (kind: leaf; tiered Core/Working render; owner WIP `px-6` removal applied — stash@{0} still kept)
-- [x] `src/components/Projects.tsx` (kind: leaf; in-progress card renders as non-anchor + "In progress" chip; no invented URLs; role not rendered)
-- [x] `src/components/About.tsx` (kind: leaf; verbatim copy; dead `motion`/`siteConfig` imports dropped — **spec fix 2026-12-10**: hardcoded personality copy replaced with `profile.about`; "Shadcn UI" reference removed (not in stack); stock picsum photo added per memory.md site structure)
+- [x] `src/components/Projects.tsx` (kind: leaf; supports `featured` prop for Selected Work + full listing; thumbnails via picsum; CodePen links; no invented URLs)
+- [x] `src/components/About.tsx` (kind: leaf; content-driven copy from profile.about; stock picsum photo per memory.md; Shadcn UI reference removed)
 - UNUSED primitives NOT converted (owner chose): `components/ui/Button.jsx`, `components/Button/Button.jsx`, `components/ui/Card.jsx` — pending Q2 (delete candidate in Phase 9)
 
 Batch B — DONE 2026-11-11 (Experience, Contact, Hero):
 - [x] `src/components/Experience.tsx` (kind: leaf; array model; bullets flattened; `type: Full-time` + tenure string dropped — no slots)
-- [x] `src/components/Contact.tsx` (kind: leaf; mailto + location + socials from content; CodePen filtered out — TODO(owner)/Q8)
-- [x] `src/components/Hero.tsx` (kind: leaf client; framer-motion entrance kept; `next/image` fill + object-top, priority; meImage.jpg copied to src/assets/)
+- [x] `src/components/Contact.tsx` (kind: leaf; mailto + **phone** + location + socials incl. LinkedIn/CodePen; **Download CV CTA** TODO(owner) — no CV file yet; CodePen real handle)
+- [x] `src/components/Hero.tsx` (kind: leaf client; CTAs per memory.md: "View Work" / "Download CV"; framer-motion entrance kept; `next/image` fill + object-top, priority; meImage.jpg copied to src/assets/)
 - NEW `src/lib/socials.ts` — shared label→icon map + `socialLinks` (filters TODO(owner) hrefs)
 - NEW `src/assets/meImage.jpg` — copied from legacy (original kept in legacy/)
 
-Batch C — nothing left to convert (all section components done in A+B):
-- [ ] Phase 4 consumes everything above (App.jsx / index.html equivalents: `src/app/layout.tsx`, `src/app/page.tsx`)
+Batch C — homepage section order per memory.md (Hero → About → Selected work → Skills → Experience → Contact):
+- [x] `src/app/page.tsx` — homepage renders Hero, About, `<Projects featured ...>` (Selected Work, DSA first), Skills, Experience, Contact; all-projects Projects moved to Phase 4 listing page
 
 Note: temp render check page removed (`src/app/dev/`); `src/app/_dev` is a private folder in App Router and NOT routable — the 5-component smoke test was done at `/dev`. `.next/dev` cache must be cleared if a route is deleted (stale validator.ts).
 

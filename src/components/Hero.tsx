@@ -41,13 +41,13 @@ const Hero = () => (
             href="#projects"
             className="inline-flex h-11 items-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-[#0B0F14] transition-colors hover:bg-accent/85"
           >
-            View work <ArrowRight className="h-4 w-4" />
+            View Work <ArrowRight className="h-4 w-4" />
           </a>
           <a
             href="#contact"
             className="inline-flex h-11 items-center rounded-xl border border-border px-5 text-sm font-semibold text-text transition-colors hover:border-accent/60"
           >
-            Contact
+            Download CV
           </a>
         </div>
 

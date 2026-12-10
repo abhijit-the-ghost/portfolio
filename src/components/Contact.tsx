@@ -1,9 +1,11 @@
 import Reveal from '@/components/Reveal';
-import { Mail, MapPin } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { profile } from '@/content/profile';
 import { socialLinks } from '@/lib/socials';
 
-// Server component. Socials from profile.links via socialLinks (CodePen included — real handle).
+// Server component. Contact details from src/content/profile.ts.
+// LinkedIn & CodePen render via socialLinks (profile.links).
+// CV download target is TODO(owner) — no CV file exists yet.
 const Contact = () => (
   <section id="contact" className="px-6 py-16">
     <div className="mx-auto max-w-5xl">
@@ -22,6 +24,9 @@ const Contact = () => (
               <Mail className="h-4 w-4" /> {profile.email}
             </a>
             <p className="flex items-center gap-2 text-sm text-muted">
+              <Phone className="h-4 w-4 text-accent" /> {profile.phone}
+            </p>
+            <p className="flex items-center gap-2 text-sm text-muted">
               <MapPin className="h-4 w-4 text-accent" /> {profile.location}
             </p>
           </div>
@@ -39,6 +44,14 @@ const Contact = () => (
                 <Icon className="h-5 w-5" />
               </a>
             ))}
+            {/* TODO(owner): add a real CV file and wire this "Download CV" link to it */}
+            <a
+              href="#"
+              className="flex h-11 w-fit items-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-[#0B0F14] transition-colors hover:bg-accent/85"
+              aria-label="Download CV"
+            >
+              Download CV
+            </a>
           </div>
         </div>
       </Reveal>

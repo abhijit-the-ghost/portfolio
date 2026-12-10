@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Hero from "@/components/Hero";
+import About from "@/components/About";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
 import Experience from "@/components/Experience";
-import About from "@/components/About";
 import Contact from "@/components/Contact";
 import { profile } from "@/content/profile";
 import { skills } from "@/content/skills";
@@ -32,7 +32,8 @@ const jsonLd = {
     .map((l) => l.href),
 };
 
-// Section order: Hero → About → Selected work → Skills → Experience → Contact (owner-reordered 2026-11-11).
+// Section order per memory.md: Hero → About → Selected work → Skills → Experience → Contact.
+// Selected Work renders only featured projects (DSA Visualization featured first).
 export default function Home() {
   return (
     <>
@@ -42,8 +43,8 @@ export default function Home() {
       />
       <Hero />
       <About />
+      <Projects featured heading="Selected Work" intro="Featured work — DSA Visualization leads the grid." />
       <Skills />
-      <Projects />
       <Experience />
       <Contact />
     </>

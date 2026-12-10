@@ -1,9 +1,10 @@
+import Image from 'next/image';
 import Reveal from '@/components/Reveal';
 import { ExternalLink, Github, ArrowRight } from 'lucide-react';
 import { projects } from '@/content/projects';
 import type { Project } from '@/content/types';
 
-type Props = {
+type ProjectCardProps = {
   p: Project;
   delay?: number;
 };
@@ -11,11 +12,24 @@ type Props = {
 const cardClass =
   'group block h-full rounded-xl border border-border bg-surface p-6 transition-colors hover:border-accent/50';
 
-const ProjectCard = ({ p, delay = 0 }: Props) => {
+const ProjectCard = ({ p, delay = 0 }: ProjectCardProps) => {
   // No invented URLs: card is interactive only when a live/code link exists.
   const href = p.links.live ?? p.links.code;
+  const thumb = p.image?.src ?? `https://picsum.photos/seed/project-${p.slug}/600/400`;
+  const thumbAlt = p.image?.alt ?? `Screenshot of ${p.title}`;
+
   const inner = (
     <>
+      <div className="relative h-36 mb-4 overflow-hidden rounded-xl border border-border">
+        <Image
+          src={thumb}
+          alt={thumbAlt}
+          width={600}
+          height={400}
+          className="object-cover object-top"
+          sizes="(min-width: 640px) 280px, 100vw"
+        />
+      </div>
       <div className="flex items-start justify-between gap-4">
         <h3 className="text-xl font-semibold tracking-tight text-text transition-colors group-hover:text-accent">
           {p.title}
@@ -37,16 +51,39 @@ const ProjectCard = ({ p, delay = 0 }: Props) => {
           </span>
         ))}
       </div>
-      <div className="mt-5 flex gap-4 text-xs font-medium text-muted">
+      <div className="mt-5 flex flex-wrap gap-3 text-xs font-medium text-muted">
         {p.links.code && (
-          <span className="flex items-center gap-1.5">
+          <a
+            href={p.links.code}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 rounded-xl border border-border px-2.5 py-1 text-text transition-colors hover:border-accent hover:text-accent"
+            aria-label={`Source for ${p.title}`}
+          >
             <Github className="h-3.5 w-3.5" /> Source
-          </span>
+          </a>
         )}
         {p.links.live && (
-          <span className="flex items-center gap-1.5">
+          <a
+            href={p.links.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 rounded-xl border border-border px-2.5 py-1 text-text transition-colors hover:border-accent hover:text-accent"
+            aria-label={`Live site for ${p.title}`}
+          >
             <ArrowRight className="h-3.5 w-3.5" /> Live
-          </span>
+          </a>
+        )}
+        {p.links.codepen && (
+          <a
+            href={p.links.codepen}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 rounded-xl border border-border px-2.5 py-1 text-text transition-colors hover:border-accent hover:text-accent"
+            aria-label={`CodePen for ${p.title}`}
+          >
+            CodePen
+          </a>
         )}
       </div>
     </>
@@ -68,21 +105,30 @@ const ProjectCard = ({ p, delay = 0 }: Props) => {
   );
 };
 
-const Projects = () => (
-  <section id="projects" className="px-6 py-16">
-    <div className="mx-auto max-w-5xl">
-      <Reveal>
-        <h2 className="text-2xl font-semibold tracking-tight text-text">Projects</h2>
-        <p className="mt-2 text-base text-muted">Selected work — React, TypeScript, Tailwind.</p>
-      </Reveal>
+type Props = {
+  /** When true, render only featured projects (Selected Work on the homepage). */
+  featured?: boolean;
+  heading?: string;
+  intro?: string;
+};
 
-      <div className="mt-8 grid gap-6 sm:grid-cols-2">
-        {projects.map((p, i) => (
-          <ProjectCard key={p.slug} p={p} delay={i * 0.06} />
-        ))}
+export default function Projects({ featured, heading = 'Projects', intro }: Props) {
+  const list = featured ? projects.filter((p) => p.featured) : projects;
+
+  return (
+    <section id="projects" className="px-6 py-16">
+      <div className="mx-auto max-w-5xl">
+        <Reveal>
+          <h2 className="text-2xl font-semibold tracking-tight text-text">{heading}</h2>
+          {intro && <p className="mt-2 text-base text-muted">{intro}</p>}
+        </Reveal>
+
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {list.map((p, i) => (
+            <ProjectCard key={p.slug} p={p} delay={i * 0.06} />
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
-);
-
-export default Projects;
+    </section>
+  );
+}
