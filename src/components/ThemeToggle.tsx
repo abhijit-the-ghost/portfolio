@@ -11,7 +11,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   const handleClick = useCallback(() => {
-    playSound('select');
+    playSound('press');
     const button = buttonRef.current;
     if (!button) return;
 
@@ -66,6 +66,10 @@ export default function ThemeToggle({ className }: { className?: string }) {
     });
   }, [toggle]);
 
+  const handleHover = () => {
+    playSound('hover');
+  };
+
   const isDark =
     theme === 'dark' ||
     (theme === 'system' &&
@@ -76,6 +80,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
     <button
       ref={buttonRef}
       onClick={handleClick}
+      onMouseEnter={handleHover}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       aria-pressed={isDark}
       className={`w-10 h-10 rounded-xl border border-border flex items-center justify-center transition-colors duration-200 hover:bg-accent/10 focus:outline-none active:scale-[0.95] ${className ?? ''}`}
