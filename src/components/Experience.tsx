@@ -1,4 +1,5 @@
 import Reveal from '@/components/Reveal';
+import SectionHeading from '@/components/SectionHeading';
 import { experience } from '@/content/experience';
 import { Building2, Calendar, MapPin } from 'lucide-react';
 
@@ -6,11 +7,9 @@ import { Building2, Calendar, MapPin } from 'lucide-react';
 // so the visual matches the old site. `type`/tenure strings have no slots in the model.
 
 const Experience = () => (
-  <section id="experience" className="px-6 py-16">
+  <section id="experience" className="px-6 py-16 border-t border-border">
     <div className="mx-auto max-w-5xl">
-      <Reveal>
-        <h2 className="text-2xl font-semibold tracking-tight text-text">Experience</h2>
-      </Reveal>
+      <SectionHeading number="05" title="Experience" />
 
       <Reveal delay={0.06}>
         <div className="mt-8 rounded-xl border border-border bg-surface p-6 sm:p-8">

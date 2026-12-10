@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Reveal from '@/components/Reveal';
+import SectionHeading from '@/components/SectionHeading';
 import { ExternalLink, Github, ArrowRight } from 'lucide-react';
 import { projects } from '@/content/projects';
 import type { Project } from '@/content/types';
@@ -116,12 +117,9 @@ export default function Projects({ featured, heading = 'Projects', intro }: Prop
   const list = featured ? projects.filter((p) => p.featured) : projects;
 
   return (
-    <section id="projects" className="px-6 py-16">
+    <section id="projects" className="px-6 py-16 border-t border-border">
       <div className="mx-auto max-w-5xl">
-        <Reveal>
-          <h2 className="text-2xl font-semibold tracking-tight text-text">{heading}</h2>
-          {intro && <p className="mt-2 text-base text-muted">{intro}</p>}
-        </Reveal>
+        <SectionHeading number="03" title={heading} intro={intro} />
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((p, i) => (

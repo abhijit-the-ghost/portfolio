@@ -1,4 +1,5 @@
 import Reveal from '@/components/Reveal';
+import SectionHeading from '@/components/SectionHeading';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { profile } from '@/content/profile';
 import { socialLinks } from '@/lib/socials';
@@ -7,13 +8,13 @@ import { socialLinks } from '@/lib/socials';
 // LinkedIn & CodePen render via socialLinks (profile.links).
 // CV download target is TODO(owner) — no CV file exists yet.
 const Contact = () => (
-  <section id="contact" className="px-6 py-16">
+  <section id="contact" className="px-6 py-16 border-t border-border">
     <div className="mx-auto max-w-5xl">
-      <Reveal>
-        <h2 className="text-2xl font-semibold tracking-tight text-text">Contact</h2>
-        <p className="mt-2 text-base text-muted">Open to work, collaborations, and conversations.</p>
-      </Reveal>
-
+      <SectionHeading
+        number="06"
+        title="Contact"
+        intro="Open to work, collaborations, and conversations."
+      />
       <Reveal delay={0.06}>
         <div className="mt-8 flex flex-col gap-8 rounded-xl border border-border bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div className="flex flex-col gap-4">

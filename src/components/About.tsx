@@ -1,16 +1,14 @@
 import Image from 'next/image';
 import Reveal from '@/components/Reveal';
+import SectionHeading from '@/components/SectionHeading';
 import { profile } from '@/content/profile';
 
 // About — personality first, then the facts. Photo is a stock picsum placeholder
 // (owner to replace with a real photo). Copy comes from src/content/profile.ts.
 const About = () => (
-  <section id="about" className="px-6 py-16">
+  <section id="about" className="px-6 py-16 border-t border-border">
     <div className="mx-auto max-w-5xl">
-      <Reveal>
-        <h2 className="text-2xl font-semibold tracking-tight text-text">About</h2>
-      </Reveal>
-
+      <SectionHeading number="02" title="About" />
       <Reveal delay={0.06}>
         <div className="mt-8 flex flex-col lg:flex-row lg:items-start lg:gap-12 gap-8">
           <div className="shrink-0 lg:w-64">
