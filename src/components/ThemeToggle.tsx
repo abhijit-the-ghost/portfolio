@@ -6,7 +6,7 @@ import { Sun, Moon } from 'lucide-react';
 import { useTheme } from '@/components/ThemeProvider';
 import { playSound } from '@/lib/sound';
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ className }: { className?: string }) {
   const { theme, toggle } = useTheme();
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -78,7 +78,7 @@ export default function ThemeToggle() {
       onClick={handleClick}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       aria-pressed={isDark}
-      className="w-10 h-10 rounded-xl border border-border flex items-center justify-center transition-colors duration-200 hover:bg-accent/10 focus:outline-none active:scale-[0.95]"
+      className={`w-10 h-10 rounded-xl border border-border flex items-center justify-center transition-colors duration-200 hover:bg-accent/10 focus:outline-none active:scale-[0.95] ${className ?? ''}`}
     >
       {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
     </button>

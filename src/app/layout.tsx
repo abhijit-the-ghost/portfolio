@@ -4,6 +4,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Sidebar from "@/components/Sidebar";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import ThemeToggle from "@/components/ThemeToggle";
 import { profile, bioShort } from "@/content/profile";
 import { skills } from "@/content/skills";
 import { siteUrl } from "@/lib/site";
@@ -79,6 +80,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         <Sidebar />
+        {/* Theme switcher — top right corner of the window */}
+        <ThemeToggle className="fixed top-6 right-6 z-50" />
         <main className="flex-1 flex flex-col overflow-y-auto bg-bg min-h-screen">
           {children}
         </main>
