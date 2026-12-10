@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
-import { monogram } from '@/lib/site';
 import ThemeToggle from '@/components/ThemeToggle';
 import { playSound } from '@/lib/sound';
 
@@ -30,50 +29,27 @@ export default function Sidebar() {
 
   return (
     <>
-      {/* Desktop sidebar — fixed on the left */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-64 border-r border-border bg-surface">
-        <div className="flex flex-col h-full">
-          {/* Logo / monogram */}
-          <div className="flex items-center justify-between px-6 py-8 border-b border-border">
-            <Link href="/" className="flex items-center gap-2" onClick={handleNavClick}>
-              <span className="grid h-9 w-9 place-items-center rounded-xl border border-border font-mono text-xs font-semibold text-accent">
-                {monogram}
+      {/* Desktop sidebar — fixed on the left, no background, navlinks vertically centered */}
+      <aside className="hidden lg:flex lg:flex-col lg:w-[260px] items-start justify-center min-h-screen px-8">
+        <nav className="w-full flex flex-col items-start space-y-1.5">
+          {menuItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={handleNavClick}
+              className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-mono transition-colors ${
+                isActive(item.href)
+                  ? 'bg-accent/10 border border-accent text-accent'
+                  : 'text-muted hover:text-text border-transparent'
+              }`}
+            >
+              <span className="w-6 text-[10px] font-medium text-muted">
+                {item.number}
               </span>
-              <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-text">
-                AG
-              </span>
+              {item.name}
             </Link>
-          </div>
-
-          {/* Vertical nav links */}
-          <nav className="flex-1 px-4 space-y-1">
-            {menuItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={handleNavClick}
-                className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-mono transition-colors ${
-                  isActive(item.href)
-                    ? 'bg-accent/10 border border-accent text-accent'
-                    : 'text-muted hover:bg-surface hover:text-text border-transparent'
-                }`}
-              >
-                <span className="w-6 text-[10px] font-medium text-muted">
-                  {item.number}
-                </span>
-                {item.name}
-              </Link>
-            ))}
-          </nav>
-
-          {/* Footer area */}
-          <div className="px-6 py-8 border-t border-border">
-            <ThemeToggle />
-            <p className="mt-4 text-[10px] font-mono text-muted">
-              Abhijit Guragain
-            </p>
-          </div>
-        </div>
+          ))}
+        </nav>
       </aside>
 
       {/* Mobile overlay */}
