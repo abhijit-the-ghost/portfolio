@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { navLinks, monogram } from '@/lib/site';
+import ThemeToggle from '@/components/ThemeToggle';
 
 // Spec §4: flat bar, 1px border, no glassmorphism, 12px radius, mono small-caps labels.
 const Navbar = () => {
@@ -30,14 +31,18 @@ const Navbar = () => {
           ))}
         </div>
 
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="grid h-10 w-10 place-items-center rounded-xl border border-border text-text transition-colors hover:bg-bg md:hidden"
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={mobileOpen}
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2 md:gap-3">
+          <ThemeToggle />
+
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="grid h-10 w-10 place-items-center rounded-xl border border-border text-text transition-colors hover:bg-bg md:hidden"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {mobileOpen && (

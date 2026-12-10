@@ -4,6 +4,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import { profile, bioShort } from "@/content/profile";
 import { skills } from "@/content/skills";
 import { siteUrl } from "@/lib/site";
@@ -67,17 +68,25 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
-        <header>
-          <Navbar />
-        </header>
-        <main className="relative z-10 flex-1">{children}</main>
-        <Footer />
-      </body>
-    </html>
+    <ThemeProvider>
+      <html
+        lang="en"
+        className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+        suppressHydrationWarning
+      >
+        <body className="min-h-full flex flex-col">
+          {/* No-JS fallback: Reveal mounts with inline opacity:0 (framer-motion SSR state).
+              Without this, every wrapped section is invisible when JS doesn't run. */}
+          <noscript>
+            <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
+          </noscript>
+          <header>
+            <Navbar />
+          </header>
+          <main className="relative z-10 flex-1">{children}</main>
+          <Footer />
+        </body>
+      </html>
+    </ThemeProvider>
   );
 }
