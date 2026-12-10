@@ -6,7 +6,11 @@ import { caseStudyFor } from '@/content/caseStudies';
 import { siteUrl } from '@/lib/site';
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  // Skip placeholder projects whose slug still contains TODO(owner) — the owner
+  // will replace it with a real slug before it becomes routable.
+  return projects
+    .filter((p) => !p.slug.includes('TODO'))
+    .map((p) => ({ slug: p.slug }));
 }
 
 // Unknown slug → notFound(). Static via generateStaticParams above.

@@ -50,6 +50,14 @@ Batch B — DONE 2026-11-11 (Experience, Contact, Hero):
 Batch C — homepage section order per memory.md (Hero → About → Selected work → Skills → Experience → Contact):
 - [x] `src/app/page.tsx` — homepage renders Hero, About, `<Projects featured ...>` (Selected Work, DSA first), Skills, Experience, Contact; all-projects Projects moved to Phase 4 listing page
 
+Phase 4 — Projects listing page + case studies (memory.md):
+- [x] `src/content/projects.ts` — synced with projects.json (DSA + Lofi featured, TODO placeholder); added `featured`, `description`, `codepen` fields per memory.md schema
+- [x] `src/content/types.ts` — Project type: `featured`, `description`, `codepen` fields added
+- [x] `src/components/Projects.tsx` — supports `featured` prop for Selected Work grid; thumbnails via picsum; CodePen links; no invented URLs
+- [x] `src/app/projects/page.tsx` — NEW full projects listing page (featured first, then all work); reads from projects.ts; TODO placeholders filtered out
+- [x] `src/app/projects/[slug]/page.tsx` — `generateStaticParams` filters out TODO placeholder slugs (invalid path chars break static export); case studies render when case-studies JSON exists
+- [x] Sitemap includes `/projects`, `/projects/dsa-visualization`, `/projects/lofi-digital-clock`
+
 Note: temp render check page removed (`src/app/dev/`); `src/app/_dev` is a private folder in App Router and NOT routable — the 5-component smoke test was done at `/dev`. `.next/dev` cache must be cleared if a route is deleted (stale validator.ts).
 
 Empty `src/components/SectionHeading/` — delete or ignore.
