@@ -66,6 +66,17 @@ Phase 4 — Projects listing page + case studies (memory.md):
 - [x] `src/app/projects/[slug]/page.tsx` — `generateStaticParams` filters out TODO placeholder slugs (invalid path chars break static export); case studies render when case-studies JSON exists
 - [x] Sitemap includes `/projects`, `/projects/dsa-visualization`, `/projects/lofi-digital-clock`
 
+Phase 6 — Polish / SFX (memory.md §16 Web Audio API + §106 respects prefers-reduced-motion):
+- [x] NEW `src/lib/sound.ts` — uisfx@0.4.0 singleton (`playSound`, `setSoundEnabled`, `isSoundEnabled`); `cooldownMs: 60` prevents hover spam; created lazily on first play (browser-only)
+- [x] NEW `src/components/SoundProvider.tsx` — mount-once client component syncing `prefers-reduced-motion` + `localStorage['portfolio-sfx']` to the uisfx player; returns null (no context needed — modules share state)
+- [x] `src/app/layout.tsx` — kept a Server Component (exports `metadata`); SoundProvider mounted in page.tsx instead
+- [x] `src/app/page.tsx` — mounts `<SoundProvider />` once; JSON-LD stays server-rendered outside it
+- [x] `src/components/ThemeToggle.tsx` — `playSound('select')` on theme toggle
+- [x] `src/components/Navbar.tsx` — `playSound('select')` on nav links; `playSound('press')` on menu toggle
+- [x] `src/components/Hero.tsx` — `playSound('press')` on CTAs; `playSound('select')` on social links
+- [x] `src/components/Projects.tsx` — `playSound('hover')` on project card enter (cooldown-gated)
+- [x] `src/components/Contact.tsx` — `playSound('press')` on mailto / Download CV; `playSound('select')` on social links
+
 Note: temp render check page removed (`src/app/dev/`); `src/app/_dev` is a private folder in App Router and NOT routable — the 5-component smoke test was done at `/dev`. `.next/dev` cache must be cleared if a route is deleted (stale validator.ts).
 
 Empty `src/components/SectionHeading/` — delete or ignore.

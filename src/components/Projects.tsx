@@ -1,9 +1,11 @@
+'use client';
 import Image from 'next/image';
 import Reveal from '@/components/Reveal';
 import SectionHeading from '@/components/SectionHeading';
 import { ExternalLink, Github, ArrowRight } from 'lucide-react';
 import { projects } from '@/content/projects';
 import type { Project } from '@/content/types';
+import { playSound } from '@/lib/sound';
 
 type ProjectCardProps = {
   p: Project;
@@ -93,7 +95,13 @@ const ProjectCard = ({ p, delay = 0 }: ProjectCardProps) => {
   if (href) {
     return (
       <Reveal delay={delay} className="h-full">
-        <a href={href} target="_blank" rel="noopener noreferrer" className={cardClass}>
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          onMouseEnter={() => playSound('hover')}
+          className={cardClass}
+        >
           {inner}
         </a>
       </Reveal>
@@ -101,7 +109,9 @@ const ProjectCard = ({ p, delay = 0 }: ProjectCardProps) => {
   }
   return (
     <Reveal delay={delay} className="h-full">
-      <div className={cardClass}>{inner}</div>
+      <div onMouseEnter={() => playSound('hover')} className={cardClass}>
+        {inner}
+      </div>
     </Reveal>
   );
 };

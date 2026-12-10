@@ -4,12 +4,14 @@ import { useCallback, useRef } from 'react';
 import { flushSync } from 'react-dom';
 import { Sun, Moon } from 'lucide-react';
 import { useTheme } from '@/components/ThemeProvider';
+import { playSound } from '@/lib/sound';
 
 export default function ThemeToggle() {
   const { theme, toggle } = useTheme();
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   const handleClick = useCallback(() => {
+    playSound('select');
     const button = buttonRef.current;
     if (!button) return;
 
