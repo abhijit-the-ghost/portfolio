@@ -21,7 +21,7 @@ export default function AntigravityBackground({
     <Antigravity
       className={className}
       style={{ ...style, zIndex: 0 }}
-      count={1200}
+      count={2500}
       magnetRadius={9}
       ringRadius={7}
       particleSize={0.9}

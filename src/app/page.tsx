@@ -58,7 +58,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <SoundProvider />
-      <main className="flex flex-col min-h-screen bg-bg text-text">
+      <main className="flex flex-col min-h-screen text-text">
         {/* Antigravity particle background — fills the viewport, theme-aware */}
         <div className="fixed inset-0 z-0 w-full h-full">
           <AntigravityBackground className="w-full h-full" />
