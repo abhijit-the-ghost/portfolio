@@ -9,12 +9,12 @@ const Hero = () => {
       id="hero"
       className="relative z-10 flex items-center justify-center min-h-[100dvh] w-full overflow-hidden"
     >
-      {/* Calligraphy name — centered, full focus */}
+      {/* Pixelated name — centered both vertically and horizontally relative to the window */}
       <motion.h1
-        initial={{ opacity: 0, y: 40, rotateX: 10 }}
-        animate={{ opacity: 1, y: 0, rotateX: 0 }}
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: [0.23, 1, 0.32, 1] }}
-        className={`font-dancing-script text-[clamp(3.5rem,14vw,7rem)] text-text leading-[1.05] text-center select-none`}
+        className={`font-pixel text-[clamp(2.5rem,12vw,6rem)] text-text leading-[1] text-center select-none tracking-wider`}
       >
         {profile.name}
       </motion.h1>

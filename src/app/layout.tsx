@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Inter, JetBrains_Mono, Dancing_Script } from "next/font/google";
+import { Inter, JetBrains_Mono, Press_Start_2P } from "next/font/google";
 import "./globals.css";
 import Sidebar from "@/components/Sidebar";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -19,9 +19,10 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
 });
 
-const dancingScript = Dancing_Script({
+const pressStart2P = Press_Start_2P({
+  weight: '400',
   subsets: ["latin"],
-  variable: "--font-dancing-script",
+  variable: "--font-pixel",
 });
 
 const defaultTitle = `${profile.name} — Frontend Engineer`;
@@ -75,7 +76,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} ${dancingScript.variable} h-full antialiased`}
+      className={`${inter.variable} ${jetbrainsMono.variable} ${pressStart2P.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <ThemeProvider>

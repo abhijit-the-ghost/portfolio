@@ -55,7 +55,7 @@
   --color-accent: var(--accent);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-dancing-script: var(--font-dancing-script);
+  --font-pixel: var(--font-pixel);
   /* spec type scale: 14 / 16 / 20 / 30 / 48 / 64 — hero uses clamp() */
   --text-sm: 0.875rem;   /* 14px */
   --text-base: 1rem;     /* 16px */
