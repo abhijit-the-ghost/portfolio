@@ -1,21 +1,32 @@
 import type { Metadata } from "next";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Projects from "@/components/Projects";
-import Skills from "@/components/Skills";
-import Experience from "@/components/Experience";
-import Contact from "@/components/Contact";
 import SoundProvider from "@/components/SoundProvider";
 import { profile } from "@/content/profile";
 import { skills } from "@/content/skills";
 import { siteUrl } from "@/lib/site";
 
-// Canonical for the home page (title/description come from the layout defaults).
 export const metadata: Metadata = {
+  title: `${profile.name} — Frontend Engineer`,
+  description:
+    "Frontend Engineer building creative, interactive and maintainable UI. Based in Kathmandu, Nepal.",
   alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: `${siteUrl}/`,
+    title: `${profile.name} — Frontend Engineer`,
+    description:
+      "Frontend Engineer building creative, interactive and maintainable UI. Based in Kathmandu, Nepal.",
+    siteName: profile.name,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${profile.name} — Frontend Engineer`,
+    description:
+      "Frontend Engineer building creative, interactive and maintainable UI. Based in Kathmandu, Nepal.",
+  },
 };
 
-// schema.org Person — every value is a fact from src/content/*.ts.
+// schema.org Person
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -33,8 +44,6 @@ const jsonLd = {
     .map((l) => l.href),
 };
 
-// Section order per memory.md: Hero → About → Selected work → Skills → Experience → Contact.
-// Selected Work renders only featured projects (DSA Visualization featured first).
 export default function Home() {
   return (
     <>
@@ -44,11 +53,6 @@ export default function Home() {
       />
       <SoundProvider />
       <Hero />
-      <About />
-      <Projects featured heading="Selected Work" intro="Featured work — DSA Visualization leads the grid." />
-      <Skills />
-      <Experience />
-      <Contact />
     </>
   );
 }
