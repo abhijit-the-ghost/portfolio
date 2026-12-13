@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="g6" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2b193d"/>
+      <stop offset="55%" stop-color="#141833"/>
+      <stop offset="100%" stop-color="#0f2f3f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#g6)"/>
+  <rect x="44" y="42" width="712" height="416" rx="14" fill="#0a0a0f" fill-opacity="0.72" stroke="#ffffff" stroke-opacity="0.12"/>
+  <!-- Digital clock display -->
+  <rect x="170" y="108" width="460" height="175" rx="20" fill="#141426" stroke="#7c5cff" stroke-opacity="0.4" stroke-width="2"/>
+  <text x="400" y="214" text-anchor="middle" fill="#00e0b8" font-family="ui-monospace, monospace" font-size="74" font-weight="700">18:35</text>
+  <text x="400" y="254" text-anchor="middle" fill="#9a9ab0" font-family="ui-monospace, monospace" font-size="14">LOFI AMBIENT THEME · TIME-ADAPTIVE</text>
+  <rect x="210" y="340" width="380" height="72" rx="12" fill="#0a0a0f" fill-opacity="0.88" stroke="#ffffff" stroke-opacity="0.12"/>
+  <text x="400" y="372" text-anchor="middle" fill="#e8e8ef" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700">Lofi Digital Clock</text>
+  <text x="400" y="396" text-anchor="middle" fill="#9a9ab0" font-family="ui-monospace, monospace" font-size="12">Screenshot Placeholder · Personal Project</text>
+</svg>

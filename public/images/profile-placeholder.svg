@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" fill="none">
+  <rect width="640" height="800" fill="#13131c"/>
+  <g opacity="0.08" stroke="#e8e8ef" stroke-width="1">
+    <path d="M0 160H640M0 320H640M0 480H640M0 640H640"/>
+    <path d="M160 0V800M320 0V800M480 0V800"/>
+  </g>
+  <circle cx="320" cy="270" r="100" fill="#1b1b29" stroke="#7c5cff" stroke-width="2"/>
+  <circle cx="320" cy="260" r="44" fill="#29293e"/>
+  <path d="M214 445C214 384 261 342 320 342C379 342 426 384 426 445V488H214V445Z" fill="#1b1b29" stroke="#14b8a6" stroke-width="2"/>
+  <rect x="130" y="548" width="380" height="88" rx="14" fill="#0b0b10" stroke="#ffffff" stroke-opacity="0.12"/>
+  <text x="320" y="586" text-anchor="middle" fill="#ededf5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="600">Your Portrait Here</text>
+  <text x="320" y="614" text-anchor="middle" fill="#9b9bb0" font-family="ui-monospace, monospace" font-size="12">public/images/profile-placeholder.svg</text>
+</svg>

@@ -5,70 +5,72 @@
   default: true;
   prefersdark: true;
   color-scheme: dark;
-  --color-base-100: #0a0a0f;
-  --color-base-200: #12121c;
-  --color-base-300: #1f2937;
-  --color-base-content: #e8e8ef;
-  --color-primary: #7c5cff;
-  --color-primary-content: #ffffff;
-  --color-secondary: #00e0b8;
-  --color-secondary-content: #0a0a0f;
-  --color-accent: #7c5cff;
-  --color-accent-content: #ffffff;
-  --color-neutral: #12121c;
-  --color-neutral-content: #e8e8ef;
+  --color-base-100: #0b0c0f;
+  --color-base-200: #14161b;
+  --color-base-300: #23262f;
+  --color-base-content: #f3f1ed;
+  --color-primary: #e09f3e;
+  --color-primary-content: #0b0c0f;
+  --color-secondary: #2dd4bf;
+  --color-secondary-content: #0b0c0f;
+  --color-accent: #e09f3e;
+  --color-accent-content: #0b0c0f;
+  --color-neutral: #14161b;
+  --color-neutral-content: #f3f1ed;
 }
 
-/* Dark theme (default) */
+/* Dark theme (default) — obsidian charcoal, warm brushed gold, muted teal */
 :root,
 [data-theme="dark"] {
-  --bg: #0b0b10;
-  --bg2: #111118;
-  --card: #13131c;
-  --surface: #13131c;
-  --text: #ededf5;
-  --muted: #9b9bb0;
-  --accent: #7c5cff;
-  --accent-hover: #6a48f5;
-  --accent-text: #a594ff;
-  --accent2: #14b8a6;
+  --bg: #0b0c0f;
+  --bg2: #111318;
+  --card: #15181f;
+  --surface: #15181f;
+  --text: #f3f1ed;
+  --muted: #9ca3af;
+  --accent: #e09f3e;
+  --accent-hover: #ebb158;
+  --accent-fg: #0b0c0f;
+  --accent-text: #eab25c;
+  --accent2: #2dd4bf;
   --border: rgba(255, 255, 255, 0.09);
-  --nav-bg: rgba(11, 11, 16, 0.85);
-  --menu-bg: rgba(11, 11, 16, 0.98);
+  --nav-bg: rgba(11, 12, 15, 0.86);
+  --menu-bg: rgba(11, 12, 15, 0.98);
   --chip-bg: rgba(255, 255, 255, 0.045);
   --btn-ghost-bg: rgba(255, 255, 255, 0.03);
-  --code-bg: #11111a;
-  --code-text: #d1d5e8;
-  --code-comment: #6e7291;
-  --code-keyword: #f472b6;
+  --code-bg: #12141a;
+  --code-text: #e2e4ea;
+  --code-comment: #767d8e;
+  --code-keyword: #f0b454;
   --code-string: #2dd4bf;
-  --shadow: 0 20px 45px -24px rgba(0, 0, 0, 0.65);
+  --shadow: 0 20px 45px -24px rgba(0, 0, 0, 0.72);
   color-scheme: dark;
 }
 
-/* Light theme */
+/* Light theme — warm alabaster paper, deep bronze amber, forest teal */
 [data-theme="light"] {
-  --bg: #f8fafc;
+  --bg: #faf9f6;
   --bg2: #ffffff;
   --card: #ffffff;
   --surface: #ffffff;
-  --text: #0f172a;
-  --muted: #475569;
-  --accent: #5b3df5;
-  --accent-hover: #4a2ce0;
-  --accent-text: #5b3df5;
-  --accent2: #0d9488;
-  --border: rgba(15, 23, 42, 0.1);
-  --nav-bg: rgba(248, 250, 252, 0.88);
-  --menu-bg: rgba(248, 250, 252, 0.98);
-  --chip-bg: rgba(15, 23, 42, 0.04);
-  --btn-ghost-bg: rgba(15, 23, 42, 0.03);
-  --code-bg: #0f172a;
-  --code-text: #e2e8f0;
-  --code-comment: #94a3b8;
-  --code-keyword: #f472b6;
+  --text: #141519;
+  --muted: #525866;
+  --accent: #b45309;
+  --accent-hover: #92400e;
+  --accent-fg: #ffffff;
+  --accent-text: #b45309;
+  --accent2: #0f766e;
+  --border: rgba(20, 21, 25, 0.11);
+  --nav-bg: rgba(250, 249, 246, 0.88);
+  --menu-bg: rgba(250, 249, 246, 0.98);
+  --chip-bg: rgba(20, 21, 25, 0.045);
+  --btn-ghost-bg: rgba(20, 21, 25, 0.03);
+  --code-bg: #14161b;
+  --code-text: #e8eaef;
+  --code-comment: #949ba8;
+  --code-keyword: #f0b454;
   --code-string: #2dd4bf;
-  --shadow: 0 20px 45px -24px rgba(15, 23, 42, 0.12);
+  --shadow: 0 20px 45px -24px rgba(20, 21, 25, 0.12);
   color-scheme: light;
 }
 
@@ -117,7 +119,7 @@
 
   ::selection {
     background: var(--accent);
-    color: #fff;
+    color: var(--accent-fg);
   }
 
   :focus-visible {
@@ -458,7 +460,7 @@ nav#nav.scrolled {
 
 .btn-primary {
   background: var(--accent);
-  color: #ffffff;
+  color: var(--accent-fg);
   border: 1px solid transparent;
 }
 
@@ -519,6 +521,7 @@ nav#nav.scrolled {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 15%;
   display: block;
 }
 
@@ -726,7 +729,7 @@ section {
 
 .code-body .k { color: var(--code-keyword); }
 .code-body .s { color: var(--code-string); }
-.code-body .f { color: #a78bfa; }
+.code-body .f { color: var(--accent-text); }
 .code-body .c { color: var(--code-comment); }
 
 /* ---------- Skills ---------- */

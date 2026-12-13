@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Navbar from "@/components/Navbar";
 import Experience from "@/components/Experience";
-import SoundProvider from "@/components/SoundProvider";
+import Footer from "@/components/Footer";
+import FxInit from "@/components/FxInit";
 import { profile } from "@/content/profile";
 import { siteUrl } from "@/lib/site";
 
@@ -22,8 +24,12 @@ export const metadata: Metadata = {
 export default function ExperiencePage() {
   return (
     <>
-      <SoundProvider />
-      <Experience />
+      <Navbar />
+      <div style={{ paddingTop: "3.5rem" }}>
+        <Experience />
+      </div>
+      <Footer />
+      <FxInit />
     </>
   );
 }

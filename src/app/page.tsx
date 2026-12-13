@@ -35,7 +35,6 @@ export const metadata: Metadata = {
   },
 };
 
-// schema.org Person
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -60,22 +59,14 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div id="progressBar"></div>
-      <div className="cursor-dot"></div>
-      <div className="cursor-ring"></div>
-      <div className="grain"></div>
-      <div className="orb orb-1"></div>
-      <div className="orb orb-2"></div>
-      <div className="orb orb-3"></div>
 
+      {/* Text-only preloader (no progress bar or counter) */}
       <div id="preloader">
         <div className="pre-name">
-          <span>Abhijit&nbsp;Guragain<span className="grad">.</span></span>
+          <span>
+            Abhijit&nbsp;Guragain<span className="accent-dot">.</span>
+          </span>
         </div>
-        <div className="pre-bar">
-          <div className="pre-bar-fill"></div>
-        </div>
-        <div className="pre-count">0%</div>
       </div>
 
       <Navbar />
@@ -89,10 +80,6 @@ export default function Home() {
       <Contact />
       <Footer />
 
-      {/* Initializes Lenis + GSAP (loaded via CDN in layout.tsx) and runs all
-          sample.html motion: preloader, hero entrance, stat counters, scroll
-          reveals, parallax orbs, scroll progress, custom cursor, magnetic
-          buttons, marquee loop, mobile menu. */}
       <FxInit />
     </>
   );

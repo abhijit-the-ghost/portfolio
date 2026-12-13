@@ -1,14 +1,20 @@
-// Contact — ported from sample.html. Pure markup; motion is driven by FxInit.
+import { ArrowRight, FileDown, Mail, Phone } from "lucide-react";
+import { profile } from "@/content/profile";
+import { socialLinks } from "@/lib/socials";
+
+// Contact — clean heading, direct contact + CV + social links (no website URL).
 export default function Contact() {
   return (
     <section id="contact">
       <div className="section-head reveal">
-        <span className="section-idx">06</span>
-        <h2 className="section-title">Contact<span className="dot">.</span></h2>
+        <h2 className="section-title">
+          Contact<span className="dot">.</span>
+        </h2>
       </div>
       <div className="contact-box reveal">
         <div className="contact-title">
-          Let’s build something <span className="grad">great</span> together.
+          Let’s build something <span className="accent-dot">great</span>{" "}
+          together.
         </div>
         <p className="contact-sub">
           I’m open to new opportunities, freelance projects, and interesting
@@ -16,42 +22,41 @@ export default function Contact() {
           I’ll get back to you within a day.
         </p>
         <div className="contact-links">
-          <a className="c-link" href="mailto:abhijitguragain546@gmail.com">
-            ✉️ abhijitguragain546@gmail.com
-          </a>
-          <a className="c-link" href="tel:+9779843999079">
-            📞 +977 9843999079
+          <a className="c-link" href={`mailto:${profile.email}`}>
+            <Mail size={16} strokeWidth={1.8} aria-hidden="true" />
+            <span>{profile.email}</span>
           </a>
           <a
             className="c-link"
-            href="https://github.com/abhijit-the-ghost"
-            target="_blank"
-            rel="noopener"
+            href={`tel:${profile.phone.replace(/\s+/g, "")}`}
           >
-            💻 GitHub
+            <Phone size={16} strokeWidth={1.8} aria-hidden="true" />
+            <span>{profile.phone}</span>
           </a>
           <a
             className="c-link"
-            href="https://www.linkedin.com/in/abhijit-guragain"
-            target="_blank"
-            rel="noopener"
+            href="/cv/Abhijit_Guragain_Resume.pdf"
+            download="Abhijit_Guragain_Resume.pdf"
           >
-            🔗 LinkedIn
+            <FileDown size={16} strokeWidth={1.8} aria-hidden="true" />
+            <span>Download CV</span>
           </a>
-          <a
-            className="c-link"
-            href="https://abhijitguragain.com.np"
-            target="_blank"
-            rel="noopener"
-          >
-            🌐 abhijitguragain.com.np
-          </a>
+          {socialLinks.map(({ label, href, Icon }) => (
+            <a
+              key={label}
+              className="c-link"
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon size={16} strokeWidth={1.8} aria-hidden="true" />
+              <span>{label}</span>
+            </a>
+          ))}
         </div>
-        <a
-          className="big-mail"
-          href="mailto:abhijitguragain546@gmail.com"
-        >
-          Say hello →
+        <a className="big-mail" href={`mailto:${profile.email}`}>
+          <span>Say hello</span>
+          <ArrowRight size={22} strokeWidth={2} aria-hidden="true" />
         </a>
       </div>
     </section>

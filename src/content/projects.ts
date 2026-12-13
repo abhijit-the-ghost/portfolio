@@ -21,8 +21,8 @@ export const projects: Project[] = [
       code: 'https://github.com/abhijit-the-ghost/dsa-visualization',
     },
     image: {
-      src: 'https://picsum.photos/seed/dsa-visualization/800/600',
-      alt: 'DSA Visualization project screenshot',
+      src: '/images/projects/dsa-visualization.svg',
+      alt: 'DSA Visualization project preview placeholder',
     },
   },
   {
@@ -39,8 +39,8 @@ export const projects: Project[] = [
       code: 'https://github.com/abhijit-the-ghost/lofi-digital-clock',
     },
     image: {
-      src: 'https://picsum.photos/seed/lofi-clock/800/600',
-      alt: 'Lofi Digital Clock project screenshot',
+      src: '/images/projects/lofi-clock.svg',
+      alt: 'Lofi Digital Clock project preview placeholder',
     },
   },
   {

@@ -143,6 +143,25 @@ Setup (before Phase 0):
 - `src/sections/Skills.jsx` stashed (`stash@{0}`)
 - AGENTS.md §2 updated for Tailwind v4 + DaisyUI v5
 
+## Batch report — Footer rebuild (2026-12-13)
+
+Committed as `3bcae31` on `migrate/next-tsx`. 2 files changed.
+
+### What changed
+Rebuilt `src/components/Footer.tsx` + its CSS in `src/app/globals.css` to match the project's learned design language (tokens, typography, hover states, spacing) instead of the inherited three-column utility layout:
+
+- Brand block: `BrandMarkIcon` + name (Space Grotesk bold), role line, location (JetBrains Mono small, `--accent2`, uppercase)
+- Quick nav: About / Experience / Projects / Contact / Download CV as pill-styled links with `--muted` → `--text` hover
+- Connect block: socials (34px pill buttons, ghost bg, `--border`, `--muted`→`--text`/`--accent` hover + lift), copyright year (`new Date().getFullYear()`), email mailto link (`--accent2` hover)
+- Layout: 3-col grid (`1fr 260px 1fr`) collapsing to 1 col at ≤900px; footer bg `--bg2`, top border `--border`, padding `clamp(56px, 8vh, 96px) clamp(20px, 6vw, 80px)`; max-width 1024px centered
+- No new dependencies; no `any`; strict TypeScript clean
+
+### Gates
+- `bunx tsc --noEmit` — clean
+- `bun run lint` — 0 errors
+- `bun run build` — exit 0, all 15 routes prerendered
+- Smoke test `http://localhost:3000/` — "All rights reserved" ×1, "Download CV" ×1, footer email ×1 present in HTML
+
 ## Batch report — sample.html port (2026-12-13)
 
 Committed as `f0bb391` on `migrate/next-tsx`. 14 files changed, 1275 insertions, 526 deletions.
@@ -197,10 +216,33 @@ Committed as `f0bb391` on `migrate/next-tsx`. 14 files changed, 1275 insertions,
 - `sample.html`, `src/app/fonts/` (untracked, pre-existing)
 
 ### Open questions for owner
-- `src/components/Sidebar.tsx`, `ThemeProvider.tsx`, `SoundProvider.tsx`,
-  `AntigravityBackground.tsx`, `src/app/skills|about|contact|experience|projects`
-  route pages still exist from the prior design — keep or remove?
-- Hero name font: sample.html uses Space Grotesk; current `globals.css` maps
-  `--font-hero` to Orenza (self-hosted demo). Confirm which face to use.
-- `caseStudies.ts` + `/projects/[slug]` case-study pages — keep alongside the
-  sample.html Projects section?
+- `src/app/fonts/` (Orenza font) is unused now that `sample.html` Space Grotesk / Inter / JetBrains Mono typography is active — keep or remove?
+- Replace placeholder images in `public/images/` (`profile-placeholder.svg`, `about-placeholder.svg`, `public/images/projects/*.svg`) and `public/cv/Abhijit-Guragain-CV.pdf` with your real photos, screenshots, and full CV PDF.
+
+## Batch report — sample.html fix + images + CV download + personal projects (2026-12-13)
+
+### Root causes fixed from the earlier `sample.html` port
+- **Removed Antigravity & old layout chrome**: deleted `Antigravity.tsx`, `Antigravity.css`, `AntigravityBackground.tsx`, `Sidebar.tsx`, `ThemeToggle.tsx`, `ThemeProvider.tsx`, `SoundProvider.tsx`, `src/lib/sound.ts`; removed `<Sidebar />`, `<ThemeToggle />`, and `flex-row` wrapper from `src/app/layout.tsx`.
+- **Fixed missing `--card` token & Tailwind v4 reset conflict**: added `--card: #12121c` to `src/app/globals.css` (cards were previously transparent) and wrapped CSS resets inside `@layer base`.
+- **Fixed `FxInit.tsx` & `Navbar.tsx`**: switched GSAP/ScrollTrigger/Lenis CDN scripts to `next/script` (`afterInteractive`), added polling + 1.8s fail-safe fallback + `prefers-reduced-motion` bypass so `#preloader` never gets stuck, added full React 19 Strict Mode cleanup (marquee clone guard, RAF/Lenis/ScrollTrigger cleanup), removed duplicate `#burger` listener so React owns `menuOpen`, and gated custom cursor on `(hover: hover) and (pointer: fine)`.
+
+### Additions requested by owner
+- **Image placeholders** (`public/images/`):
+  - Hero portrait slot (`public/images/profile-placeholder.svg`) in a responsive 2-column `.hero-grid`.
+  - About workspace/photo slot (`public/images/about-placeholder.svg`) above the `developer.ts` card.
+  - Project preview slots (`public/images/projects/{lisdr,northstar,learnwithspark,siddhartha,dsa-visualization,lofi-clock}.svg`) inside `.browser-mock` and personal project cards.
+- **CV download** (`public/cv/Abhijit-Guragain-CV.pdf`): valid downloadable placeholder PDF linked from Navbar (`CV ↓` + mobile menu), Hero (`Download CV ↓`), Experience header (`Download CV ↓`), and Contact (`Download CV`).
+- **Personal projects** (`#personal-projects` in `Projects.tsx` + `/projects` + `/projects/[slug]`): reads non-TODO entries from `src/content/projects.ts` (`DSA Visualization`, `Lofi Digital Clock`) alongside a GitHub & CodePen card.
+- **Sub-pages updated**: `about`, `skills`, `experience`, `contact`, `projects`, `projects/[slug]` updated to remove `SoundProvider` and match the `sample.html` dark layout.
+- **Icons pass**: Replaced all raw emojis/arrows with `BrandMarkIcon` + Heroicons outline SVGs in `src/assets/icons.tsx` and `lucide-react` icons (`src/lib/socials.ts` + action/UI icons across `Navbar`, `Hero`, `Skills`, `Experience`, `Projects`, `Education`, `Contact`, `Footer`, and `projects` pages).
+- **Clean-up & theme switcher pass**:
+  - Merged `LevelUp` inside `Insight Workshop`'s timeline item in `Experience.tsx`.
+  - Removed grainy overlay, ambient gradient orbs, rainbow `.grad` text/button gradients, custom cursor, scroll-down cue, progress bar, `Let's talk` CTA, About photo, `01..06` numeric heading prefixes, and the template GitHub/CodePen card.
+  - Restored `ThemeProvider.tsx` + `ThemeToggle.tsx` in `Navbar.tsx` with clean Dark/Light CSS variable tokens and no-flash init script in `layout.tsx`.
+  - Added scroll-based active nav-link highlighting in `Navbar.tsx`.
+  - Hero now has only two CTAs (`View my work`, `Download CV`), compact vertical rhythm so all 4 stats fit above the laptop fold, and fixed `line-height: 1.1` + `.line` descender padding so `g` never clips.
+  - Preloader shows text only (`Abhijit Guragain.`) and fades out cleanly (no upward wipe) into the hero; fixed `.pre-name > span` and `.hero h1 .line > span` direct-child selectors so the inner `.accent-dot` span doesn't double-animate.
+  - Personal project cards compacted (`minmax(280px, 360px)`, `164px` thumbnail height, tighter padding).
+  - View Transition theme wipe fixed: disabled default crossfade (`::view-transition-old/new(root)` `animation: none; mix-blend-mode: normal`), added `html.theme-switching` transition suppression during snapshot capture, and tuned `550ms cubic-bezier(0.22, 1, 0.36, 1)` circular reveal.
+  - Custom geometric AG logo (`src/app/icon.svg`, `public/favicon.svg`, `BrandMarkIcon` in `src/assets/icons.tsx`), structured `Footer.tsx` (brand lockup, quick nav + CV, email + social icon buttons), and removed website URL from `Contact.tsx`.
+  - Tailored palette to match `public/images/image.png`: Obsidian charcoal (`#0b0c0f`) / Warm alabaster (`#faf9f6`) with brushed gold (`#e09f3e` / `#b45309`) and muted teal (`#2dd4bf` / `#0f766e`).

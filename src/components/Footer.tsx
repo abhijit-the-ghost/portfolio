@@ -1,14 +1,14 @@
-import Link from 'next/link';
-import { Mail } from 'lucide-react';
-import { BrandMarkIcon } from '@/assets/icons';
-import { profile } from '@/content/profile';
-import { socialLinks } from '@/lib/socials';
+import Link from "next/link";
+import { Mail } from "lucide-react";
+import { BrandMarkIcon } from "@/assets/icons";
+import { profile } from "@/content/profile";
+import { socialLinks } from "@/lib/socials";
 
 const quickLinks = [
-  { label: 'About', href: '/#about' },
-  { label: 'Experience', href: '/#experience' },
-  { label: 'Projects', href: '/#projects' },
-  { label: 'Contact', href: '/#contact' },
+  { label: "About", href: "/#about" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export default function Footer() {
@@ -18,7 +18,11 @@ export default function Footer() {
     <footer className="site-footer" aria-label="Site footer">
       <div className="footer-inner">
         <div className="footer-brand">
-          <Link href="/#top" className="footer-logo" aria-label={`${profile.name} home`}>
+          <Link
+            href="/#top"
+            className="footer-logo"
+            aria-label={`${profile.name} home`}
+          >
             <BrandMarkIcon width={26} height={26} />
             <span>{profile.name}</span>
           </Link>
@@ -37,8 +41,8 @@ export default function Footer() {
             ))}
             <li>
               <a
-                href="/cv/Abhijit-Guragain-CV.pdf"
-                download="Abhijit-Guragain-CV.pdf"
+                href="/cv/Abhijit_Guragain_Resume.pdf"
+                download="Abhijit_Guragain_Resume.pdf"
                 className="footer-nav-link"
               >
                 Download CV
@@ -49,6 +53,13 @@ export default function Footer() {
 
         <div className="footer-connect">
           <div className="footer-socials">
+            <a
+              href={`mailto:${profile.email}`}
+              aria-label="Email"
+              className="footer-social-btn"
+            >
+              <Mail size={16} strokeWidth={1.8} aria-hidden="true" />
+            </a>
             {socialLinks.map(({ label, href, Icon }) => (
               <a
                 key={label}
@@ -62,11 +73,9 @@ export default function Footer() {
               </a>
             ))}
           </div>
-          <p className="footer-copyright">© {year} {profile.name}. All rights reserved.</p>
-          <a href={`mailto:${profile.email}`} className="footer-email">
-            <Mail size={14} strokeWidth={1.8} aria-hidden="true" />
-            {profile.email}
-          </a>
+          <p className="footer-copyright">
+            © {year} {profile.name}. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>

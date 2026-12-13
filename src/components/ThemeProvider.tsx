@@ -1,90 +1,65 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, useCallback, useMemo } from 'react';
+import { createContext, useCallback, useContext, useEffect, useSyncExternalStore, type ReactNode } from 'react';
 
-type Theme = 'light' | 'dark' | 'system';
+type Theme = 'dark' | 'light';
 
-interface ThemeContextType {
+type ThemeContextValue = {
   theme: Theme;
-  resolvedTheme: 'light' | 'dark';
-  setTheme: (next: Theme) => void;
   toggle: () => void;
+};
+
+const STORAGE_KEY = 'portfolio-theme';
+const listeners = new Set<() => void>();
+
+function readTheme(): Theme {
+  if (typeof window === 'undefined') return 'dark';
+  const attr = document.documentElement.getAttribute('data-theme');
+  if (attr === 'light' || attr === 'dark') return attr;
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch {
+    // ignore storage errors
+  }
+  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 }
 
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+function subscribe(cb: () => void) {
+  listeners.add(cb);
+  return () => listeners.delete(cb);
+}
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('portfolio-theme');
-      if (saved === 'light' || saved === 'dark' || saved === 'system') {
-        return saved;
-      }
-    }
-    return 'system';
-  });
+function emit() {
+  listeners.forEach((cb) => cb());
+}
 
-  const resolvedTheme = useMemo(() => {
-    if (theme === 'system') {
-      if (typeof window === 'undefined') return 'dark';
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    return theme;
+const ThemeContext = createContext<ThemeContextValue>({
+  theme: 'dark',
+  toggle: () => {},
+});
+
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  const theme = useSyncExternalStore(subscribe, readTheme, (): Theme => 'dark');
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
-  const setTheme = useCallback((next: Theme) => {
-    setThemeState(next);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('portfolio-theme', next);
-    }
-  }, []);
-
   const toggle = useCallback(() => {
-    setThemeState((prev) => {
-      const next = prev === 'light' ? 'dark' : prev === 'dark' ? 'light' : 'light';
-      if (typeof window !== 'undefined') {
-        localStorage.setItem('portfolio-theme', next);
-      }
-      return next;
-    });
+    const next: Theme = readTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // ignore storage errors
+    }
+    emit();
   }, []);
 
-  // Apply data-theme on html element
-  useEffect(() => {
-    if (typeof document !== 'undefined') {
-      document.documentElement.setAttribute('data-theme', resolvedTheme);
-    }
-  }, [resolvedTheme]);
-
-  // Listen for system theme changes
-  useEffect(() => {
-    if (typeof window === 'undefined' || theme !== 'system') return;
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const handler = () => {
-      document.documentElement.setAttribute('data-theme', resolvedTheme);
-    };
-    media.addEventListener('change', handler);
-    return () => media.removeEventListener('change', handler);
-  }, [theme, resolvedTheme]);
-
-  return (
-    <ThemeContext.Provider
-      value={{
-        theme,
-        resolvedTheme,
-        setTheme,
-        toggle,
-      }}
-    >
-      {children}
-    </ThemeContext.Provider>
-  );
+  return <ThemeContext.Provider value={{ theme, toggle }}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme() {
-  const ctx = useContext(ThemeContext);
-  if (!ctx) {
-    throw new Error('useTheme must be used within ThemeProvider');
-  }
-  return ctx;
+  return useContext(ThemeContext);
 }
