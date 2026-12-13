@@ -116,6 +116,20 @@ Answered 2026-11-11 (owner):
 
 ## Last report
 
+Scroll fixed + scroll cue removed (2026-12-10): the owner could not wheel-scroll at all. Reproduced with **real** wheel input (`Input.dispatchMouseEvent` type `mouseWheel`) via headless Edge over CDP — six 400px wheels produced `window.scrollY: 0`, `main.scrollTop: 0`, nothing moved. Playwright is **not installed** (no `playwright`/`playwright-core`/`puppeteer`), so this used Edge+CDP with genuine wheel events rather than adding a dependency. Root cause: `body { overflow-hidden }` propagates to the viewport (html is `overflow: visible`), so the viewport refuses user scrolling, while `main` had `overflow-y-auto` but `min-h-screen` — its `clientHeight` equalled its `scrollHeight` (4223 = 4223), so it grew with content and had nothing to scroll. Earlier probes looked healthy only because programmatic `scrollTo`/`.click()` still scroll an `overflow: hidden` box. Fix in `src/app/layout.tsx`: `main` is now `h-dvh scroll-smooth motion-reduce:scroll-auto` (bounded to the viewport so its own `overflow-y-auto` engages; smooth hash links; instant under reduced motion). Verified: real wheel → `mainScrollTop` 0 → 600 → 3000 → 1200 (and back up), About `h2` lands on screen at viewport y=273 and is the topmost element. Also at owner request the "scroll down" cue section is deleted from `src/app/page.tsx` (no `href="#about"`, no "scroll down" text in built HTML) — nothing else linked to that anchor. Gates: `tsc` ✓ `lint` ✓ `build` exit 0; shipped CSS has `.h-dvh{height:100dvh}`, `.scroll-smooth{scroll-behavior:smooth}` and the `prefers-reduced-motion: reduce` override for `scroll-auto`.
+
+Theme hydration fix (2026-12-10): owner pasted `Hydration failed…` from `ThemeToggle`. Reproduced over CDP by storing `portfolio-theme=dark` then hard-reloading: server rendered `aria-pressed="false"` + moon, client rendered `"true"` + sun → 1 hydration error. Cause was `isDark` branching on `typeof window`/localStorage inside render. `src/components/ThemeToggle.tsx` now takes `resolvedTheme` from context and gates it behind `useSyncExternalStore(emptySubscribe, () => true, () => false)` — server snapshot `false`, browser snapshot `true` — so server and first client pass agree. (A `useState`+`useEffect` mounted flag was rejected by the repo's `react-hooks/set-state-in-effect` lint rule.) Verified 0 hydration errors across all four branches (saved dark, saved light, system+dark OS, system+light OS) with the correct label/icon/pressed state after mount.
+
+About layering fix (2026-12-10): the owner reported the About section "not available" while scrolling. Diagnosed with headless Edge over CDP, not by guessing: `document.querySelector('main.flex-1')`, `window.scrollY`, `elementsFromPoint` and a link-by-link hit test. **Root cause was stacking, not visibility** — `#about` (and Skills/Projects/Experience/Contact) rendered with `position: static; z-index: auto`, while the particle field is a `position: fixed; z-index: 0` sibling, so the canvas painted *above* all of them. The text was still painted (canvas clears to transparent), which is why a screenshot looked fine, but the canvas was the hit target: text could not be selected and all 12 links below the hero returned `top: canvas, ok: false`. Fix in `src/app/page.tsx`: wrapped the five lower sections in `<div className="relative z-10">` (same pattern Hero and the scroll cue already use) and added `pointer-events-none` to the fixed background wrapper (Antigravity listens on `window`, so it never needs to be the hit target). A/B at runtime — fix removed → every link `top: canvas, ok: false`; fix present → 14/14 links hit-testable, `h2`/`p` topmost, `getSelection()` returns real About copy. Scroll behaviour was already correct and is unchanged: the document is the scroller, `html{scroll-behavior:smooth}` animates 0 → 26 → 699 → 1014 → 1052 and lands with the section top at the 72 px `scroll-margin-top`. Gates: `tsc` ✓ `lint` ✓ `build` exit 0; built `out/index.html` has the `pointer-events-none` wrapper and `<div class="relative z-10"><section id="about"`. `AntigravityBackground.tsx` and `Projects.tsx` untouched.
+
+Scroll cue → About (2026-12-10): the "scroll down" cue was a decorative `<p>` + bar, so it did nothing when clicked. It is now a real `<a href="#about">` (keyboard + Enter + touch all work) that smooth-scrolls to the About section — smoothness comes from the existing `html { scroll-behavior: smooth }` and the existing `@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }` fallback, and `section[id] { scroll-margin-top: 4.5rem }` already clears the fixed bar. Hover/focus turn the label, bar and focus ring accent-colored; the pulsing bar is kept. The upward motion on arrival is About's existing `Reveal` (SectionHeading Reveal + content `Reveal delay={0.06}`, i.e. fade + 16 px rise, 60 ms stagger) per AGENTS §4 — no parallax/scroll-jacking added. `AntigravityBackground` untouched: it is `position: fixed` inside `<main>`, so the particle field stays behind the sections while the page scrolls. Gates: `tsc` ✓ `lint` ✓ `build` ✓ 15/15; `out/index.html` contains `<a href="#about" …>` + `id="about"`; shipped CSS has `html{scroll-behavior:smooth…}` and the reduced-motion override; dev :3000 → 200 with the anchor.
+Hero simplified (2026-12-10): typewriter effect and the font-name chip/tooltip are gone at the owner's request. `src/components/Hero.tsx` is now a **server component** — a plain static `<h1>` in Orenza Bold wrapped in the existing `Reveal` (fade + 16 px, 0.4 s, once, reduced-motion aware) instead of hand-rolled `motion.h1` at 1 s / 40 px. `"use client"`, `useEffect`/`useState`, the caret, `title`, `aria-label` and `select-none` are all removed, so the name is selectable again. The component no longer renders its own `<section id="hero">` — the page-level section in `src/app/page.tsx` already owns that id, so the duplicate-id bug is gone (exactly 1 × `id="hero"` in the built HTML). Gates: `tsc` ✓ `lint` ✓ `build` ✓ 15/15; `out/index.html` has one `<h1 class="font-hero …">` with the real name and no chip/title/caret strings; dev :3000 → 200.
+Hero name → Orenza Bold (2026-12-10). Owner supplied `src/app/fonts/orenza-bold-font.zip` (one file, `OrenzaBoldDemoRegular-XGzEP.otf`, 26 KB). Extracted it next to the zip and loaded it with `next/font/local` in `src/app/layout.tsx` (`variable: "--font-orenza"`, `weight: "400"`, literal path). `globals.css` `@theme inline` maps it to a `font-hero` utility. `src/components/Hero.tsx` keeps the typewriter (105 ms type / 45 ms delete / 2.2 s hold / 420 ms restart) but the font-cycling loop is gone — one face, mono chip now statically reads "Orenza Bold", `h1 title` says `Abhijit Guragain — Orenza Bold`, `clamp(2rem,8.5vw,6.5rem)`. Deleted `src/lib/heroFonts.ts` and removed the 6 ASCII Google faces (VT323, Sixtyfour, Workbench, Share Tech Mono, Space Mono, DotGothic16) so nothing unused ships. Added `src/app/fonts/README.md` with source/licence. **Licence caveat: the extracted file is the free *Demo* cut (`Orenza Bold Demo`, usWeightClass 400) — personal use only; buy a licence before commercial use, and never pair it with `font-bold` (synthetic emboldening).** Gates: `tsc` ✓ `lint` ✓ `build` ✓; shipped CSS has `.font-hero{font-family:var(--font-orenza), …}` + `@font-face{font-family:orenza;src:url(../media/OrenzaBoldDemoRegular_XGzEP-s.p.*.otf)}`; `out/_next/static/media/…orenza….otf` = 26 664 B and dev :3000 serves it as `font/otf` 200; no VT323/Sixtyfour/Workbench/Share Tech Mono/Space Mono/DotGothic16 strings left.
+
+Hero typewriter font loop (2026-12-10) — superseded by the Orenza entry above: hero name types/deletes itself and cycles through 7 terminal faces — VT323, Sixtyfour, Workbench, Share Tech Mono, Space Mono, DotGothic16, JetBrains Mono. Current face is named in a mono chip above the name and in the `h1 title` tooltip. New files: `src/lib/heroFonts.ts` (plain registry: labels + CSS var names, no next/font import so the client can read it). `src/app/layout.tsx` loads the 6 new faces with literal `variable` strings (next/font rejects shared constants: "Font loader values must be explicitly written literals"), `preload:false` except VT323, static faces given `weight:"400"`. `src/components/Hero.tsx` is the typewriter loop (90 ms type / 40 ms delete / 1.5 s hold / 260 ms swap) with a blinking accent caret; `prefers-reduced-motion` renders the full name statically with no loop/caret. `clamp(1.5rem,7vw,6rem)` + `whitespace-nowrap` sized for the widest face. Gates: `tsc` ✓ `lint` ✓ `build` ✓; all 7 `@font-face` + `--font-hero-*` vars in shipped CSS; dev :3000 → 200.
+
+Font fix (2026-12-10): hero name now uses **JetBrains Mono** (the JetBrains IDE font, already loaded as the project mono face) via `font-mono font-bold`, so no font was added. Root cause of the earlier failed attempts: commit `a2feb23` removed the calligraphy registration from both layout and globals when it switched to Press Start 2P, so any `font-*` class fell back to Inter; additionally every classic calligraphy Google font (Great Vibes, Pinyon Script, Allura, Parisienne, Tangerine, Italianno) is static 400 and `next/font` throws without `weight`. Great Vibes + Press Start 2P are both removed again (no unused font preloads). Gates: `tsc` ✓ `lint` ✓ `build` ✓; shipped CSS contains `.font-mono` + JetBrains Mono `@font-face`/variable, no stale calligraphy or pixel font.
+
 Phase 9 cleanup (2026-11-11) + static-export chain (ce4a18c): legacy/ deleted; README rewritten; §4 uniform 64px padding; owner reversal Modular UI lib → DSA Visualization (About now credits DSA viz). Then static export: output: 'export', images.unoptimized (GitHub Pages = static, owner-confirmed). cacheComponents disabled (proves conflict with dynamic segment configs + output:export). force-static added to robots.ts, sitemap.ts, opengraph-image.tsx, twitter-image.tsx; instant=false removed from [slug] (route is static via generateStaticParams). deploy.yml path: ./dist → ./out. Next.js builds ONCE only (no SSR path — owner constraint). Favicon via src/app/icon.svg (GitHub's own AG SVG; scaffold favicon.ico removed). OG image now embeds meImage.jpg portrait via next/og. JSON-LD Person extended (image, worksFor, knowsAbout, full sameAs). Gates: tsc ✓ build ✓ bunx serve out :3000 ✓ OG image returns 395 KB PNG ✓ sitemap lists dsa-visualization ✓. NOT pushed.
 
 UNRELATED owner files left unstaged intentionally: src/app/page.tsx (About reordered — kept), src/content/skills.ts (TanStack Table in Core + Python/Django/PostgreSQL/Git/GitHub Actions/NGINX in Working).
@@ -128,3 +142,65 @@ Setup (before Phase 0):
 - Setup files committed as `b0f0763` on `migrate/next-tsx` (local only)
 - `src/sections/Skills.jsx` stashed (`stash@{0}`)
 - AGENTS.md §2 updated for Tailwind v4 + DaisyUI v5
+
+## Batch report — sample.html port (2026-12-13)
+
+Committed as `f0bb391` on `migrate/next-tsx`. 14 files changed, 1275 insertions, 526 deletions.
+
+### What changed (sample.html copied in full, ported to Next.js App Router)
+
+**Design tokens + CSS** (`src/app/globals.css`):
+- Replaced `--bg/--surface/--border/--text/--muted/--accent` with sample.html tokens
+  (`--bg:#0a0a0f`, `--surface:#12121c`, `--border:rgba(255,255,255,.08)`, `--text:#e8e8ef`,
+  `--muted:#9a9ab0`, `--accent:#7c5cff`, `--accent2:#00e0b8`, `--accent3:#ff6b9d`,
+  `--glow:rgba(124,92,255,.35)`); added light-theme overrides.
+- Appended full sample.html component CSS (nav, hero, marquee, about/code-card,
+  skills, experience/timeline, projects/browser-mock, education, contact, footer,
+  grain + orbs, preloader, custom cursor, scroll progress, `.reveal`).
+
+**Layout** (`src/app/layout.tsx`):
+- `<head>` now loads Space Grotesk / Inter / JetBrains Mono from Google Fonts +
+  GSAP 3.12.5 + ScrollTrigger + Lenis 1.1.14 via deferred CDN scripts (matches
+  sample.html `<head>` exactly).
+- `<main>` is now the document-level scroller (`bg-bg scroll-smooth`) so Lenis +
+  ScrollTrigger can drive it; removed `h-dvh`/`overflow-y-auto` nested container.
+
+**New components:**
+- `FxInit.tsx` — client component; Lenis + GSAP init (preloader + hero entrance
+  + stat counters + scroll reveals + parallax orbs + scroll progress + nav scrolled
+  state + custom cursor + spotlight on skill cards + marquee track duplication +
+  mobile menu + magnetic buttons + section-title entrance). All GSAP/Lenis declared
+  via narrow interface shapes — no `any`.
+- `Marquee.tsx` — tech-stack marquee (single track; FxInit clones it for the loop).
+- `Education.tsx` — BCA education card.
+
+**Rewritten components (pure markup; motion owned by FxInit):**
+- `Navbar.tsx`, `Hero.tsx`, `About.tsx`, `Skills.tsx`, `Experience.tsx`,
+  `Projects.tsx`, `Contact.tsx`, `Footer.tsx` — all match sample.html structure,
+  copy, classes, and entity-free text (curly apostrophes to satisfy
+  `react/no-unescaped-entities`).
+
+**Page** (`src/app/page.tsx`):
+- Composes `Navbar → Hero → Marquee → About → Skills → Experience → Projects →
+  Education → Contact → Footer`, plus `FxInit`, progress bar, cursor, grain, orbs,
+  preloader, and the existing JSON-LD. Removed `SoundProvider`/`AntigravityBackground`
+  (not part of sample.html).
+
+### Gates
+- `bunx tsc --noEmit` — clean
+- `bun run lint` — 0 errors (1 pre-existing font warning in layout.tsx)
+- `bun run build` — exit 0, all 15 routes prerendered
+
+### Files left uncommitted (pre-existing owner WIP, intentionally out of this batch)
+- `PROGRESS.md`, `src/components/AntigravityBackground.tsx`,
+  `src/components/ThemeToggle.tsx` (modified before this batch)
+- `sample.html`, `src/app/fonts/` (untracked, pre-existing)
+
+### Open questions for owner
+- `src/components/Sidebar.tsx`, `ThemeProvider.tsx`, `SoundProvider.tsx`,
+  `AntigravityBackground.tsx`, `src/app/skills|about|contact|experience|projects`
+  route pages still exist from the prior design — keep or remove?
+- Hero name font: sample.html uses Space Grotesk; current `globals.css` maps
+  `--font-hero` to Orenza (self-hosted demo). Confirm which face to use.
+- `caseStudies.ts` + `/projects/[slug]` case-study pages — keep alongside the
+  sample.html Projects section?
