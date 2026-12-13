@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { profile } from "@/content/profile";
-import { siteUrl } from "@/lib/site";
+// import { siteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -12,8 +12,8 @@ export const size = {
 
 export const contentType = "image/png";
 
-const ogSummary =
-  "Frontend Developer with 3+ years building fast, accessible React, Next.js & TypeScript web applications.";
+// const ogSummary =
+// ("Frontend Developer with 3+ years building fast, accessible React, Next.js & TypeScript web applications.");
 
 export default async function Image() {
   return new ImageResponse(
