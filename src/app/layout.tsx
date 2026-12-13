@@ -7,7 +7,17 @@ import { profile, bioShort } from "@/content/profile";
 import { skills } from "@/content/skills";
 import { siteUrl } from "@/lib/site";
 
-const defaultTitle = `${profile.name} — Frontend Developer`;
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+});
+
+const defaultTitle = `${profile.name} — Frontend Engineer · React, TypeScript, Zustand`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
