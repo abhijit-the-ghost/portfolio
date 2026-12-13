@@ -1,129 +1,83 @@
-import { ImageResponse } from 'next/og';
-import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { profile, bioShort } from '@/content/profile';
-import { siteUrl } from '@/lib/site';
+import { ImageResponse } from "next/og";
+import { profile } from "@/content/profile";
+import { siteUrl } from "@/lib/site";
 
-export const dynamic = 'force-static';
+export const dynamic = "force-static";
 
-export const alt = `${profile.name} — ${profile.title}`;
+export const alt = `${profile.name} — Frontend Developer · React, Next.js & TypeScript`;
 export const size = {
   width: 1200,
   height: 630,
 };
 
-export const contentType = 'image/png';
+export const contentType = "image/png";
 
-// Generated with next/og at build time (static). The same card is used for opengraph-image and
-// twitter-image. Portrait + text only from src/content. Colors from the §4 design tokens.
-const portrait = await readFile(join(process.cwd(), 'src/assets/meImage.jpg'));
-const portraitSrc = `data:image/jpeg;base64,${portrait.toString('base64')}`;
+const ogSummary =
+  "Frontend Developer with 3+ years building fast, accessible React, Next.js & TypeScript web applications.";
 
 export default async function Image() {
   return new ImageResponse(
-    (
+    <div
+      style={{
+        display: "flex",
+        width: "100%",
+        height: "100%",
+        background: "#0b0c0f",
+        padding: "64px 76px",
+        gap: "64px",
+        alignItems: "center",
+        justifyContent: "space-between",
+      }}
+    >
       <div
         style={{
-          display: 'flex',
-          width: '100%',
-          height: '100%',
-          background: '#0B0F14',
-          padding: '64px 72px',
-          gap: '56px',
-          alignItems: 'center',
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          width: 240,
+          height: 240,
+          borderRadius: 44,
+          background: "#15181f",
+          border: "2px solid #262934",
+          flexShrink: 0,
         }}
       >
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-            flex: 1,
-            minWidth: 0,
-          }}
+        <svg
+          width="160"
+          height="160"
+          viewBox="0 0 64 64"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
         >
-          <div
-            style={{
-              display: 'flex',
-              fontFamily: 'monospace',
-              fontSize: 19,
-              letterSpacing: 5,
-              textTransform: 'uppercase',
-              color: '#22D3EE',
-            }}
-          >
-            {profile.title}
-          </div>
-          <div
-            style={{
-              marginTop: 16,
-              display: 'flex',
-              fontSize: 88,
-              fontWeight: 800,
-              lineHeight: 1.0,
-              letterSpacing: -2,
-              color: '#E5E7EB',
-            }}
-          >
-            {profile.name}
-          </div>
-          <div
-            style={{
-              marginTop: 20,
-              display: 'flex',
-              fontSize: 22,
-              lineHeight: 1.45,
-              color: '#9CA3AF',
-              maxWidth: 640,
-            }}
-          >
-            {bioShort}
-          </div>
-          <div
-            style={{
-              marginTop: 32,
-              display: 'flex',
-              width: 150,
-              height: 6,
-              background: '#22D3EE',
-              borderRadius: 3,
-            }}
+          <path
+            d="M11 45L19.5 19L28 45"
+            stroke="#f3f1ed"
+            strokeWidth="4.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
-          <div
-            style={{
-              marginTop: 28,
-              display: 'flex',
-              fontFamily: 'monospace',
-              fontSize: 18,
-              color: '#9CA3AF',
-            }}
-          >
-            {siteUrl.replace('https://', '')}
-          </div>
-        </div>
-
-        <div
-          style={{
-            display: 'flex',
-            width: 280,
-            height: 430,
-            borderRadius: 18,
-            overflow: 'hidden',
-            border: '1px solid #1F2937',
-            flexShrink: 0,
-          }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={portraitSrc}
-            alt={profile.name}
-            width={280}
-            height={430}
-            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center' }}
+          <path
+            d="M14.5 36.5H24.5"
+            stroke="#2dd4bf"
+            strokeWidth="4"
+            strokeLinecap="round"
           />
-        </div>
+          <path
+            d="M51.5 24C49.5 20.5 46 19 42.2 19C36.6 19 33.5 23.8 33.5 32C33.5 40.2 36.6 45 42.5 45C47.5 45 51.4 41.8 52 36.5V32.5"
+            stroke="#f3f1ed"
+            strokeWidth="4.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M43 32.5H52"
+            stroke="#e09f3e"
+            strokeWidth="4.2"
+            strokeLinecap="round"
+          />
+        </svg>
       </div>
-    ),
+    </div>,
     { ...size },
   );
 }

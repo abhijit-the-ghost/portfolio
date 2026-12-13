@@ -3,11 +3,13 @@ import type { ReactNode } from "react";
 import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { profile, bioShort } from "@/content/profile";
+import { profile } from "@/content/profile";
 import { skills } from "@/content/skills";
 import { siteUrl } from "@/lib/site";
 
-const defaultTitle = `${profile.name} — Frontend Engineer · React, TypeScript, Zustand`;
+const defaultTitle = `${profile.name} — Frontend Developer · React, Next.js & TypeScript (3+ yrs)`;
+const defaultDescription =
+  "Frontend Developer with 3+ years of production experience building React, Next.js & TypeScript applications — national registries, school suites, and multi-tenant LMS. Kathmandu, Nepal.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -15,7 +17,7 @@ export const metadata: Metadata = {
     default: defaultTitle,
     template: `%s — ${profile.name}`,
   },
-  description: bioShort,
+  description: defaultDescription,
   authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,
   keywords: [
@@ -29,18 +31,22 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    shortcut: "/favicon.svg",
+  },
   openGraph: {
     type: "website",
     url: siteUrl,
     title: defaultTitle,
-    description: bioShort,
+    description: defaultDescription,
     siteName: profile.name,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
     title: defaultTitle,
-    description: bioShort,
+    description: defaultDescription,
   },
   robots: {
     index: true,
