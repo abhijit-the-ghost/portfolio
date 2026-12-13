@@ -1,43 +1,62 @@
-import Reveal from '@/components/Reveal';
-import { Building2, Zap } from 'lucide-react';
-
-// Wording: minimal and subtle (owner). Content from legacy + owner decisions; stat tiles border/radius per spec.
-const About = () => (
-  <section id="about" className="px-6 py-16">
-    <div className="mx-auto max-w-5xl">
-      <Reveal>
-        <div className="flex items-baseline gap-3">
-          <span aria-hidden="true" className="font-mono text-xs text-muted">01</span>
-          <h2 className="text-2xl font-semibold tracking-tight text-text">About</h2>
+// About — bio text + developer.ts card (no photo, no numeric heading prefix).
+export default function About() {
+  return (
+    <section id="about">
+      <div className="section-head reveal">
+        <h2 className="section-title">
+          About Me<span className="dot">.</span>
+        </h2>
+      </div>
+      <div className="about-grid">
+        <div className="about-text reveal">
+          <p>
+            I’m a <strong>frontend developer with 3+ years of full-time production experience</strong>{' '}
+            building responsive, scalable React and Next.js applications — currently at Insight Workshop, Lalitpur.
+          </p>
+          <p>
+            I’ve shipped a <strong>national government data registry</strong>, a{' '}
+            <strong>school management system</strong>, and a <strong>multi-tenant LMS</strong>, working daily with
+            TanStack Query, Zustand, React Hook Form, and Zod for REST API integration, state management, and form
+            validation.
+          </p>
+          <p>
+            I also handle <strong>deployment end-to-end</strong> — AWS EC2 over SSH key-based access, Nginx
+            configurations, and wildcard SSL certificates for multi-tenant systems.
+          </p>
+          <p>
+            Currently pursuing my <strong>BCA (expected early 2027)</strong> while shipping production code every day.
+          </p>
         </div>
-      </Reveal>
 
-      <Reveal delay={0.06}>
-        <div className="mt-8 rounded-xl border border-border bg-surface p-6 sm:p-10">
-          <div className="space-y-3 text-base leading-[1.6] text-muted">
-            <p>Frontend Engineer with 3+ years building responsive web applications with React and TypeScript. I focus on clean UI/UX and a maintainable frontend architecture.</p>
-            <p>At <strong className="font-semibold text-text">Insight Workshop</strong>, I build client applications with React and TypeScript — turning complex product requirements into clear, usable interfaces.</p>
-            {/* "Core architecture stack" list removed — the Skills section below carries it verbatim. */}
-            <h3 className="pt-2 font-mono text-xs font-medium uppercase tracking-[0.2em] text-muted">What I’m building</h3>
-            <p>I’m currently building DSA Visualization — a browser-based workspace for learning data structures and algorithms through interactive visual explanations.</p>
-            <p>Always open to connecting with fellow engineers, designers, and tech enthusiasts.</p>
+        <div className="code-card reveal">
+          <div className="code-head">
+            <span className="dot-r"></span>
+            <span className="dot-y"></span>
+            <span className="dot-g"></span>
+            <span className="code-file">developer.ts</span>
           </div>
-
-          {/* "Stack" tile removed — duplicated the hero stack line and the Skills chips. */}
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="rounded-xl border border-border bg-bg p-4">
-              <h3 className="flex items-center gap-2 text-sm font-semibold text-text"><Building2 className="h-4 w-4 text-accent" /> Current</h3>
-              <p className="mt-1.5 text-xs text-muted">Insight Workshop · Frontend Engineer</p>
-            </div>
-            <div className="rounded-xl border border-border bg-bg p-4">
-              <h3 className="flex items-center gap-2 text-sm font-semibold text-text"><Zap className="h-4 w-4 text-accent" /> Building</h3>
-              <p className="mt-1.5 text-xs text-muted">DSA Visualization — interactive visual explanations</p>
-            </div>
+          <div className="code-body">
+            <span className="k">const</span> developer = {'{'}
+            <br />
+            &nbsp;&nbsp;name: <span className="s">&apos;Abhijit Guragain&apos;</span>,
+            <br />
+            &nbsp;&nbsp;role: <span className="s">&apos;Frontend Developer&apos;</span>,
+            <br />
+            &nbsp;&nbsp;stack: [<span className="s">&apos;React&apos;</span>,{' '}
+            <span className="s">&apos;Next.js&apos;</span>,{' '}
+            <span className="s">&apos;TypeScript&apos;</span>],
+            <br />
+            &nbsp;&nbsp;experience: <span className="f">3+ years</span>,{' '}
+            <span className="c">{'// production & counting'}</span>
+            <br />
+            &nbsp;&nbsp;education: <span className="s">&apos;BCA — graduating 2027&apos;</span>,
+            <br />
+            &nbsp;&nbsp;hireable: <span className="k">true</span>,
+            <br />
+            {'}'};
           </div>
         </div>
-      </Reveal>
-    </div>
-  </section>
-);
-
-export default About;
+      </div>
+    </section>
+  );
+}

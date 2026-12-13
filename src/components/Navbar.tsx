@@ -1,63 +1,147 @@
-'use client';
-import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
-import { navLinks, monogram } from '@/lib/site';
+"use client";
 
-// Spec §4: flat bar, 1px border, no glassmorphism, 12px radius, mono small-caps labels.
-const Navbar = () => {
-  const [mobileOpen, setMobileOpen] = useState(false);
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { FileDown } from "lucide-react";
+import { BrandMarkIcon } from "@/assets/icons";
+import ThemeToggle from "@/components/ThemeToggle";
+
+const navLinks = [
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "personal-projects", label: "Personal" },
+  { id: "contact", label: "Contact" },
+];
+
+export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeId, setActiveId] = useState<string>("");
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+
+    const sectionIds = navLinks.map((l) => l.id);
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (sections.length === 0) return;
+
+    const updateActive = () => {
+      const marker = window.scrollY + window.innerHeight * 0.35;
+      if (window.scrollY < 160) {
+        setActiveId("");
+        return;
+      }
+      let current = "";
+      for (const section of sections) {
+        const top = section.getBoundingClientRect().top + window.scrollY;
+        if (top <= marker) {
+          current = section.id;
+        }
+      }
+      setActiveId(current);
+    };
+
+    updateActive();
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("resize", updateActive, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("resize", updateActive);
+    };
+  }, [pathname]);
+
+  const resolvedActive = pathname.startsWith("/projects")
+    ? "personal-projects"
+    : pathname !== "/"
+      ? pathname.slice(1)
+      : activeId;
 
   return (
-    <nav className="fixed inset-x-0 top-0 z-50 border-b border-border bg-surface">
-      <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-4 px-6">
-        <a
-          href="#hero"
-          className="font-mono text-sm font-semibold uppercase tracking-[0.2em] text-text"
-          aria-label="AG — home"
-        >
-          {monogram}
-        </a>
+    <nav id="nav" className={menuOpen ? "menu-open" : ""}>
+      <Link href="/#top" className="logo" onClick={() => setMenuOpen(false)}>
+        <BrandMarkIcon width={26} height={26} />
+        <span>
+          abhijit<em>.dev</em>
+        </span>
+      </Link>
 
-        <div className="hidden items-center gap-1 md:flex">
-          {navLinks.map((l) => (
-            <a
-              key={l.id}
-              href={`#${l.id}`}
-              className="rounded-xl px-3 py-1.5 text-sm text-muted transition-colors hover:bg-bg hover:text-text"
+      <ul className="nav-links">
+        {navLinks.map((l) => (
+          <li key={l.id}>
+            <Link
+              href={`/#${l.id}`}
+              className={resolvedActive === l.id ? "active" : undefined}
+              onClick={() => {
+                setActiveId(l.id);
+                setMenuOpen(false);
+              }}
             >
-              {l.name}
+              {l.label}
+            </Link>
+          </li>
+        ))}
+        {menuOpen && (
+          <li>
+            <a
+              href="/cv/Abhijit_Guragain_Resume.pdf"
+              download="Abhijit_Guragain_Resume.pdf"
+              onClick={() => setMenuOpen(false)}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+              }}
+            >
+              <FileDown size={18} strokeWidth={1.8} />
+              Download CV
             </a>
-          ))}
-        </div>
+          </li>
+        )}
+      </ul>
 
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="grid h-10 w-10 place-items-center rounded-xl border border-border text-text transition-colors hover:bg-bg md:hidden"
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={mobileOpen}
+      <div className="nav-actions">
+        <a
+          href="/cv/Abhijit_Guragain_Resume.pdf"
+          download="Abhijit_Guragain_Resume.pdf"
+          className="nav-cv"
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+          <FileDown size={14} strokeWidth={1.8} />
+          <span>CV</span>
+        </a>
+        <ThemeToggle />
       </div>
 
-      {mobileOpen && (
-        <div className="border-t border-border bg-surface md:hidden">
-          <div className="space-y-1 px-6 py-3">
-            {navLinks.map((l) => (
-              <a
-                key={l.id}
-                href={`#${l.id}`}
-                onClick={() => setMobileOpen(false)}
-                className="block rounded-xl px-3 py-2 text-sm text-text transition-colors hover:bg-bg"
-              >
-                {l.name}
-              </a>
-            ))}
-          </div>
-        </div>
-      )}
+      <div className="nav-mobile-controls">
+        <ThemeToggle />
+        <button
+          type="button"
+          className="burger"
+          id="burger"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((prev) => !prev)}
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </nav>
   );
-};
-
-export default Navbar;
+}

@@ -1,34 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <defs>
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
-      <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
-  
-  <!-- Background -->
-  <rect width="512" height="512" fill="#0a0e27" rx="80"/>
-  
-  <!-- Glow effect background -->
-  <circle cx="256" cy="256" r="180" fill="#00f3ff" opacity="0.1"/>
-  
-  <!-- AG Text -->
-  <text 
-    x="256" 
-    y="340" 
-    font-family="Arial, sans-serif" 
-    font-size="280" 
-    font-weight="bold" 
-    text-anchor="middle" 
-    fill="#ffffff"
-    filter="url(#glow)"
-    style="text-shadow: 0 0 20px #00f3ff, 0 0 40px #00f3ff;">
-    AG
-  </text>
-  
-  <!-- Border -->
-  <rect width="512" height="512" fill="none" stroke="#00f3ff" stroke-width="4" rx="80" opacity="0.3"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#0b0c0f"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+  <!-- Geometric A -->
+  <path d="M11 45L19.5 19L28 45" stroke="#f3f1ed" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14.5 36.5H24.5" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round"/>
+  <!-- Geometric G -->
+  <path d="M51.5 24C49.5 20.5 46 19 42.2 19C36.6 19 33.5 23.8 33.5 32C33.5 40.2 36.6 45 42.5 45C47.5 45 51.4 41.8 52 36.5V32.5" stroke="#f3f1ed" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M43 32.5H52" stroke="#e09f3e" stroke-width="4.2" stroke-linecap="round"/>
 </svg>

@@ -1,20 +1,40 @@
 import type { Metadata } from "next";
+import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import Projects from "@/components/Projects";
+import Marquee from "@/components/Marquee";
+import About from "@/components/About";
 import Skills from "@/components/Skills";
 import Experience from "@/components/Experience";
-import About from "@/components/About";
+import Projects from "@/components/Projects";
+import Education from "@/components/Education";
 import Contact from "@/components/Contact";
+import Footer from "@/components/Footer";
+import FxInit from "@/components/FxInit";
 import { profile } from "@/content/profile";
 import { skills } from "@/content/skills";
 import { siteUrl } from "@/lib/site";
 
-// Canonical for the home page (title/description come from the layout defaults).
 export const metadata: Metadata = {
+  title: `${profile.name} — Frontend Developer`,
+  description:
+    "Abhijit Guragain — Frontend Developer with 3+ years of experience building React & Next.js applications. Kathmandu, Nepal.",
   alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: `${siteUrl}/`,
+    title: `${profile.name} — Frontend Developer`,
+    description:
+      "Abhijit Guragain — Frontend Developer with 3+ years of experience building React & Next.js applications. Kathmandu, Nepal.",
+    siteName: profile.name,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${profile.name} — Frontend Developer`,
+    description:
+      "Abhijit Guragain — Frontend Developer with 3+ years of experience building React & Next.js applications. Kathmandu, Nepal.",
+  },
 };
 
-// schema.org Person — every value is a fact from src/content/*.ts.
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -32,7 +52,6 @@ const jsonLd = {
     .map((l) => l.href),
 };
 
-// Section order: Hero → About → Selected work → Skills → Experience → Contact (owner-reordered 2026-11-11).
 export default function Home() {
   return (
     <>
@@ -40,12 +59,28 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+
+      {/* Text-only preloader (no progress bar or counter) */}
+      <div id="preloader">
+        <div className="pre-name">
+          <span>
+            Abhijit&nbsp;Guragain<span className="accent-dot">.</span>
+          </span>
+        </div>
+      </div>
+
+      <Navbar />
       <Hero />
+      <Marquee />
       <About />
       <Skills />
-      <Projects />
       <Experience />
+      <Projects />
+      <Education />
       <Contact />
+      <Footer />
+
+      <FxInit />
     </>
   );
 }
