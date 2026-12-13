@@ -1,41 +1,44 @@
-import Image from 'next/image';
-import Reveal from '@/components/Reveal';
-import SectionHeading from '@/components/SectionHeading';
-import { profile } from '@/content/profile';
-
-// About — personality first, then the facts. Photo is a stock picsum placeholder
-// (owner to replace with a real photo). Copy comes from src/content/profile.ts.
-const About = () => (
-  <section id="about" className="px-6 py-16 border-t border-border">
-    <div className="mx-auto max-w-5xl">
-      <SectionHeading number="02" title="About" />
-      <Reveal delay={0.06}>
-        <div className="mt-8 flex flex-col lg:flex-row lg:items-start lg:gap-12 gap-8">
-          <div className="shrink-0 lg:w-64">
-            <div className="relative h-56 w-56 overflow-hidden rounded-2xl border border-border">
-              <Image
-                src={`https://picsum.photos/seed/abhijit-about/500/500`}
-                alt={profile.name}
-                width={500}
-                height={500}
-                className="object-cover object-top"
-              />
-            </div>
-          </div>
-
-          <div className="flex-1 space-y-5">
-            <p className="text-base leading-[1.7] text-muted">
-              {profile.about}
-            </p>
-            <p className="mt-2 flex items-start gap-3 text-sm text-muted">
-              <span className="shrink-0 text-accent">{profile.location}</span>
-              <span>Frontend Engineer at Insight Workshop since March 2023.</span>
-            </p>
-          </div>
+// About — ported from sample.html. Pure markup; motion is driven by FxInit.
+export default function About() {
+  return (
+    <section id="about">
+      <div className="section-head reveal">
+        <span className="section-idx">01</span>
+        <h2 className="section-title">About Me<span className="dot">.</span></h2>
+      </div>
+      <div className="about-grid">
+        <div className="about-text reveal">
+          <p>
+            I’m a <strong>frontend developer with 3+ years of full-time production experience</strong> building responsive, scalable React and Next.js applications — currently at Insight Workshop, Lalitpur.
+          </p>
+          <p>
+            I’ve shipped a <strong>national government data registry</strong>, a <strong>school management system</strong>, and a <strong>multi-tenant LMS</strong>, working daily with TanStack Query, Zustand, React Hook Form, and Zod for REST API integration, state management, and form validation.
+          </p>
+          <p>
+            I also handle <strong>deployment end-to-end</strong> — AWS EC2 over SSH key-based access, Nginx configurations, and wildcard SSL certificates for multi-tenant systems.
+          </p>
+          <p>
+            Currently pursuing my <strong>BCA (expected early 2027)</strong> while shipping production code every day.
+          </p>
         </div>
-      </Reveal>
-    </div>
-  </section>
-);
-
-export default About;
+        <div className="code-card reveal">
+          <div className="code-head">
+            <span className="dot-r"></span>
+            <span className="dot-y"></span>
+            <span className="dot-g"></span>
+            <span className="code-file">developer.ts</span>
+          </div>
+          <div className="code-body">
+            <span className="k">const</span> developer = {'{'}<br />
+            name: <span className="s">`Abhijit Guragain`</span>,<br />
+            role: <span className="s">`Frontend Developer`</span>,<br />
+            stack: [<span className="s">`React`</span>, <span className="s">`Next.js`</span>, <span className="s">`TypeScript`</span>],<br />
+            experience: <span className="f">3+ years</span>, <span className="c">{'// production & counting'}</span><br />
+            education: <span className="s">`BCA — graduating 2027`</span>,<br />
+            hireable: <span className="k">true</span>,<br />
+            {'}'};</div>
+        </div>
+      </div>
+    </section>
+  );
+}

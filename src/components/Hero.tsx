@@ -1,25 +1,56 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { profile } from '@/content/profile';
-
-const Hero = () => {
+// Hero — ported from sample.html. Pure markup; motion is driven by FxInit
+// (Lenis + GSAP) so this stays a server component.
+export default function Hero() {
   return (
-    <section
-      id="hero"
-      className="relative z-10 flex items-center justify-center min-h-[100dvh] w-full overflow-hidden"
-    >
-      {/* Pixelated name — centered both vertically and horizontally relative to the window */}
-      <motion.h1
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, ease: [0.23, 1, 0.32, 1] }}
-        className={`font-pixel text-[clamp(2.5rem,12vw,6rem)] text-text leading-[1] text-center select-none tracking-wider`}
-      >
-        {profile.name}
-      </motion.h1>
-    </section>
+    <header className="hero" id="top">
+      <div className="hero-eyebrow">
+        <span className="pulse-dot"></span> Available for opportunities — Kathmandu, Nepal
+      </div>
+      <h1>
+        <span className="line">
+          <span>Abhijit</span>
+        </span>
+        <span className="line">
+          <span>Guragain<span className="grad">.</span></span>
+        </span>
+      </h1>
+      <p className="hero-sub">
+        Frontend Developer crafting{' '}
+        <strong style={{ color: 'var(--text)' }}>fast, accessible &amp; scalable</strong>{' '}
+        web experiences with{' '}
+        <strong style={{ color: 'var(--text)' }}>React, Next.js &amp; TypeScript</strong> — 3+ years shipping
+        production apps for schools, government &amp; startups.
+      </p>
+      <div className="hero-actions">
+        <a href="#projects" className="btn btn-primary">
+          View my work <span className="arr">&rarr;</span>
+        </a>
+        <a href="#contact" className="btn btn-ghost">
+          Get in touch <span className="arr">&rarr;</span>
+        </a>
+      </div>
+      <div className="hero-stats">
+        <div className="stat">
+          <div className="num"><em data-count="3">0</em>+</div>
+          <div className="lbl">Years Experience</div>
+        </div>
+        <div className="stat">
+          <div className="num"><em data-count="6">0</em>+</div>
+          <div className="lbl">Projects Shipped</div>
+        </div>
+        <div className="stat">
+          <div className="num"><em data-count="5">0</em></div>
+          <div className="lbl">RBAC Roles Built</div>
+        </div>
+        <div className="stat">
+          <div className="num"><em data-count="3">0</em></div>
+          <div className="lbl">Tenant Schools Served</div>
+        </div>
+      </div>
+      <div className="scroll-hint">
+        <span>Scroll</span>
+        <div className="wheel"></div>
+      </div>
+    </header>
   );
-};
-
-export default Hero;
+}

@@ -1,34 +1,37 @@
 import type { Metadata } from "next";
-import SoundProvider from "@/components/SoundProvider";
-import AntigravityBackground from "@/components/AntigravityBackground";
+import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import Marquee from "@/components/Marquee";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
-import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
+import Projects from "@/components/Projects";
+import Education from "@/components/Education";
 import Contact from "@/components/Contact";
+import Footer from "@/components/Footer";
+import FxInit from "@/components/FxInit";
 import { profile } from "@/content/profile";
 import { skills } from "@/content/skills";
 import { siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: `${profile.name} — Frontend Engineer`,
+  title: `${profile.name} — Frontend Developer`,
   description:
-    "Frontend Engineer building creative, interactive and maintainable UI. Based in Kathmandu, Nepal.",
+    "Abhijit Guragain — Frontend Developer with 3+ years of experience building React & Next.js applications. Kathmandu, Nepal.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: `${siteUrl}/`,
-    title: `${profile.name} — Frontend Engineer`,
+    title: `${profile.name} — Frontend Developer`,
     description:
-      "Frontend Engineer building creative, interactive and maintainable UI. Based in Kathmandu, Nepal.",
+      "Abhijit Guragain — Frontend Developer with 3+ years of experience building React & Next.js applications. Kathmandu, Nepal.",
     siteName: profile.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} — Frontend Engineer`,
+    title: `${profile.name} — Frontend Developer`,
     description:
-      "Frontend Engineer building creative, interactive and maintainable UI. Based in Kathmandu, Nepal.",
+      "Abhijit Guragain — Frontend Developer with 3+ years of experience building React & Next.js applications. Kathmandu, Nepal.",
   },
 };
 
@@ -57,38 +60,40 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <SoundProvider />
-      <main className="flex flex-col min-h-screen text-text">
-        {/* Antigravity particle background — fills the viewport, theme-aware */}
-        <div className="fixed inset-0 z-0 w-full h-full">
-          <AntigravityBackground className="w-full h-full" />
+      <div id="progressBar"></div>
+      <div className="cursor-dot"></div>
+      <div className="cursor-ring"></div>
+      <div className="grain"></div>
+      <div className="orb orb-1"></div>
+      <div className="orb orb-2"></div>
+      <div className="orb orb-3"></div>
+
+      <div id="preloader">
+        <div className="pre-name">
+          <span>Abhijit&nbsp;Guragain<span className="grad">.</span></span>
         </div>
+        <div className="pre-bar">
+          <div className="pre-bar-fill"></div>
+        </div>
+        <div className="pre-count">0%</div>
+      </div>
 
-        {/* Hero content — sits on top of the particle field */}
-        <section
-          id="hero"
-          className="relative z-10 flex items-center justify-center min-h-[100dvh] w-full overflow-hidden px-6 pt-24 pb-32 md:pt-40 md:pb-40"
-        >
-          <Hero />
-        </section>
+      <Navbar />
+      <Hero />
+      <Marquee />
+      <About />
+      <Skills />
+      <Experience />
+      <Projects />
+      <Education />
+      <Contact />
+      <Footer />
 
-        {/* Scroll-down cue */}
-        <section className="relative z-10 px-6 py-24 text-center">
-          <p className="text-sm font-mono uppercase tracking-[0.3em] text-muted mb-6">
-            scroll down
-          </p>
-          <div className="flex justify-center">
-            <div className="w-1 h-16 bg-border animate-pulse" />
-          </div>
-        </section>
-
-        {/* Scrollable sections — each is a full viewport step */}
-        <About />
-        <Skills />
-        <Projects featured heading="Selected Work" intro="Featured work — DSA Visualization leads the grid." />
-        <Experience />
-        <Contact />
-      </main>
+      {/* Initializes Lenis + GSAP (loaded via CDN in layout.tsx) and runs all
+          sample.html motion: preloader, hero entrance, stat counters, scroll
+          reveals, parallax orbs, scroll progress, custom cursor, magnetic
+          buttons, marquee loop, mobile menu. */}
+      <FxInit />
     </>
   );
 }

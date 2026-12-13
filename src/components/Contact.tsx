@@ -1,56 +1,59 @@
-import Reveal from '@/components/Reveal';
-import { Mail, Phone } from 'lucide-react';
-import { profile } from '@/content/profile';
-import { socialLinks } from '@/lib/socials';
-
-const Contact = () => (
-  <section id="contact" className="px-6 py-16">
-    <div className="mx-auto max-w-5xl">
-      <Reveal>
-        <div className="flex items-baseline gap-3">
-          <span aria-hidden="true" className="font-mono text-xs text-muted">05</span>
-          <h2 className="text-2xl font-semibold tracking-tight text-text">Contact</h2>
+// Contact — ported from sample.html. Pure markup; motion is driven by FxInit.
+export default function Contact() {
+  return (
+    <section id="contact">
+      <div className="section-head reveal">
+        <span className="section-idx">06</span>
+        <h2 className="section-title">Contact<span className="dot">.</span></h2>
+      </div>
+      <div className="contact-box reveal">
+        <div className="contact-title">
+          Let’s build something <span className="grad">great</span> together.
         </div>
-        <p className="mt-2 text-base text-muted">
-          Open to work, collaborations, and conversations.
+        <p className="contact-sub">
+          I’m open to new opportunities, freelance projects, and interesting
+          conversations about frontend engineering. My inbox is always open —
+          I’ll get back to you within a day.
         </p>
-      </Reveal>
-
-      <Reveal delay={0.06}>
-        <div className="mt-8 rounded-2xl border border-border bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-            <a
-              href={`mailto:${profile.email}`}
-              className="inline-flex h-11 items-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-[#0B0F14] transition-colors hover:bg-accent/90 active:scale-[0.97]"
-            >
-              <Mail className="h-4 w-4" /> {profile.email}
-            </a>
-            <a
-              href={`tel:${profile.phone}`}
-              className="inline-flex h-11 items-center gap-2 rounded-xl border border-border px-5 text-sm font-semibold text-text transition-colors hover:border-accent hover:text-text active:scale-[0.97]"
-            >
-              <Phone className="h-4 w-4" /> {profile.phone}
-            </a>
-          </div>
-
-          <div className="mt-6 flex gap-3 sm:mt-0">
-            {socialLinks.map(({ label, href, Icon }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={label}
-                className="rounded-xl border border-border p-3 text-muted transition-colors hover:border-accent hover:text-text active:scale-[0.95]"
-              >
-                <Icon className="h-5 w-5" />
-              </a>
-            ))}
-          </div>
+        <div className="contact-links">
+          <a className="c-link" href="mailto:abhijitguragain546@gmail.com">
+            ✉️ abhijitguragain546@gmail.com
+          </a>
+          <a className="c-link" href="tel:+9779843999079">
+            📞 +977 9843999079
+          </a>
+          <a
+            className="c-link"
+            href="https://github.com/abhijit-the-ghost"
+            target="_blank"
+            rel="noopener"
+          >
+            💻 GitHub
+          </a>
+          <a
+            className="c-link"
+            href="https://www.linkedin.com/in/abhijit-guragain"
+            target="_blank"
+            rel="noopener"
+          >
+            🔗 LinkedIn
+          </a>
+          <a
+            className="c-link"
+            href="https://abhijitguragain.com.np"
+            target="_blank"
+            rel="noopener"
+          >
+            🌐 abhijitguragain.com.np
+          </a>
         </div>
-      </Reveal>
-    </div>
-  </section>
-);
-
-export default Contact;
+        <a
+          className="big-mail"
+          href="mailto:abhijitguragain546@gmail.com"
+        >
+          Say hello →
+        </a>
+      </div>
+    </section>
+  );
+}

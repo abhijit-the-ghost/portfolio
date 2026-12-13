@@ -1,141 +1,202 @@
-'use client';
-import Image from 'next/image';
-import Reveal from '@/components/Reveal';
-import SectionHeading from '@/components/SectionHeading';
-import { ExternalLink, Github, ArrowRight } from 'lucide-react';
-import { projects } from '@/content/projects';
-import type { Project } from '@/content/types';
-import { playSound } from '@/lib/sound';
-
-type ProjectCardProps = {
-  p: Project;
-  delay?: number;
-};
-
-const cardClass =
-  'group block h-full rounded-xl border border-border bg-surface p-6 transition-colors hover:border-accent/50';
-
-const ProjectCard = ({ p, delay = 0 }: ProjectCardProps) => {
-  // No invented URLs: card is interactive only when a live/code link exists.
-  const href = p.links.live ?? p.links.code;
-  const thumb = p.image?.src ?? `https://picsum.photos/seed/project-${p.slug}/600/400`;
-  const thumbAlt = p.image?.alt ?? `Screenshot of ${p.title}`;
-
-  const inner = (
-    <>
-      <div className="relative h-36 mb-4 overflow-hidden rounded-xl border border-border">
-        <Image
-          src={thumb}
-          alt={thumbAlt}
-          width={600}
-          height={400}
-          className="object-cover object-top"
-          sizes="(min-width: 640px) 280px, 100vw"
-        />
-      </div>
-      <div className="flex items-start justify-between gap-4">
-        <h3 className="text-xl font-semibold tracking-tight text-text transition-colors group-hover:text-accent">
-          {p.title}
-        </h3>
-        {href && (
-          <ExternalLink className="mt-1 h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-text" />
-        )}
-      </div>
-      {p.status === 'in-progress' && (
-        <p className="mt-2 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
-          In progress
-        </p>
-      )}
-      <p className="mt-2 text-base leading-[1.6] text-muted">{p.summary}</p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        {p.stack.map((t) => (
-          <span key={t} className="rounded-xl border border-border px-2.5 py-0.5 text-xs text-muted">
-            {t}
-          </span>
-        ))}
-      </div>
-      <div className="mt-5 flex flex-wrap gap-3 text-xs font-medium text-muted">
-        {p.links.code && (
-          <a
-            href={p.links.code}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 rounded-xl border border-border px-2.5 py-1 text-text transition-colors hover:border-accent hover:text-accent"
-            aria-label={`Source for ${p.title}`}
-          >
-            <Github className="h-3.5 w-3.5" /> Source
-          </a>
-        )}
-        {p.links.live && (
-          <a
-            href={p.links.live}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 rounded-xl border border-border px-2.5 py-1 text-text transition-colors hover:border-accent hover:text-accent"
-            aria-label={`Live site for ${p.title}`}
-          >
-            <ArrowRight className="h-3.5 w-3.5" /> Live
-          </a>
-        )}
-        {p.links.codepen && (
-          <a
-            href={p.links.codepen}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 rounded-xl border border-border px-2.5 py-1 text-text transition-colors hover:border-accent hover:text-accent"
-            aria-label={`CodePen for ${p.title}`}
-          >
-            CodePen
-          </a>
-        )}
-      </div>
-    </>
-  );
-
-  if (href) {
-    return (
-      <Reveal delay={delay} className="h-full">
-        <a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          onMouseEnter={() => playSound('hover')}
-          className={cardClass}
-        >
-          {inner}
-        </a>
-      </Reveal>
-    );
-  }
+// Projects — ported from sample.html. Pure markup; motion is driven by FxInit.
+export default function Projects() {
   return (
-    <Reveal delay={delay} className="h-full">
-      <div onMouseEnter={() => playSound('hover')} className={cardClass}>
-        {inner}
+    <section id="projects">
+      <div className="section-head reveal">
+        <span className="section-idx">04</span>
+        <h2 className="section-title">Featured Projects<span className="dot">.</span></h2>
       </div>
-    </Reveal>
-  );
-};
+      <div className="projects">
+        <article className="proj reveal">
+          <div className="proj-visual">
+            <div className="browser-mock">
+              <div className="bm-bar">
+                <span className="dot-r"></span>
+                <span className="dot-y"></span>
+                <span className="dot-g"></span>
+                <span className="bm-url">lisdr.opmcm.gov.np</span>
+              </div>
+              <div className="bm-body">
+                <div
+                  className="bm-gradient"
+                  style={{ background: 'linear-gradient(135deg,#1b2a6b,#0a3d4f 60%,#0a5c46)' }}
+                ></div>
+                <div className="bm-title">National Digital Registry</div>
+              </div>
+            </div>
+            <div className="shine"></div>
+          </div>
+          <div>
+            <div className="proj-idx">{'// 01 — Government of Nepal'}</div>
+            <h3>Landless & Informal Settler Digital Registry</h3>
+            <p>
+              A national registry designed around high-volume data entry. I built
+              the multi-step forms with runtime Zod validation, managed server
+              state with TanStack Query caching & invalidation, and created dense
+              headless data tables with TanStack Table — keeping global state
+              small and predictable with Zustand.
+            </p>
+            <div className="chips">
+              <span className="chip">React</span>
+              <span className="chip">TypeScript</span>
+              <span className="chip">TanStack Query</span>
+              <span className="chip">TanStack Table</span>
+              <span className="chip">Zustand</span>
+              <span className="chip">Zod</span>
+            </div>
+            <a
+              className="proj-link"
+              href="https://lisdr.opmcm.gov.np"
+              target="_blank"
+              rel="noopener"
+            >
+              Visit live site <span className="arr">↗</span>
+            </a>
+          </div>
+        </article>
 
-type Props = {
-  /** When true, render only featured projects (Selected Work on the homepage). */
-  featured?: boolean;
-  heading?: string;
-  intro?: string;
-};
+        <article className="proj reveal">
+          <div className="proj-visual">
+            <div className="browser-mock">
+              <div className="bm-bar">
+                <span className="dot-r"></span>
+                <span className="dot-y"></span>
+                <span className="dot-g"></span>
+                <span className="bm-url">northstar.edu.np</span>
+              </div>
+              <div className="bm-body">
+                <div
+                  className="bm-gradient"
+                  style={{ background: 'linear-gradient(135deg,#4b1d6b,#1b2a6b 55%,#0e5c5c)' }}
+                ></div>
+                <div className="bm-title">North Star School Suite</div>
+              </div>
+            </div>
+            <div className="shine"></div>
+          </div>
+          <div>
+            <div className="proj-idx">{'// 02 — Education SaaS'}</div>
+            <h3>North Star School Management System</h3>
+            <p>
+              Set up the entire frontend foundation in the first two months —
+              folder structure, tooling, package selection. Now developing in a
+              3-person team: admin modules for billing, income/expense tracking,
+              class schedules and result generation, plus teacher workflows for
+              marks entry, attendance and assignments — alongside SEO-optimized
+              public pages in a single Next.js codebase.
+            </p>
+            <div className="chips">
+              <span className="chip">Next.js</span>
+              <span className="chip">TypeScript</span>
+              <span className="chip">Tailwind CSS</span>
+              <span className="chip">DaisyUI</span>
+              <span className="chip">SSR/CSR</span>
+            </div>
+            <a
+              className="proj-link"
+              href="https://northstar.edu.np"
+              target="_blank"
+              rel="noopener"
+            >
+              Visit live site <span className="arr">↗</span>
+            </a>
+          </div>
+        </article>
 
-export default function Projects({ featured, heading = 'Projects', intro }: Props) {
-  const list = featured ? projects.filter((p) => p.featured) : projects;
+        <article className="proj reveal">
+          <div className="proj-visual">
+            <div className="browser-mock">
+              <div className="bm-bar">
+                <span className="dot-r"></span>
+                <span className="dot-y"></span>
+                <span className="dot-g"></span>
+                <span className="bm-url">learnwithspark.com</span>
+              </div>
+              <div className="bm-body">
+                <div
+                  className="bm-gradient"
+                  style={{ background: 'linear-gradient(135deg,#6b1d3a,#2a1b6b 55%,#0a5c46)' }}
+                ></div>
+                <div className="bm-title">Multi-tenant Assessment LMS</div>
+              </div>
+            </div>
+            <div className="shine"></div>
+          </div>
+          <div>
+            <div className="proj-idx">{'// 03 — Multi-tenant LMS · Sole FE on V2'}</div>
+            <h3>LearnWithSpark</h3>
+            <p>
+              A content-management and assessment LMS serving 3 tenant schools.
+              I designed frontend auth and role-based authorization across 5
+              roles, integrated the Zoom Web SDK for live classes, built creator
+              & learner interfaces for videos, articles and course/unit/topic-level
+              quizzes — then deployed everything to AWS EC2 over SSH with Nginx
+              and wildcard SSL. Sole frontend developer on SparkV2’s mobile-first
+              learner portal redesign.
+            </p>
+            <div className="chips">
+              <span className="chip">React</span>
+              <span className="chip">Zoom Web SDK</span>
+              <span className="chip">AWS EC2</span>
+              <span className="chip">Nginx</span>
+              <span className="chip">5-role RBAC</span>
+              <span className="chip">Multi-tenant SSL</span>
+            </div>
+            <a
+              className="proj-link"
+              href="https://learnwithspark.com"
+              target="_blank"
+              rel="noopener"
+            >
+              Visit live site <span className="arr">↗</span>
+            </a>
+          </div>
+        </article>
 
-  return (
-    <section id="projects" className="px-6 py-16 border-t border-border">
-      <div className="mx-auto max-w-5xl">
-        <SectionHeading number="03" title={heading} intro={intro} />
-
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((p, i) => (
-            <ProjectCard key={p.slug} p={p} delay={i * 0.06} />
-          ))}
-        </div>
+        <article className="proj reveal">
+          <div className="proj-visual">
+            <div className="browser-mock">
+              <div className="bm-bar">
+                <span className="dot-r"></span>
+                <span className="dot-y"></span>
+                <span className="dot-g"></span>
+                <span className="bm-url">siddharthamodel.edu.np</span>
+              </div>
+              <div className="bm-body">
+                <div
+                  className="bm-gradient"
+                  style={{ background: 'linear-gradient(135deg,#1d6b4b,#1b3a6b 60%,#4b1d6b)' }}
+                ></div>
+                <div className="bm-title">School Marketing Platform</div>
+              </div>
+            </div>
+            <div className="shine"></div>
+          </div>
+          <div>
+            <div className="proj-idx">{'// 04 — Public-facing Web'}</div>
+            <h3>Siddhartha Model School</h3>
+            <p>
+              A responsive public marketing site built with file-based routing,
+              mixed SSR/CSR rendering per page, and the Next.js Image component
+              for optimized media. Project structure and tooling set up in the
+              first two months.
+            </p>
+            <div className="chips">
+              <span className="chip">Next.js</span>
+              <span className="chip">Tailwind CSS</span>
+              <span className="chip">DaisyUI</span>
+              <span className="chip">SEO</span>
+            </div>
+            <a
+              className="proj-link"
+              href="https://siddharthamodel.edu.np"
+              target="_blank"
+              rel="noopener"
+            >
+              Visit live site <span className="arr">↗</span>
+            </a>
+          </div>
+        </article>
       </div>
     </section>
   );
