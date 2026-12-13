@@ -6,15 +6,7 @@ type GSAPVars = Record<string, unknown>;
 
 interface GSAPTimeline {
   to(targets: string | object, vars: GSAPVars, position?: string | number): GSAPTimeline;
-  from(targets: string | object, vars: GSAPVars, position?: string | number): GSAPTimeline;
-  fromTo(
-    targets: string | object,
-    fromVars: GSAPVars,
-    toVars: GSAPVars,
-    position?: string | number,
-  ): GSAPTimeline;
   set(targets: string | object, vars: GSAPVars): GSAPTimeline;
-  add(callback: () => void, position?: string | number): GSAPTimeline;
   kill(): void;
 }
 
@@ -22,12 +14,6 @@ interface GSAP {
   registerPlugin(plugin: object): void;
   timeline(vars?: GSAPVars): GSAPTimeline;
   to(targets: string | object, vars: GSAPVars): { kill?: () => void };
-  from(targets: string | object, vars: GSAPVars): { kill?: () => void };
-  fromTo(
-    targets: string | object,
-    fromVars: GSAPVars,
-    toVars: GSAPVars,
-  ): { kill?: () => void };
   utils: {
     toArray(selector: string): Element[];
   };
@@ -63,21 +49,14 @@ declare global {
 }
 
 function revealFallback() {
+  document.documentElement.style.scrollBehavior = 'smooth';
   const preloader = document.getElementById('preloader');
   if (preloader) {
     preloader.style.display = 'none';
   }
-  document.querySelectorAll<HTMLElement>('.hero h1 .line > span').forEach((el) => {
-    el.style.transform = 'translateY(0)';
-  });
   document.querySelectorAll<HTMLElement>('.reveal').forEach((el) => {
     el.style.opacity = '1';
     el.style.transform = 'none';
-  });
-  document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
-    if (el.dataset.count) {
-      el.textContent = el.dataset.count;
-    }
   });
 }
 
@@ -102,7 +81,7 @@ export default function FxInit() {
     // Nav scrolled state
     const nav = document.getElementById('nav');
     const onScroll = () => {
-      nav?.classList.toggle('scrolled', window.scrollY > 36);
+      nav?.classList.toggle('scrolled', window.scrollY > 24);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -122,7 +101,7 @@ export default function FxInit() {
       if (!window.gsap || !window.ScrollTrigger) {
         revealFallback();
       }
-    }, 1500);
+    }, 1200);
 
     const initGsap = () => {
       const gsapRef = window.gsap;
@@ -140,9 +119,9 @@ export default function FxInit() {
 
       gsap.registerPlugin(ScrollTrigger);
 
-      // Smooth scroll (Lenis)
+      // Smooth scroll (Lenis on wheel, native touch momentum on mobile)
       if (lenisCtor) {
-        lenis = new lenisCtor({ lerp: 0.09, wheelMultiplier: 1 });
+        lenis = new lenisCtor({ lerp: 0.1, wheelMultiplier: 1 });
         lenis.on('scroll', () => {
           ScrollTrigger.update();
         });
@@ -162,113 +141,54 @@ export default function FxInit() {
           if (!target) return;
           e.preventDefault();
           if (lenis) {
-            lenis.scrollTo(id, { offset: -70, duration: 1.2 });
+            lenis.scrollTo(id, { offset: -70, duration: 0.9 });
           } else {
             target.scrollIntoView({ behavior: 'smooth' });
           }
-          nav?.classList.remove('menu-open');
         };
         a.addEventListener('click', onAnchorClick);
         cleanups.push(() => a.removeEventListener('click', onAnchorClick));
       });
 
       ctx = gsap.context(() => {
-        function startCounters() {
-          document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
-            const count = el.dataset.count;
-            if (!count) return;
-            const target = +count;
-            gsap.fromTo(
-              el,
-              { textContent: 0 },
-              {
-                textContent: target,
-                duration: 1.2,
-                ease: 'power2.out',
-                snap: { textContent: 1 },
-              },
-            );
-          });
-        }
-
-        function heroIntro() {
-          gsap
-            .timeline()
-            .to('.hero h1 .line > span', {
-              y: 0,
-              duration: 0.85,
-              stagger: 0.1,
-              ease: 'power3.out',
-            })
-            .from('.hero-eyebrow', { opacity: 0, x: -20, duration: 0.6, ease: 'power3.out' }, '-=0.7')
-            .from('.hero-sub', { opacity: 0, y: 18, duration: 0.6, ease: 'power3.out' }, '-=0.55')
-            .from(
-              '.hero-actions .btn',
-              { opacity: 0, y: 16, stagger: 0.08, duration: 0.55, ease: 'power3.out' },
-              '-=0.45',
-            )
-            .from(
-              '.hero-portrait-wrap',
-              { opacity: 0, y: 18, duration: 0.65, ease: 'power3.out' },
-              '-=0.55',
-            )
-            .from(
-              '.hero-stats .stat',
-              {
-                opacity: 0,
-                y: 16,
-                stagger: 0.07,
-                duration: 0.55,
-                ease: 'power3.out',
-                onComplete: startCounters,
-              },
-              '-=0.45',
-            );
-        }
-
-        const hasHero = Boolean(document.querySelector('.hero'));
+        // Preloader fades out smoothly without hiding or resetting the Hero beneath it
         const preloader = document.getElementById('preloader');
         if (preloader && getComputedStyle(preloader).display !== 'none') {
-          const tl = gsap
+          gsap
             .timeline()
             .to('.pre-name > span', {
               y: 0,
               opacity: 1,
-              duration: 0.55,
+              duration: 0.36,
               ease: 'power3.out',
             })
             .to('.pre-name > span', {
               opacity: 0,
-              duration: 0.4,
+              duration: 0.24,
               ease: 'power2.out',
-              delay: 0.25,
+              delay: 0.14,
             })
             .set('#preloader', { pointerEvents: 'none' })
             .to(
               '#preloader',
               {
                 opacity: 0,
-                duration: 0.45,
+                duration: 0.34,
                 ease: 'power2.out',
               },
-              '-=0.2',
+              '-=0.1',
             )
             .set('#preloader', { display: 'none' });
-          if (hasHero) {
-            tl.add(heroIntro, '-=0.35');
-          }
-        } else if (hasHero) {
-          heroIntro();
         }
 
-        // Scroll reveals
+        // Scroll reveals for below-the-fold sections
         gsap.utils.toArray('.reveal').forEach((el) => {
           gsap.to(el, {
             opacity: 1,
             y: 0,
-            duration: 0.75,
+            duration: 0.65,
             ease: 'power3.out',
-            scrollTrigger: { trigger: el, start: 'top 88%' },
+            scrollTrigger: { trigger: el, start: 'top 92%', once: true },
           });
         });
       });
@@ -283,7 +203,7 @@ export default function FxInit() {
           window.clearInterval(pollTimer);
           pollTimer = undefined;
         }
-      }, 50);
+      }, 40);
     }
 
     return () => {
