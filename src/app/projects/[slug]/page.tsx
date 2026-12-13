@@ -1,15 +1,20 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { ArrowLeft, ArrowUpRight, Github } from 'lucide-react';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import FxInit from '@/components/FxInit';
 import { projects } from '@/content/projects';
 import { caseStudyFor } from '@/content/caseStudies';
 import { siteUrl } from '@/lib/site';
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return projects
+    .filter((p) => !p.slug.includes('TODO'))
+    .map((p) => ({ slug: p.slug }));
 }
-
-// Unknown slug → notFound(). Static via generateStaticParams above.
 
 type Params = Promise<{ slug: string }>;
 
@@ -49,115 +54,168 @@ export default async function ProjectPage({ params }: { params: Params }) {
   const cs = caseStudyFor(slug);
 
   return (
-    <article className="px-6 py-16">
-      <div className="mx-auto max-w-5xl">
-        <Link href="/#projects" className="font-mono text-xs uppercase tracking-[0.2em] text-muted transition-colors hover:text-text">
-          ← All work
-        </Link>
+    <>
+      <Navbar />
 
-        {project.status === 'in-progress' && (
-          <p className="mt-8 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
-            In progress
-          </p>
-        )}
-        <h1 className="mt-2 text-4xl font-extrabold leading-[1.1] tracking-tight text-text md:text-6xl">
-          {project.title}
-        </h1>
-        <p className="mt-4 max-w-2xl text-xl leading-[1.5] text-muted">{project.summary}</p>
+      <article style={{ position: 'relative', padding: '7.5rem clamp(20px, 6vw, 80px) 5rem' }}>
+        <div className="mx-auto max-w-5xl">
+          <Link
+            href="/#personal-projects"
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-muted transition-colors hover:text-text"
+          >
+            <ArrowLeft size={14} strokeWidth={1.8} aria-hidden="true" />
+            <span>Back to projects</span>
+          </Link>
 
-        <ul className="mt-8 flex flex-wrap gap-2" aria-label="Stack">
-          {project.stack.map((t) => (
-            <li key={t} className="rounded-xl border border-border px-3 py-1.5 text-sm text-muted">
-              {t}
-            </li>
-          ))}
-        </ul>
+          {project.status === 'in-progress' && (
+            <p className="mt-8 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
+              In progress
+            </p>
+          )}
+          <h1 className="mt-4 font-display text-4xl font-bold leading-[1.12] tracking-tight text-text md:text-6xl">
+            {project.title}
+          </h1>
+          <p className="mt-4 max-w-2xl text-lg leading-[1.6] text-muted">{project.summary}</p>
 
-        {(project.links.live || project.links.code) && (
-          <div className="mt-8 flex flex-wrap gap-3">
-            {project.links.live && (
-              <a
-                href={project.links.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-11 items-center rounded-xl bg-accent px-5 text-sm font-semibold text-[#0B0F14] transition-colors hover:bg-accent/85"
-              >
-                Live site →
-              </a>
-            )}
-            {project.links.code && (
-              <a
-                href={project.links.code}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-11 items-center rounded-xl border border-border px-5 text-sm font-semibold text-text transition-colors hover:border-accent/60"
-              >
-                Source →
-              </a>
-            )}
+          <div className="chips mt-8">
+            {project.stack.map((t) => (
+              <span key={t} className="chip">
+                {t}
+              </span>
+            ))}
           </div>
-        )}
 
-        {/* Case study — fills in when src/content/case-studies/<slug>.json is populated */}
-        {cs && (
-          <>
-            <section className={section} aria-label="Context">
-              <h2 className={label}>Context</h2>
-              <dl className="mt-4 grid grid-cols-1 gap-4 text-base text-muted sm:grid-cols-2">
-                <div><dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Product</dt><dd className="mt-1 text-text">{cs.context.product}</dd></div>
-                <div><dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Role</dt><dd className="mt-1 text-text">{cs.context.role}</dd></div>
-                <div><dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Team</dt><dd className="mt-1 text-text">{cs.context.team}</dd></div>
-                <div><dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Dates</dt><dd className="mt-1 text-text">{cs.context.dates}</dd></div>
-              </dl>
-            </section>
+          {(project.links.live || project.links.code) && (
+            <div className="mt-8 flex flex-wrap gap-3">
+              {project.links.live && (
+                <a
+                  href={project.links.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary"
+                >
+                  <span>Live site</span>
+                  <ArrowUpRight size={16} strokeWidth={2} className="arr" aria-hidden="true" />
+                </a>
+              )}
+              {project.links.code && (
+                <a
+                  href={project.links.code}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-ghost"
+                >
+                  <Github size={16} strokeWidth={1.9} aria-hidden="true" />
+                  <span>Source</span>
+                  <ArrowUpRight size={16} strokeWidth={1.9} className="arr" aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          )}
 
-            <section className={section} aria-label="Problem and constraints">
-              <h2 className={label}>Problem &amp; constraints</h2>
-              <p className={body}>{cs.problemAndConstraints}</p>
-            </section>
+          {project.image?.src && (
+            <div className="proj-visual mt-10">
+              <div className="browser-mock">
+                <div className="bm-bar">
+                  <span className="dot-r"></span>
+                  <span className="dot-y"></span>
+                  <span className="dot-g"></span>
+                  <span className="bm-url">{project.links.live ?? project.slug}</span>
+                </div>
+                <div className="bm-body">
+                  <Image
+                    src={project.image.src}
+                    alt={project.image.alt}
+                    width={800}
+                    height={500}
+                    className="bm-img"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
 
-            <section className={section} aria-label="Key decisions">
-              <h2 className={label}>Key decisions</h2>
-              <ol className="mt-4 space-y-6">
-                {cs.decisions.map((d, i) => (
-                  <li key={i} className="rounded-xl border border-border bg-surface p-5">
-                    <h3 className="text-base font-semibold text-text">{d.title}</h3>
-                    <p className="mt-2 text-base leading-[1.6] text-muted">{d.decision}</p>
-                    <dl className="mt-3 space-y-2 text-sm leading-[1.6] text-muted">
-                      <div><dt className="inline font-semibold text-text">Rejected alternative — </dt><dd className="inline">{d.rejectedAlternative}</dd></div>
-                      <div><dt className="inline font-semibold text-text">Tradeoff — </dt><dd className="inline">{d.tradeoff}</dd></div>
-                    </dl>
-                  </li>
-                ))}
-              </ol>
-            </section>
+          {cs && (
+            <>
+              <div className={section}>
+                <h2 className={label}>Context</h2>
+                <dl className="mt-4 grid grid-cols-1 gap-4 text-base text-muted sm:grid-cols-2">
+                  <div>
+                    <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Product</dt>
+                    <dd className="mt-1 text-text">{cs.context.product}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Role</dt>
+                    <dd className="mt-1 text-text">{cs.context.role}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Team</dt>
+                    <dd className="mt-1 text-text">{cs.context.team}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Dates</dt>
+                    <dd className="mt-1 text-text">{cs.context.dates}</dd>
+                  </div>
+                </dl>
+              </div>
 
-            <section className={section} aria-label="What I would change now">
-              <h2 className={label}>What I would change now</h2>
-              <ul className="mt-4 space-y-2">
-                {cs.changesNow.map((c, i) => (
-                  <li key={i} className="flex gap-3 text-base leading-[1.6] text-muted">
-                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                    <span>{c}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
+              <div className={section}>
+                <h2 className={label}>Problem &amp; constraints</h2>
+                <p className={body}>{cs.problemAndConstraints}</p>
+              </div>
 
-            <section className={section} aria-label="Evidence">
-              <h2 className={label}>Evidence</h2>
-              <ul className="mt-4 space-y-2">
-                {cs.evidence.map((e, i) => (
-                  <li key={i} className="flex gap-3 text-base leading-[1.6] text-muted">
-                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                    <span>{e}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </>
-        )}
-      </div>
-    </article>
+              <div className={section}>
+                <h2 className={label}>Key decisions</h2>
+                <ol className="mt-4 space-y-6">
+                  {cs.decisions.map((d, i) => (
+                    <li key={i} className="rounded-2xl border border-border bg-surface p-6">
+                      <h3 className="text-base font-semibold text-text">{d.title}</h3>
+                      <p className="mt-2 text-base leading-[1.6] text-muted">{d.decision}</p>
+                      <dl className="mt-3 space-y-2 text-sm leading-[1.6] text-muted">
+                        <div>
+                          <dt className="inline font-semibold text-text">Rejected alternative — </dt>
+                          <dd className="inline">{d.rejectedAlternative}</dd>
+                        </div>
+                        <div>
+                          <dt className="inline font-semibold text-text">Tradeoff — </dt>
+                          <dd className="inline">{d.tradeoff}</dd>
+                        </div>
+                      </dl>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              <div className={section}>
+                <h2 className={label}>What I would change now</h2>
+                <ul className="mt-4 space-y-2">
+                  {cs.changesNow.map((c, i) => (
+                    <li key={i} className="flex gap-3 text-base leading-[1.6] text-muted">
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                      <span>{c}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className={section}>
+                <h2 className={label}>Evidence</h2>
+                <ul className="mt-4 space-y-2">
+                  {cs.evidence.map((e, i) => (
+                    <li key={i} className="flex gap-3 text-base leading-[1.6] text-muted">
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                      <span>{e}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </>
+          )}
+        </div>
+      </article>
+
+      <Footer />
+      <FxInit />
+    </>
   );
 }

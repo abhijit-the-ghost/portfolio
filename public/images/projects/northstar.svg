@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="g2" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4b1d6b"/>
+      <stop offset="55%" stop-color="#1b2a6b"/>
+      <stop offset="100%" stop-color="#0e5c5c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#g2)"/>
+  <rect x="44" y="42" width="712" height="416" rx="14" fill="#0a0a0f" fill-opacity="0.72" stroke="#ffffff" stroke-opacity="0.12"/>
+  <!-- Sidebar + dashboard cards -->
+  <rect x="68" y="68" width="130" height="364" rx="10" fill="#141424"/>
+  <rect x="86" y="92" width="84" height="12" rx="6" fill="#00e0b8"/>
+  <rect x="86" y="128" width="94" height="8" rx="4" fill="#9a9ab0" fill-opacity="0.45"/>
+  <rect x="86" y="152" width="78" height="8" rx="4" fill="#9a9ab0" fill-opacity="0.35"/>
+  <rect x="86" y="176" width="88" height="8" rx="4" fill="#9a9ab0" fill-opacity="0.35"/>
+  <rect x="86" y="200" width="72" height="8" rx="4" fill="#9a9ab0" fill-opacity="0.35"/>
+  <rect x="220" y="68" width="160" height="96" rx="10" fill="#181828"/>
+  <rect x="396" y="68" width="160" height="96" rx="10" fill="#181828"/>
+  <rect x="572" y="68" width="160" height="96" rx="10" fill="#181828"/>
+  <rect x="240" y="92" width="70" height="10" rx="5" fill="#7c5cff"/>
+  <rect x="416" y="92" width="70" height="10" rx="5" fill="#00e0b8"/>
+  <rect x="592" y="92" width="70" height="10" rx="5" fill="#ff6b9d"/>
+  <rect x="220" y="186" width="512" height="130" rx="10" fill="#141422"/>
+  <rect x="250" y="340" width="440" height="72" rx="12" fill="#0a0a0f" fill-opacity="0.88" stroke="#ffffff" stroke-opacity="0.12"/>
+  <text x="470" y="372" text-anchor="middle" fill="#e8e8ef" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700">North Star School Suite</text>
+  <text x="470" y="396" text-anchor="middle" fill="#9a9ab0" font-family="ui-monospace, monospace" font-size="12">Screenshot Placeholder · northstar.edu.np</text>
+</svg>

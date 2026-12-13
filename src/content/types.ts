@@ -2,10 +2,12 @@ export type Project = {
   slug: string;
   title: string;
   summary: string;
+  description?: string;
   role: string;
   stack: string[];
   status: 'live' | 'private' | 'in-progress';
-  links: { live?: string; code?: string };
+  featured: boolean;
+  links: { live?: string; code?: string; codepen?: string };
   image?: { src: string; alt: string };
 };
 
@@ -27,8 +29,10 @@ export type Profile = {
   name: string;
   title: string;
   headline: string;
+  about: string;
   location: string;
   email: string;
+  phone: string;
   links: { label: string; href: string }[];
 };
 

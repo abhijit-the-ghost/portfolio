@@ -1,54 +1,53 @@
-import Reveal from '@/components/Reveal';
-import { experience } from '@/content/experience';
-import { Building2, Calendar, MapPin } from 'lucide-react';
+import { FileDown } from "lucide-react";
 
-// bullets flattened across project buckets — today there is a single shared bucket,
-// so the visual matches the old site. `type`/tenure strings have no slots in the model.
-
-const Experience = () => (
-  <section id="experience" className="px-6 py-16">
-    <div className="mx-auto max-w-5xl">
-      <Reveal>
-        <h2 className="text-2xl font-semibold tracking-tight text-text">Experience</h2>
-      </Reveal>
-
-      <Reveal delay={0.06}>
-        <div className="mt-8 rounded-xl border border-border bg-surface p-6 sm:p-8">
-          {experience.map((job) => (
-            <div
-              key={`${job.company}-${job.start}`}
-              className="flex flex-col gap-8 lg:flex-row lg:gap-12"
-            >
-              <div className="shrink-0 lg:w-72">
-                <h3 className="flex items-center gap-2 text-xl font-semibold text-text">
-                  <Building2 className="h-5 w-5 text-accent" /> {job.company}
-                </h3>
-                <p className="mt-1.5 font-medium text-text">{job.role}</p>
-                <p className="mt-3 flex items-center gap-2 text-sm text-muted">
-                  <Calendar className="h-3.5 w-3.5 text-accent" /> {job.start} – {job.end}
-                </p>
-                <p className="mt-1.5 flex items-center gap-2 text-sm text-muted">
-                  <MapPin className="h-3.5 w-3.5 text-accent" /> {job.location}
-                </p>
-                <p className="mt-4 font-mono text-[11px] uppercase leading-relaxed tracking-[0.2em] text-muted">
-                  {job.projects.map((p) => p.name).join(' · ')}
-                </p>
-              </div>
-
-              <ul className="flex-1 space-y-3">
-                {job.projects.flatMap((p) => p.bullets).map((pt) => (
-                  <li key={pt} className="flex gap-3 text-base leading-[1.6] text-muted">
-                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+// Experience — LevelUp merged into Insight Workshop's timeline entry.
+export default function Experience() {
+  return (
+    <section id="experience">
+      <div className="section-head section-head-between reveal">
+        <h2 className="section-title">
+          Experience<span className="dot">.</span>
+        </h2>
+        <a
+          href="/cv/Abhijit_Guragain_Resume.pdf"
+          download="Abhijit_Guragain_Resume.pdf"
+          className="c-link"
+        >
+          <FileDown size={16} strokeWidth={1.8} aria-hidden="true" />
+          <span>Download CV</span>
+        </a>
+      </div>
+      <div className="timeline">
+        <div className="tl-item reveal">
+          <div className="tl-dot"></div>
+          <span className="tl-time">March 2023 — Present</span>
+          <h3 className="tl-role">
+            Frontend Web Developer <span className="exp-badge">Full-time</span>
+          </h3>
+          <div className="tl-org">Insight Workshop · Lalitpur, Nepal</div>
+          <ul className="tl-desc">
+            <li>
+              Leading frontend development across production systems — including
+              a national government digital registry (<strong>LISDR</strong>),
+              school management suite (<strong>North Star</strong>), and
+              multi-tenant LMS (<strong>LearnWithSpark</strong>).
+            </li>
+            <li>
+              Set up project foundations (folder structure, tooling, packages)
+              for two Next.js codebases in their first two months.
+            </li>
+            <li>
+              Contributed late-stage to the <strong>LevelUp</strong> React
+              platform (custom component architecture) and built ECharts
+              activity heatmaps for user analytics visualization.
+            </li>
+            <li>
+              Designed role-based authorization across 5 roles, integrated Zoom
+              Web SDK, and deployed apps to AWS EC2 with Nginx and wildcard SSL.
+            </li>
+          </ul>
         </div>
-      </Reveal>
-    </div>
-  </section>
-);
-
-export default Experience;
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="g5" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e1647"/>
+      <stop offset="60%" stop-color="#121226"/>
+      <stop offset="100%" stop-color="#0b3a3a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#g5)"/>
+  <rect x="44" y="42" width="712" height="416" rx="14" fill="#0a0a0f" fill-opacity="0.72" stroke="#ffffff" stroke-opacity="0.12"/>
+  <!-- Sorting bars / graph nodes -->
+  <rect x="115" y="210" width="48" height="100" rx="6" fill="#7c5cff" fill-opacity="0.75"/>
+  <rect x="180" y="150" width="48" height="160" rx="6" fill="#7c5cff"/>
+  <rect x="245" y="240" width="48" height="70" rx="6" fill="#00e0b8"/>
+  <rect x="310" y="120" width="48" height="190" rx="6" fill="#00e0b8" fill-opacity="0.85"/>
+  <rect x="375" y="180" width="48" height="130" rx="6" fill="#ff6b9d"/>
+  <rect x="440" y="95" width="48" height="215" rx="6" fill="#7c5cff"/>
+  <!-- Tree nodes -->
+  <line x1="600" y1="120" x2="545" y2="190" stroke="#9a9ab0" stroke-opacity="0.4" stroke-width="2"/>
+  <line x1="600" y1="120" x2="655" y2="190" stroke="#9a9ab0" stroke-opacity="0.4" stroke-width="2"/>
+  <circle cx="600" cy="120" r="22" fill="#7c5cff"/>
+  <circle cx="545" cy="190" r="20" fill="#00e0b8"/>
+  <circle cx="655" cy="190" r="20" fill="#ff6b9d"/>
+  <rect x="210" y="340" width="380" height="72" rx="12" fill="#0a0a0f" fill-opacity="0.88" stroke="#ffffff" stroke-opacity="0.12"/>
+  <text x="400" y="372" text-anchor="middle" fill="#e8e8ef" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700">DSA Visualization</text>
+  <text x="400" y="396" text-anchor="middle" fill="#9a9ab0" font-family="ui-monospace, monospace" font-size="12">Screenshot Placeholder · Personal Project</text>
+</svg>

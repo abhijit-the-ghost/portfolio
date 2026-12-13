@@ -1,38 +1,38 @@
-import type { SkillGroup } from "./types";
+import type { SkillGroup } from './types';
 
-// Tiered per AGENTS.md §5 (owner-confirmed 2026-11-11). The old 0–100 levels were dropped.
-// Core = AGENTS §5 Core list (React, TypeScript, Next.js, Tailwind, TanStack Query, Zustand,
-// React Hook Form + Zod) minus TanStack Table, which the old site never mentions — owner to
-// confirm before it is added. Working knowledge = remaining old-site stack.
-
+// Tiered per memory.md (owner-confirmed). The old 0–100 levels were dropped.
+// Core = frontend stack the owner is confident in.
+// Working knowledge = backend, scripting, DevOps — added Elysia, Express, MongoDB per owner.
 export const skills: SkillGroup[] = [
   {
-    tier: "core",
+    tier: 'core',
     items: [
-      "React",
-      "TypeScript",
-      "Next.js",
-      "Tailwind CSS",
-      "TanStack Query",
-      "TanStack Table",
-      "Zustand",
-      "React Hook Form",
-      "Zod",
+      'React',
+      'TypeScript',
+      'Next.js',
+      'Tailwind CSS',
+      'TanStack Query',
+      'Zustand',
+      'React Hook Form',
+      'Zod',
     ],
   },
   {
-    tier: "working",
+    tier: 'working',
     items: [
-      "JavaScript",
-      "Vite",
-      "Bun",
-      "Node.js",
-      "Python",
-      "Django",
-      "PostgreSQL",
-      "Git",
-      "GitHub Actions",
-      "NGINX",
+      'JavaScript',
+      'Vite',
+      'Bun',
+      'Node.js',
+      'Python',
+      'Django',
+      'PostgreSQL',
+      'Elysia',
+      'Express',
+      'MongoDB',
+      'Git',
+      'GitHub Actions',
+      'NGINX',
     ],
   },
 ];

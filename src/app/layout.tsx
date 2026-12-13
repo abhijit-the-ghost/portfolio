@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import { profile, bioShort } from "@/content/profile";
 import { skills } from "@/content/skills";
 import { siteUrl } from "@/lib/site";
@@ -31,6 +30,7 @@ export const metadata: Metadata = {
   creator: profile.name,
   keywords: [
     profile.name,
+    "Frontend Developer",
     "Frontend Engineer",
     "Insight Workshop",
     ...skills.flatMap((group) => group.items),
@@ -55,28 +55,58 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-    'max-image-preview': 'large',
+    "max-image-preview": "large",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B0F14",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0b0c0f" },
+    { media: "(prefers-color-scheme: light)", color: "#faf9f6" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
-        <header>
-          <Navbar />
-        </header>
-        <main className="relative z-10 flex-1">{children}</main>
-        <Footer />
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem('portfolio-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.setAttribute('data-theme','light');}}catch(e){}`,
+          }}
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body>
+        <noscript>
+          <style>{`#preloader{display:none!important}.reveal{opacity:1!important;transform:none!important}.hero h1 .line span{transform:none!important}`}</style>
+        </noscript>
+
+        <ThemeProvider>
+          <main>{children}</main>
+        </ThemeProvider>
+
+        {/* GSAP + ScrollTrigger + Lenis (matching sample.html) */}
+        <Script
+          src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+          strategy="afterInteractive"
+        />
+        <Script
+          src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
+          strategy="afterInteractive"
+        />
+        <Script
+          src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
