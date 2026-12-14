@@ -4,7 +4,7 @@ import Script from "next/script";
 // import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { profile } from "@/content/profile";
+import { profile, bioShort } from "@/content/profile";
 import { skills } from "@/content/skills";
 import { siteUrl } from "@/lib/site";
 
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     default: defaultTitle,
     template: `%s — ${profile.name}`,
   },
-  description: defaultDescription,
+  description: bioShort,
   authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,
   keywords: [
@@ -40,22 +40,18 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    shortcut: "/favicon.svg",
-  },
   openGraph: {
     type: "website",
     url: siteUrl,
     title: defaultTitle,
-    description: defaultDescription,
+    description: bioShort,
     siteName: profile.name,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
     title: defaultTitle,
-    description: defaultDescription,
+    description: bioShort,
   },
   robots: {
     index: true,
