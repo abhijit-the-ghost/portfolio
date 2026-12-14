@@ -282,15 +282,30 @@ Committed as `5bcdb08` on `migrate/next-tsx`. 2 files changed.
 Committed as `d48a791` on `migrate/next-tsx`. 4 files changed.
 
 ### Root cause
-`FxInit.tsx` `heroIntro()` used GSAP `.from()` on hero sub-content (eyebrow, sub, buttons, portrait, stats). `.from()` snaps the element to `opacity: 0` at tween start, so SSR-painted content flashed invisible then faded back in — the "hero re-renders itself / looks cheap" effect on load. Combined with a redundant `.to()` tween on the already-visible `<h1>`.
+`FxInit.tsx` `heroIntro()` used GSAP `.from()` on hero sub-content (eyebrow, sub, buttons, portrait, stats). `.from()` snaps the element to `opacity: 0` at tween start, so SSR-painted content flashed invisible then faded back in — the "hero re-renders itself / looks cheap" effect on load. Separately, `globals.css` sets `transform: translateY(115%)` on `.hero h1 .line > span` as the initial hidden state for the name's slide-up entrance; a GSAP `.to()` tween was needed to slide it back to `translateY(0)`.
 
 ### What changed
 - `src/app/globals.css` — hero entrance content now hidden by CSS (`opacity: 0; transform: translateY(16px)`) so GSAP reveals with `.to()` instead of snapping with `.from()`.
 - `src/app/layout.tsx` — noscript override extended to show hero entrance content when JS is off.
-- `src/components/FxInit.tsx` — `heroIntro()` switched `.from()` → `.to()` and dropped the redundant `<h1>` tween; `revealFallback()` also forces hero content visible when GSAP fails to load.
-- `src/app/page.tsx` — kept `max-w-7xl` per owner preference (overrides earlier `max-w-5xl` draft).
+- `src/components/FxInit.tsx` — `heroIntro()` switched `.from()` → `.to()` for sub-content, and kept a clean `.to()` slide-up (`translateY(115%)` → `0`) on `.hero h1 .line > span` so the name animates into view instead of staying clipped. `revealFallback()` forces all hero content visible when GSAP fails to load.
+- `src/app/page.tsx` — kept `max-w-7xl` per owner preference.
 
 ### Gates
 - `bunx tsc --noEmit` — clean
 - `bun run lint` — 0 errors (2 pre-existing unused-font warnings)
+- `bun run build` — exit 0, all 15 routes prerendered
+
+## Batch report — hero name visibility fix (2026-12-14)
+
+Committed as `7f78388` on `migrate/next-tsx`. 1 file changed.
+
+### Root cause
+In the previous hero-flash batch, the `.to()` GSAP tween on `.hero h1 .line > span` was accidentally dropped from `heroIntro()`. But `globals.css` sets `transform: translateY(115%)` on those spans as the initial hidden state, and `overflow: hidden` on `.hero h1 .line` clips them. Without the GSAP slide-up tween, the name (`Abhijit Guragain`) was rendered in the DOM but permanently pushed below the visible area — invisible on load.
+
+### What changed
+- `src/components/FxInit.tsx` — re-added the `.to('.hero h1 .line > span', { y: 0, ...})` slide-up tween to `heroIntro()`, and added `.hero h1 .line > span` to `revealFallback()` so the name is visible even if GSAP fails to load.
+
+### Gates
+- `bunx tsc --noEmit` — clean
+- `bun run lint` — 0 errors
 - `bun run build` — exit 0, all 15 routes prerendered
