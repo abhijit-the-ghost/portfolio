@@ -503,7 +503,7 @@ nav#nav.scrolled {
 
 .hero-portrait-card {
   position: relative;
-  border-radius: 20px;
+  border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border);
   background: var(--card);
@@ -523,6 +523,16 @@ nav#nav.scrolled {
   object-fit: cover;
   object-position: center 15%;
   display: block;
+  filter: grayscale(100%);
+}
+
+/* Chroma-grid overlay cells — monochrome until the cursor nears them */
+.chroma-cell {
+  position: absolute;
+  border-radius: 3px;
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .hero-stats {
