@@ -1,5 +1,5 @@
 import { ArrowRight, FileDown } from "lucide-react";
-import PortraitChroma from "@/components/PortraitChroma";
+import PortraitFluid from "@/components/PortraitFluid";
 
 // Hero — two CTAs (View my work, Download CV), clean portrait placeholder, and above-the-fold stats.
 export default function Hero() {
@@ -76,12 +76,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <PortraitChroma
-          src="/images/image.png"
-          alt="Abhijit Guragain portrait"
-          width={640}
-          height={800}
-        />
+        <PortraitFluid src="/images/image.png" />
       </div>
     </header>
   );
