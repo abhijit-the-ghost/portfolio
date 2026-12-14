@@ -46,7 +46,7 @@ export default function About() {
             <span className="s">&apos;Next.js&apos;</span>,{' '}
             <span className="s">&apos;TypeScript&apos;</span>],
             <br />
-            &nbsp;&nbsp;experience: <span className="f">3+ years</span>,{' '}
+            &nbsp;&nbsp;experience: <span className="f">&apos;3+ years&apos;</span>,{' '}
             <span className="c">{'// production & counting'}</span>
             <br />
             &nbsp;&nbsp;education: <span className="s">&apos;BCA — graduating 2027&apos;</span>,

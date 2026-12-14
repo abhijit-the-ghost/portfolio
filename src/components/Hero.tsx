@@ -62,6 +62,9 @@ export default function Hero() {
               <div className="num">
                 <em data-count="5">5</em>
               </div>
+              {/* TODO(owner): replace "RBAC Roles Built" with an outcome metric
+                 (schools served / users on LMS / forms processed / pages shipped).
+                 Owner to confirm the number before it ships — do not invent. */}
               <div className="lbl">RBAC Roles Built</div>
             </div>
             <div className="stat">
