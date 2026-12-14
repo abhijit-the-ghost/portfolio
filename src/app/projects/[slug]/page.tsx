@@ -46,6 +46,9 @@ const label =
 const section = 'mt-14 border-t border-border pt-10';
 const body = 'mt-4 text-base leading-[1.6] text-muted';
 
+const isReal = (v: string | undefined): v is string =>
+  typeof v === 'string' && !v.startsWith('TODO(owner)');
+
 export default async function ProjectPage({ params }: { params: Params }) {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
@@ -137,78 +140,106 @@ export default async function ProjectPage({ params }: { params: Params }) {
 
           {cs && (
             <>
-              <div className={section}>
-                <h2 className={label}>Context</h2>
-                <dl className="mt-4 grid grid-cols-1 gap-4 text-base text-muted sm:grid-cols-2">
-                  <div>
-                    <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Product</dt>
-                    <dd className="mt-1 text-text">{cs.context.product}</dd>
-                  </div>
-                  <div>
-                    <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Role</dt>
-                    <dd className="mt-1 text-text">{cs.context.role}</dd>
-                  </div>
-                  <div>
-                    <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Team</dt>
-                    <dd className="mt-1 text-text">{cs.context.team}</dd>
-                  </div>
-                  <div>
-                    <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Dates</dt>
-                    <dd className="mt-1 text-text">{cs.context.dates}</dd>
-                  </div>
-                </dl>
-              </div>
+              {Object.values(cs.context).some(isReal) && (
+                <div className={section}>
+                  <h2 className={label}>Context</h2>
+                  <dl className="mt-4 grid grid-cols-1 gap-4 text-base text-muted sm:grid-cols-2">
+                    {isReal(cs.context.product) && (
+                      <div>
+                        <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Product</dt>
+                        <dd className="mt-1 text-text">{cs.context.product}</dd>
+                      </div>
+                    )}
+                    {isReal(cs.context.role) && (
+                      <div>
+                        <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Role</dt>
+                        <dd className="mt-1 text-text">{cs.context.role}</dd>
+                      </div>
+                    )}
+                    {isReal(cs.context.team) && (
+                      <div>
+                        <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Team</dt>
+                        <dd className="mt-1 text-text">{cs.context.team}</dd>
+                      </div>
+                    )}
+                    {isReal(cs.context.dates) && (
+                      <div>
+                        <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Dates</dt>
+                        <dd className="mt-1 text-text">{cs.context.dates}</dd>
+                      </div>
+                    )}
+                  </dl>
+                </div>
+              )}
 
-              <div className={section}>
-                <h2 className={label}>Problem &amp; constraints</h2>
-                <p className={body}>{cs.problemAndConstraints}</p>
-              </div>
+              {isReal(cs.problemAndConstraints) && (
+                <div className={section}>
+                  <h2 className={label}>Problem &amp; constraints</h2>
+                  <p className={body}>{cs.problemAndConstraints}</p>
+                </div>
+              )}
 
-              <div className={section}>
-                <h2 className={label}>Key decisions</h2>
-                <ol className="mt-4 space-y-6">
-                  {cs.decisions.map((d, i) => (
-                    <li key={i} className="rounded-2xl border border-border bg-surface p-6">
-                      <h3 className="text-base font-semibold text-text">{d.title}</h3>
-                      <p className="mt-2 text-base leading-[1.6] text-muted">{d.decision}</p>
-                      <dl className="mt-3 space-y-2 text-sm leading-[1.6] text-muted">
-                        <div>
-                          <dt className="inline font-semibold text-text">Rejected alternative — </dt>
-                          <dd className="inline">{d.rejectedAlternative}</dd>
-                        </div>
-                        <div>
-                          <dt className="inline font-semibold text-text">Tradeoff — </dt>
-                          <dd className="inline">{d.tradeoff}</dd>
-                        </div>
-                      </dl>
-                    </li>
-                  ))}
-                </ol>
-              </div>
+              {cs.decisions.some((d) => isReal(d.decision)) && (
+                <div className={section}>
+                  <h2 className={label}>Key decisions</h2>
+                  <ol className="mt-4 space-y-6">
+                    {cs.decisions
+                      .filter((d) => isReal(d.decision))
+                      .map((d, i) => (
+                        <li key={i} className="rounded-2xl border border-border bg-surface p-6">
+                          {isReal(d.title) && (
+                            <h3 className="text-base font-semibold text-text">{d.title}</h3>
+                          )}
+                          <p className="mt-2 text-base leading-[1.6] text-muted">{d.decision}</p>
+                          {(isReal(d.rejectedAlternative) || isReal(d.tradeoff)) && (
+                            <dl className="mt-3 space-y-2 text-sm leading-[1.6] text-muted">
+                              {isReal(d.rejectedAlternative) && (
+                                <div>
+                                  <dt className="inline font-semibold text-text">Rejected alternative — </dt>
+                                  <dd className="inline">{d.rejectedAlternative}</dd>
+                                </div>
+                              )}
+                              {isReal(d.tradeoff) && (
+                                <div>
+                                  <dt className="inline font-semibold text-text">Tradeoff — </dt>
+                                  <dd className="inline">{d.tradeoff}</dd>
+                                </div>
+                              )}
+                            </dl>
+                          )}
+                        </li>
+                      ))}
+                  </ol>
+                </div>
+              )}
 
-              <div className={section}>
-                <h2 className={label}>What I would change now</h2>
-                <ul className="mt-4 space-y-2">
-                  {cs.changesNow.map((c, i) => (
-                    <li key={i} className="flex gap-3 text-base leading-[1.6] text-muted">
-                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                      <span>{c}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {cs.changesNow.some(isReal) && (
+                <div className={section}>
+                  <h2 className={label}>What I would change now</h2>
+                  <ul className="mt-4 space-y-2">
+                    {cs.changesNow.filter(isReal).map((c, i) => (
+                      <li key={i} className="flex gap-3 text-base leading-[1.6] text-muted">
+                        <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                        <span>{c}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
-              <div className={section}>
-                <h2 className={label}>Evidence</h2>
-                <ul className="mt-4 space-y-2">
-                  {cs.evidence.map((e, i) => (
-                    <li key={i} className="flex gap-3 text-base leading-[1.6] text-muted">
-                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                      <span>{e}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {cs.evidence.some(isReal) && (
+                <div className={section}>
+                  <h2 className={label}>Evidence</h2>
+                  <ul className="mt-4 space-y-2">
+                    {cs.evidence.filter(isReal).map((e, i) => (
+                      <li key={i} className="flex gap-3 text-base leading-[1.6] text-muted">
+                        <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                        <span>{e}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </>
           )}
         </div>

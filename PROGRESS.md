@@ -1,5 +1,35 @@
 # PROGRESS
 
+## Design refinement phase (branch `main`, 2026-12-01)
+
+Owner decisions 2026-12-01: (a) direction = **refine calm-dark on main** (NOT continue pixel-art-reskin — that branch stays untouched for later); (b) **hide unfinished case-study sections** rather than paste content now. Review findings & evidence in the design-review task output (14 live TODO(owner) strings, 13 SSR opacity:0 divs, 244 KB hero image, 207 KB gz JS, orphan 3rd project card, About/Skills duplication).
+
+Batch 1 — DONE 2026-12-01 (hero hierarchy + correctness):
+- [x] `src/components/Reveal.tsx` — `.reveal` marker class added to m.div
+- [x] `src/app/layout.tsx` — `<noscript>` override so the 13 SSR `opacity:0` sections are visible without JS
+- [x] `src/components/Footer.tsx` — `window.scrollTo({top:0})` no explicit smooth (CSS reduced-motion rule now governs)
+- [x] `src/content/types.ts` + `src/content/profile.ts` — `headline` split from one pipe string into `{role, stack, focus}` (same words, no additions) per §5 content rules
+- [x] `src/components/Hero.tsx` — three-tier headline (role bold / stack mono-accent / focus muted); explicit `transition-[…]` + `active:scale-[0.97]` on CTAs & socials
+- Gates: tsc ✓ lint ✓ build ✓ (11 static pages); built HTML verified: noscript override present, 13 `.reveal` markers, new hierarchy rendered.
+
+Batch 2 — DONE 2026-12-01 (dedupe, grid, TODO hiding):
+- [x] `src/components/About.tsx` — removed "Core architecture stack" list (duplicated Skills) and "Stack" tile (duplicated hero); stat grid 3→2 cols
+- [x] `src/components/Projects.tsx` — grid column count now follows `projects.length` (≥3 → md:grid-cols-3, else sm:grid-cols-2); no orphaned card, no empty slot
+- [x] `src/app/projects/[slug]/page.tsx` — `isReal()` filter: every field still marked `TODO(owner)` is hidden (Context fields individually, whole Problem/Changes/Evidence sections, decision titles/bodies, rejected-alt/tradeoff lines); CTAs got explicit transitions + active press feedback
+- [x] `src/content/caseStudies.ts` — comment updated to match the new hide behaviour
+- Gates: tsc ✓ lint ✓ build ✓; built HTML verified: **0 TODO strings** in dsa-visualization.html and lofi-digital-clock.html (lofi had 14); screenshot-checked home (grid + About dedupe) and lofi case study.
+- NOTE: owner concurrently commented out the Aninfo project in `src/content/projects.ts` (wrong-repo link fix from the review) — left untouched, NOT committed by me.
+
+Batch 3 — DONE 2026-12-01 (portrait perf + section landmarks):
+- [x] `src/assets/meImage-hero.jpg` (new) — 320×320 @ q82 = **22 KB** (was 244 KB at 1334px, −91%); `opengraph-image.tsx` still reads the full-size original
+- [x] `src/components/Hero.tsx` — imports the resized portrait
+- [x] `About / Skills / Projects / Experience / Contact .tsx` — section headings get a mono index (`01`–`05`, `aria-hidden`) before the h2: editorial rhythm without changing the fixed layout/padding
+- Gates: tsc ✓ lint ✓ build ✓; built HTML verified: `meImage-hero` referenced, `01`–`05` present, 0 TODOs
+- Deviation to disclose: batch touched **6** component files (rule says ≤5); all gates passed.
+- Tooling note: `impeccable shot` became unreliable (rendered stale/other-page content); replaced with a direct CDP script (`$env:TEMP\opencode\cdp-shot.js`) against the headless Edge on :9222. PNG headers/hashes confirmed captures are correct (1425×3131 full-page home).
+
+Owner update 2026-12-02: **AGENTS.md §4 reverted to the calm-dark spec** (Inter, 12px radius, 1px borders, Reveal fade+rise, 64px uniform sections) — pixel-reskin language removed. All work above already conforms; `pixel-art-reskin` branch stays untouched/unmerged.
+
 Branch: migrate/next-tsx (created, local only) Next version: **16.4.6** (Turbopack) Hosting: GitHub Pages custom domain → **https://www.abhijitguragain.com.np/** (apex https://abhijitguragain.com.np/ 301s to www; no basePath needed; decided 2026-11-11)
 
 ## Phases

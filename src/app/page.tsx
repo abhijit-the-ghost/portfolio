@@ -14,24 +14,25 @@ import { profile } from "@/content/profile";
 import { skills } from "@/content/skills";
 import { siteUrl } from "@/lib/site";
 
+const homeTitle = `${profile.name} — Frontend Developer · React, Next.js & TypeScript (3+ yrs)`;
+const homeDescription =
+  "Frontend Developer with 3+ years of production experience building React, Next.js & TypeScript apps — national registries, school suites, and multi-tenant LMS. Kathmandu, Nepal.";
+
 export const metadata: Metadata = {
-  title: `${profile.name} — Frontend Developer`,
-  description:
-    "Abhijit Guragain — Frontend Developer with 3+ years of experience building React & Next.js applications. Kathmandu, Nepal.",
+  title: homeTitle,
+  description: homeDescription,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: `${siteUrl}/`,
-    title: `${profile.name} — Frontend Developer`,
-    description:
-      "Abhijit Guragain — Frontend Developer with 3+ years of experience building React & Next.js applications. Kathmandu, Nepal.",
+    title: homeTitle,
+    description: homeDescription,
     siteName: profile.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} — Frontend Developer`,
-    description:
-      "Abhijit Guragain — Frontend Developer with 3+ years of experience building React & Next.js applications. Kathmandu, Nepal.",
+    title: homeTitle,
+    description: homeDescription,
   },
 };
 

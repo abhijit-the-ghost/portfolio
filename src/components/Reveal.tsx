@@ -21,10 +21,12 @@ export default function Reveal({ children, className, delay = 0 }: Props) {
     return <div className={className}>{children}</div>;
   }
 
+  // `.reveal` marker: SSR HTML ships opacity:0 inline, which hides content when JS never runs.
+  // layout.tsx pairs it with a <noscript> override so no-JS readers get the full page.
   return (
     <LazyMotion features={domAnimation} strict>
       <m.div
-        className={className}
+        className={`reveal ${className ?? ''}`}
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
