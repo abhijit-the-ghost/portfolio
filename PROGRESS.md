@@ -276,3 +276,21 @@ Committed as `5bcdb08` on `migrate/next-tsx`. 2 files changed.
 ### Open questions for owner
 - Stats row: which outcome metric replaces "5 RBAC Roles Built" and what number?
 - www vs non-www canonical: sitemap references `https://www.abhijitguragain.com.np/` — confirm redirect setup (hosting infra, not code).
+
+## Batch report — hero re-render flash fix (2026-12-14)
+
+Committed as `d48a791` on `migrate/next-tsx`. 4 files changed.
+
+### Root cause
+`FxInit.tsx` `heroIntro()` used GSAP `.from()` on hero sub-content (eyebrow, sub, buttons, portrait, stats). `.from()` snaps the element to `opacity: 0` at tween start, so SSR-painted content flashed invisible then faded back in — the "hero re-renders itself / looks cheap" effect on load. Combined with a redundant `.to()` tween on the already-visible `<h1>`.
+
+### What changed
+- `src/app/globals.css` — hero entrance content now hidden by CSS (`opacity: 0; transform: translateY(16px)`) so GSAP reveals with `.to()` instead of snapping with `.from()`.
+- `src/app/layout.tsx` — noscript override extended to show hero entrance content when JS is off.
+- `src/components/FxInit.tsx` — `heroIntro()` switched `.from()` → `.to()` and dropped the redundant `<h1>` tween; `revealFallback()` also forces hero content visible when GSAP fails to load.
+- `src/app/page.tsx` — kept `max-w-7xl` per owner preference (overrides earlier `max-w-5xl` draft).
+
+### Gates
+- `bunx tsc --noEmit` — clean
+- `bun run lint` — 0 errors (2 pre-existing unused-font warnings)
+- `bun run build` — exit 0, all 15 routes prerendered
