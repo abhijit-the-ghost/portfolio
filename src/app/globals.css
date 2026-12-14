@@ -557,6 +557,18 @@ nav#nav.scrolled {
   text-transform: uppercase;
 }
 
+/* Hero entrance content — hidden until GSAP reveals it, so the page loads
+   complete instead of snapping invisible then fading back in (.from() flash).
+   No-JS users still see everything via the noscript override in layout.tsx. */
+.hero-eyebrow,
+.hero-sub,
+.hero-actions .btn,
+.hero-portrait-wrap,
+.hero-stats .stat {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
 /* ---------- Sections common ---------- */
 section {
   position: relative;

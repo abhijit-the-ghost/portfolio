@@ -70,6 +70,12 @@ function revealFallback() {
   document.querySelectorAll<HTMLElement>('.hero h1 .line > span').forEach((el) => {
     el.style.transform = 'translateY(0)';
   });
+  document.querySelectorAll<HTMLElement>(
+    '.hero-eyebrow, .hero-sub, .hero-actions .btn, .hero-portrait-wrap, .hero-stats .stat',
+  ).forEach((el) => {
+    el.style.opacity = '1';
+    el.style.transform = 'none';
+  });
   document.querySelectorAll<HTMLElement>('.reveal').forEach((el) => {
     el.style.opacity = '1';
     el.style.transform = 'none';
@@ -194,29 +200,23 @@ export default function FxInit() {
         function heroIntro() {
           gsap
             .timeline()
-            .to('.hero h1 .line > span', {
-              y: 0,
-              duration: 0.85,
-              stagger: 0.1,
-              ease: 'power3.out',
-            })
-            .from('.hero-eyebrow', { opacity: 0, x: -20, duration: 0.6, ease: 'power3.out' }, '-=0.7')
-            .from('.hero-sub', { opacity: 0, y: 18, duration: 0.6, ease: 'power3.out' }, '-=0.55')
-            .from(
+            .to('.hero-eyebrow', { opacity: 1, x: 0, duration: 0.6, ease: 'power3.out' }, '-=0.7')
+            .to('.hero-sub', { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.55')
+            .to(
               '.hero-actions .btn',
-              { opacity: 0, y: 16, stagger: 0.08, duration: 0.55, ease: 'power3.out' },
+              { opacity: 1, y: 0, stagger: 0.08, duration: 0.55, ease: 'power3.out' },
               '-=0.45',
             )
-            .from(
+            .to(
               '.hero-portrait-wrap',
-              { opacity: 0, y: 18, duration: 0.65, ease: 'power3.out' },
+              { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out' },
               '-=0.55',
             )
-            .from(
+            .to(
               '.hero-stats .stat',
               {
-                opacity: 0,
-                y: 16,
+                opacity: 1,
+                y: 0,
                 stagger: 0.07,
                 duration: 0.55,
                 ease: 'power3.out',
