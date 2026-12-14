@@ -323,3 +323,20 @@ Committed as `40d2946` on `migrate/next-tsx`. 3 files changed (1 new).
 - `bunx tsc --noEmit` — clean
 - `bun run lint` — 0 errors
 - `bun run build` — exit 0, all 15 routes prerendered
+
+> Note: the chroma-grid approach above was superseded by the fluid cursor reveal below (commit `b1a307d`).
+
+## Batch report — fluid black & white portrait + cursor color reveal (2026-12-14)
+
+Committed as `b1a307d` on `migrate/next-tsx`. 4 files changed (1 new, 1 deleted).
+
+### What changed
+- `src/components/PortraitFluid.tsx` (NEW) — client component rendering the hero portrait black & white by default. A fluid circular spotlight follows the cursor (`mousemove`) and reveals the colour image underneath via a CSS `mask-image` radial-gradient (`transparent` centre, `#000` edge). On `mouseleave` the reveal retreats off-screen and the portrait returns to full monochrome. Matches the lando-norris.com hover-reveal look.
+- `src/components/PortraitChroma.tsx` (DELETED) — replaced by PortraitFluid.
+- `src/app/globals.css` — replaced `.hero-portrait-wrap`/`.hero-portrait-card`/`.hero-portrait-img`/`.chroma-cell` with `.portrait-wrap` (border-radius 12px, overflow-hidden, aspect-ratio 4/5, box-shadow, hover lift) and `.portrait-color`/`.portrait-gray` layers (absolute fill, background-size cover, grayscale on the gray layer with cursor-tracking mask).
+- `src/components/Hero.tsx` — uses `<PortraitFluid src="/images/image.png" />`; removed now-unused `next/image` import.
+
+### Gates
+- `bunx tsc --noEmit` — clean
+- `bun run lint` — 0 errors
+- `bun run build` — exit 0, all 15 routes prerendered
