@@ -71,7 +71,7 @@ function revealFallback() {
     el.style.transform = 'translateY(0)';
   });
   document.querySelectorAll<HTMLElement>(
-    '.hero-eyebrow, .hero-sub, .hero-actions .btn, .hero-portrait-wrap, .hero-stats .stat',
+    '.hero h1 .line > span, .hero-eyebrow, .hero-sub, .hero-actions .btn, .hero-portrait-wrap, .hero-stats .stat',
   ).forEach((el) => {
     el.style.opacity = '1';
     el.style.transform = 'none';
@@ -200,6 +200,12 @@ export default function FxInit() {
         function heroIntro() {
           gsap
             .timeline()
+            .to('.hero h1 .line > span', {
+              y: 0,
+              duration: 0.85,
+              stagger: 0.1,
+              ease: 'power3.out',
+            })
             .to('.hero-eyebrow', { opacity: 1, x: 0, duration: 0.6, ease: 'power3.out' }, '-=0.7')
             .to('.hero-sub', { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.55')
             .to(
