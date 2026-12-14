@@ -259,3 +259,20 @@ Committed as `b999630` on `migrate/next-tsx`. 1 file changed.
 - `bun run lint` — 0 errors
 - `bun run build` — exit 0, all 15 routes prerendered
 - Built `out/index.html` verified: `max-w-5xl` present (1×) and real content (`Abhijit Guragain`) rendered inside it
+
+## Batch report — feedback fixes (2026-12-14)
+
+Committed as `5bcdb08` on `migrate/next-tsx`. 2 files changed.
+
+### What changed
+- `src/components/About.tsx` — `developer.ts` visual card now shows `experience: '3+ years'` (single-quoted, valid TS syntax) instead of `experience: 3+ years`.
+- `src/components/Hero.tsx` — added `TODO(owner)` on the "5 RBAC Roles Built" stat asking owner to confirm an outcome metric (schools served / users on LMS / forms processed / pages shipped) before it ships; no metric invented.
+
+### What was checked (no change needed)
+- Marquee duplication is intentional: `FxInit.tsx` clones the track once for the infinite GSAP loop (markup renders once; the second set is the JS loop clone).
+- Contact section already has clickable mailto (profile.email), tel link, CV download, and GitHub + LinkedIn + Instagram + YouTube + CodePen via `socialLinks` from `profile.ts`.
+- Gates: `tsc` clean, lint 0 errors (2 pre-existing unused-font warnings), build exit 0, all 15 routes prerendered.
+
+### Open questions for owner
+- Stats row: which outcome metric replaces "5 RBAC Roles Built" and what number?
+- www vs non-www canonical: sitemap references `https://www.abhijitguragain.com.np/` — confirm redirect setup (hosting infra, not code).
