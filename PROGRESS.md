@@ -246,3 +246,16 @@ Committed as `f0bb391` on `migrate/next-tsx`. 14 files changed, 1275 insertions,
   - View Transition theme wipe fixed: disabled default crossfade (`::view-transition-old/new(root)` `animation: none; mix-blend-mode: normal`), added `html.theme-switching` transition suppression during snapshot capture, and tuned `550ms cubic-bezier(0.22, 1, 0.36, 1)` circular reveal.
   - Custom geometric AG logo (`src/app/icon.svg`, `public/favicon.svg`, `BrandMarkIcon` in `src/assets/icons.tsx`), structured `Footer.tsx` (brand lockup, quick nav + CV, email + social icon buttons), and removed website URL from `Contact.tsx`.
   - Tailored palette to match `public/images/image.png`: Obsidian charcoal (`#0b0c0f`) / Warm alabaster (`#faf9f6`) with brushed gold (`#e09f3e` / `#b45309`) and muted teal (`#2dd4bf` / `#0f766e`).
+
+## Batch report — content container (2026-12-14)
+
+Committed as `b999630` on `migrate/next-tsx`. 1 file changed.
+
+### What changed
+- `src/app/page.tsx` — wrapped the home page's content sections (Hero → Footer) in `<div className="mx-auto max-w-5xl">` so content is centered and capped at `max-w-5xl`, leaving a left/right gap on wide screens instead of spreading edge-to-edge. The fixed `Navbar` stays outside the container (it's chrome, not content).
+
+### Gates
+- `bunx tsc --noEmit` — clean
+- `bun run lint` — 0 errors
+- `bun run build` — exit 0, all 15 routes prerendered
+- Built `out/index.html` verified: `max-w-5xl` present (1×) and real content (`Abhijit Guragain`) rendered inside it
