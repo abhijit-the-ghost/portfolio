@@ -276,5 +276,97 @@ Committed as `f0bb391` on `migrate/next-tsx`. 14 files changed, 1275 insertions,
   - View Transition theme wipe fixed: disabled default crossfade (`::view-transition-old/new(root)` `animation: none; mix-blend-mode: normal`), added `html.theme-switching` transition suppression during snapshot capture, and tuned `550ms cubic-bezier(0.22, 1, 0.36, 1)` circular reveal.
   - Custom geometric AG logo (`src/app/icon.svg`, `public/favicon.svg`, `BrandMarkIcon` in `src/assets/icons.tsx`), structured `Footer.tsx` (brand lockup, quick nav + CV, email + social icon buttons), and removed website URL from `Contact.tsx`.
   - Tailored palette to match `public/images/image.png`: Obsidian charcoal (`#0b0c0f`) / Warm alabaster (`#faf9f6`) with brushed gold (`#e09f3e` / `#b45309`) and muted teal (`#2dd4bf` / `#0f766e`).
-  - OG/Twitter social card updated to logo + short summary only (no photo).
-  - Instagram-style mobile bottom navigation dock (2 left + centered circular Download CV + 2 right, Framer Motion spring `layoutId` pill/underline indicators, `backdrop-filter` via isolated `::before` layers on both top navbar and dock, compact mobile Hero portrait & stats above the fold, no post-preloader Hero re-fade/counter-reset). Verified in headless Edge across `1366×768`, `390×844`, and `360×800` (0 console/page errors, 0 horizontal overflow).
+
+## Batch report — content container (2026-12-14)
+
+Committed as `b999630` on `migrate/next-tsx`. 1 file changed.
+
+### What changed
+- `src/app/page.tsx` — wrapped the home page's content sections (Hero → Footer) in `<div className="mx-auto max-w-5xl">` so content is centered and capped at `max-w-5xl`, leaving a left/right gap on wide screens instead of spreading edge-to-edge. The fixed `Navbar` stays outside the container (it's chrome, not content).
+
+### Gates
+- `bunx tsc --noEmit` — clean
+- `bun run lint` — 0 errors
+- `bun run build` — exit 0, all 15 routes prerendered
+- Built `out/index.html` verified: `max-w-5xl` present (1×) and real content (`Abhijit Guragain`) rendered inside it
+
+## Batch report — feedback fixes (2026-12-14)
+
+Committed as `5bcdb08` on `migrate/next-tsx`. 2 files changed.
+
+### What changed
+- `src/components/About.tsx` — `developer.ts` visual card now shows `experience: '3+ years'` (single-quoted, valid TS syntax) instead of `experience: 3+ years`.
+- `src/components/Hero.tsx` — added `TODO(owner)` on the "5 RBAC Roles Built" stat asking owner to confirm an outcome metric (schools served / users on LMS / forms processed / pages shipped) before it ships; no metric invented.
+
+### What was checked (no change needed)
+- Marquee duplication is intentional: `FxInit.tsx` clones the track once for the infinite GSAP loop (markup renders once; the second set is the JS loop clone).
+- Contact section already has clickable mailto (profile.email), tel link, CV download, and GitHub + LinkedIn + Instagram + YouTube + CodePen via `socialLinks` from `profile.ts`.
+- Gates: `tsc` clean, lint 0 errors (2 pre-existing unused-font warnings), build exit 0, all 15 routes prerendered.
+
+### Open questions for owner
+- Stats row: which outcome metric replaces "5 RBAC Roles Built" and what number?
+- www vs non-www canonical: sitemap references `https://www.abhijitguragain.com.np/` — confirm redirect setup (hosting infra, not code).
+
+## Batch report — hero re-render flash fix (2026-12-14)
+
+Committed as `d48a791` on `migrate/next-tsx`. 4 files changed.
+
+### Root cause
+`FxInit.tsx` `heroIntro()` used GSAP `.from()` on hero sub-content (eyebrow, sub, buttons, portrait, stats). `.from()` snaps the element to `opacity: 0` at tween start, so SSR-painted content flashed invisible then faded back in — the "hero re-renders itself / looks cheap" effect on load. Separately, `globals.css` sets `transform: translateY(115%)` on `.hero h1 .line > span` as the initial hidden state for the name's slide-up entrance; a GSAP `.to()` tween was needed to slide it back to `translateY(0)`.
+
+### What changed
+- `src/app/globals.css` — hero entrance content now hidden by CSS (`opacity: 0; transform: translateY(16px)`) so GSAP reveals with `.to()` instead of snapping with `.from()`.
+- `src/app/layout.tsx` — noscript override extended to show hero entrance content when JS is off.
+- `src/components/FxInit.tsx` — `heroIntro()` switched `.from()` → `.to()` for sub-content, and kept a clean `.to()` slide-up (`translateY(115%)` → `0`) on `.hero h1 .line > span` so the name animates into view instead of staying clipped. `revealFallback()` forces all hero content visible when GSAP fails to load.
+- `src/app/page.tsx` — kept `max-w-7xl` per owner preference.
+
+### Gates
+- `bunx tsc --noEmit` — clean
+- `bun run lint` — 0 errors (2 pre-existing unused-font warnings)
+- `bun run build` — exit 0, all 15 routes prerendered
+
+## Batch report — hero name visibility fix (2026-12-14)
+
+Committed as `7f78388` on `migrate/next-tsx`. 1 file changed.
+
+### Root cause
+In the previous hero-flash batch, the `.to()` GSAP tween on `.hero h1 .line > span` was accidentally dropped from `heroIntro()`. But `globals.css` sets `transform: translateY(115%)` on those spans as the initial hidden state, and `overflow: hidden` on `.hero h1 .line` clips them. Without the GSAP slide-up tween, the name (`Abhijit Guragain`) was rendered in the DOM but permanently pushed below the visible area — invisible on load.
+
+### What changed
+- `src/components/FxInit.tsx` — re-added the `.to('.hero h1 .line > span', { y: 0, ...})` slide-up tween to `heroIntro()`, and added `.hero h1 .line > span` to `revealFallback()` so the name is visible even if GSAP fails to load.
+
+### Gates
+- `bunx tsc --noEmit` — clean
+- `bun run lint` — 0 errors
+- `bun run build` — exit 0, all 15 routes prerendered
+
+## Batch report — monochrome portrait + chroma-grid hover (2026-12-14)
+
+Committed as `40d2946` on `migrate/next-tsx`. 3 files changed (1 new).
+
+### What changed
+- `src/components/PortraitChroma.tsx` (NEW) — client component rendering the hero portrait over a 10×7 chroma grid of accent-colored cells (gold / teal). On mousemove, cells near the cursor light up (`mix-blend-mode: screen` glow); on mouseleave they fade back to 0. Image stays monochrome; only the cursor-adjacent cells reveal color (reactbits chroma-grid style).
+- `src/app/globals.css` — `.hero-portrait-card` border-radius `20px` → `12px` (less round, cover-like); `.hero-portrait-img` `filter: grayscale(100%)`; added `.chroma-cell` styles (`position:absolute`, `opacity:0`, `pointer-events:none`, `mix-blend-mode:screen`).
+- `src/components/Hero.tsx` — replaced inline portrait markup with `<PortraitChroma src="/images/image.png" ... />`; removed now-unused `next/image` import.
+
+### Gates
+- `bunx tsc --noEmit` — clean
+- `bun run lint` — 0 errors
+- `bun run build` — exit 0, all 15 routes prerendered
+
+> Note: the chroma-grid approach above was superseded by the fluid cursor reveal below (commit `b1a307d`).
+
+## Batch report — fluid black & white portrait + cursor color reveal (2026-12-14)
+
+Committed as `b1a307d` on `migrate/next-tsx`. 4 files changed (1 new, 1 deleted).
+
+### What changed
+- `src/components/PortraitFluid.tsx` (NEW) — client component rendering the hero portrait black & white by default. A fluid circular spotlight follows the cursor (`mousemove`) and reveals the colour image underneath via a CSS `mask-image` radial-gradient (`transparent` centre, `#000` edge). On `mouseleave` the reveal retreats off-screen and the portrait returns to full monochrome. Matches the lando-norris.com hover-reveal look.
+- `src/components/PortraitChroma.tsx` (DELETED) — replaced by PortraitFluid.
+- `src/app/globals.css` — replaced `.hero-portrait-wrap`/`.hero-portrait-card`/`.hero-portrait-img`/`.chroma-cell` with `.portrait-wrap` (border-radius 12px, overflow-hidden, aspect-ratio 4/5, box-shadow, hover lift) and `.portrait-color`/`.portrait-gray` layers (absolute fill, background-size cover, grayscale on the gray layer with cursor-tracking mask).
+- `src/components/Hero.tsx` — uses `<PortraitFluid src="/images/image.png" />`; removed now-unused `next/image` import.
+
+### Gates
+- `bunx tsc --noEmit` — clean
+- `bun run lint` — 0 errors
+- `bun run build` — exit 0, all 15 routes prerendered

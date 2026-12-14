@@ -1,15 +1,24 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
+// import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { profile } from "@/content/profile";
 import { skills } from "@/content/skills";
 import { siteUrl } from "@/lib/site";
 
-const defaultTitle = `${profile.name} — Frontend Developer · React, Next.js & TypeScript (3+ yrs)`;
-const defaultDescription =
-  "Frontend Developer with 3+ years of production experience building React, Next.js & TypeScript applications — national registries, school suites, and multi-tenant LMS. Kathmandu, Nepal.";
+// const inter = Inter({
+//   subsets: ["latin"],
+//   variable: "--font-inter",
+// });
+
+// const jetbrainsMono = JetBrains_Mono({
+//   subsets: ["latin"],
+//   variable: "--font-jetbrains-mono",
+// });
+
+const defaultTitle = `${profile.name} — Frontend Engineer · React, TypeScript, Zustand`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -74,7 +83,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           }}
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
           href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
@@ -83,7 +96,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <noscript>
-          <style>{`#preloader{display:none!important}.reveal{opacity:1!important;transform:none!important}.hero h1 .line span{transform:none!important}`}</style>
+          <style>{`#preloader{display:none!important}.reveal{opacity:1!important;transform:none!important}.hero h1 .line span{transform:none!important}.hero-eyebrow,.hero-sub,.hero-actions .btn,.hero-portrait-wrap,.hero-stats .stat{opacity:1!important;transform:none!important}`}</style>
         </noscript>
 
         <ThemeProvider>

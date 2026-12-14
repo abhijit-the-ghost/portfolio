@@ -615,17 +615,30 @@ nav#nav.scrolled::before {
   transform: translateX(3px);
 }
 
-.hero-portrait-wrap {
+/* Hero portrait — black & white by default. A fluid circular spotlight follows
+   the cursor and reveals the colour image underneath (lando-norris.com style). */
+.portrait-wrap {
   position: relative;
+  overflow: hidden;
+  border-radius: 12px;
   max-width: 340px;
   width: 100%;
+  padding-top: 125%; /* 5/4 = 4:5 aspect ratio, resolves definite height in grid */
   justify-self: end;
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+.portrait-wrap:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
 }
 
 @media (max-width: 960px) {
-  .hero-portrait-wrap {
-    order: -1;
-    max-width: 88px;
+  .portrait-wrap {
+    max-width: 280px;
     justify-self: start;
   }
   .hero-portrait-card {
@@ -634,28 +647,35 @@ nav#nav.scrolled::before {
   }
 }
 
-.hero-portrait-card {
-  position: relative;
-  border-radius: 20px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--card);
-  aspect-ratio: 4 / 5;
-  box-shadow: var(--shadow);
-  transition: transform 0.35s ease, border-color 0.35s ease;
+.portrait-color,
+.portrait-gray {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-size: cover;
+  background-position: center 15%;
+  pointer-events: none;
 }
 
-.hero-portrait-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent);
+.portrait-color {
+  z-index: 1;
 }
 
-.hero-portrait-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 15%;
-  display: block;
+.portrait-gray {
+  z-index: 2;
+  filter: grayscale(100%);
+  -webkit-mask-image: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    transparent 30%,
+    #000 42%
+  );
+  mask-image: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    transparent 30%,
+    #000 42%
+  );
 }
 
 .hero-stats {
@@ -698,6 +718,18 @@ nav#nav.scrolled::before {
   margin-top: 4px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+/* Hero entrance content — hidden until GSAP reveals it, so the page loads
+   complete instead of snapping invisible then fading back in (.from() flash).
+   No-JS users still see everything via the noscript override in layout.tsx. */
+.hero-eyebrow,
+.hero-sub,
+.hero-actions .btn,
+.hero-portrait-wrap,
+.hero-stats .stat {
+  opacity: 0;
+  transform: translateY(16px);
 }
 
 /* ---------- Sections common ---------- */

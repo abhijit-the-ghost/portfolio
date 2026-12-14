@@ -54,6 +54,15 @@ function revealFallback() {
   if (preloader) {
     preloader.style.display = 'none';
   }
+  document.querySelectorAll<HTMLElement>('.hero h1 .line > span').forEach((el) => {
+    el.style.transform = 'translateY(0)';
+  });
+  document.querySelectorAll<HTMLElement>(
+    '.hero h1 .line > span, .hero-eyebrow, .hero-sub, .hero-actions .btn, .hero-portrait-wrap, .hero-stats .stat',
+  ).forEach((el) => {
+    el.style.opacity = '1';
+    el.style.transform = 'none';
+  });
   document.querySelectorAll<HTMLElement>('.reveal').forEach((el) => {
     el.style.opacity = '1';
     el.style.transform = 'none';
@@ -151,7 +160,60 @@ export default function FxInit() {
       });
 
       ctx = gsap.context(() => {
-        // Preloader fades out smoothly without hiding or resetting the Hero beneath it
+        function startCounters() {
+          document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+            const count = el.dataset.count;
+            if (!count) return;
+            const target = +count;
+            gsap.fromTo(
+              el,
+              { textContent: 0 },
+              {
+                textContent: target,
+                duration: 1.2,
+                ease: 'power2.out',
+                snap: { textContent: 1 },
+              },
+            );
+          });
+        }
+
+        function heroIntro() {
+          gsap
+            .timeline()
+            .to('.hero h1 .line > span', {
+              y: 0,
+              duration: 0.85,
+              stagger: 0.1,
+              ease: 'power3.out',
+            })
+            .to('.hero-eyebrow', { opacity: 1, x: 0, duration: 0.6, ease: 'power3.out' }, '-=0.7')
+            .to('.hero-sub', { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.55')
+            .to(
+              '.hero-actions .btn',
+              { opacity: 1, y: 0, stagger: 0.08, duration: 0.55, ease: 'power3.out' },
+              '-=0.45',
+            )
+            .to(
+              '.hero-portrait-wrap',
+              { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out' },
+              '-=0.55',
+            )
+            .to(
+              '.hero-stats .stat',
+              {
+                opacity: 1,
+                y: 0,
+                stagger: 0.07,
+                duration: 0.55,
+                ease: 'power3.out',
+                onComplete: startCounters,
+              },
+              '-=0.45',
+            );
+        }
+
+        const hasHero = Boolean(document.querySelector('.hero'));
         const preloader = document.getElementById('preloader');
         if (preloader && getComputedStyle(preloader).display !== 'none') {
           gsap

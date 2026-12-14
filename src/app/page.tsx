@@ -71,14 +71,20 @@ export default function Home() {
       </div>
 
       <Navbar />
-      <Hero />
+      {/* Centered content container — caps width on large screens so content
+         doesn't spread edge-to-edge, leaving a gap on the left and right. */}
+      <div className="mx-auto max-w-7xl">
+        <Hero />
+      </div>
       <Marquee />
-      <About />
-      <Skills />
-      <Experience />
-      <Projects />
-      <Education />
-      <Contact />
+      <div className="mx-auto max-w-7xl">
+        <About />
+        <Skills />
+        <Experience />
+        <Projects />
+        <Education />
+        <Contact />
+      </div>
       <Footer />
 
       <FxInit />

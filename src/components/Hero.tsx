@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { ArrowRight, FileDown } from "lucide-react";
+import PortraitFluid from "@/components/PortraitFluid";
 
 // Hero — two CTAs (View my work, Download CV), clean portrait placeholder, and above-the-fold stats.
 export default function Hero() {
@@ -62,6 +62,9 @@ export default function Hero() {
               <div className="num">
                 <em data-count="5">5</em>
               </div>
+              {/* TODO(owner): replace "RBAC Roles Built" with an outcome metric
+                 (schools served / users on LMS / forms processed / pages shipped).
+                 Owner to confirm the number before it ships — do not invent. */}
               <div className="lbl">RBAC Roles Built</div>
             </div>
             <div className="stat">
@@ -73,18 +76,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero-portrait-wrap">
-          <div className="hero-portrait-card">
-            <Image
-              src="/images/image.png"
-              alt="Abhijit Guragain portrait"
-              width={640}
-              height={800}
-              priority
-              className="hero-portrait-img"
-            />
-          </div>
-        </div>
+        <PortraitFluid src="/images/image.png" />
       </div>
     </header>
   );
