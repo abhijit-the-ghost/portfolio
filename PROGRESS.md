@@ -309,3 +309,17 @@ In the previous hero-flash batch, the `.to()` GSAP tween on `.hero h1 .line > sp
 - `bunx tsc --noEmit` — clean
 - `bun run lint` — 0 errors
 - `bun run build` — exit 0, all 15 routes prerendered
+
+## Batch report — monochrome portrait + chroma-grid hover (2026-12-14)
+
+Committed as `40d2946` on `migrate/next-tsx`. 3 files changed (1 new).
+
+### What changed
+- `src/components/PortraitChroma.tsx` (NEW) — client component rendering the hero portrait over a 10×7 chroma grid of accent-colored cells (gold / teal). On mousemove, cells near the cursor light up (`mix-blend-mode: screen` glow); on mouseleave they fade back to 0. Image stays monochrome; only the cursor-adjacent cells reveal color (reactbits chroma-grid style).
+- `src/app/globals.css` — `.hero-portrait-card` border-radius `20px` → `12px` (less round, cover-like); `.hero-portrait-img` `filter: grayscale(100%)`; added `.chroma-cell` styles (`position:absolute`, `opacity:0`, `pointer-events:none`, `mix-blend-mode:screen`).
+- `src/components/Hero.tsx` — replaced inline portrait markup with `<PortraitChroma src="/images/image.png" ... />`; removed now-unused `next/image` import.
+
+### Gates
+- `bunx tsc --noEmit` — clean
+- `bun run lint` — 0 errors
+- `bun run build` — exit 0, all 15 routes prerendered
